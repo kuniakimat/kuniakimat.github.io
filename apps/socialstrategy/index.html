@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社会戦略フォーラム 資料置き場</title>
+<meta name="description" content="社会戦略レポート、PIVOT動画、対談、関連研究への入口をまとめたページです。">
+<meta property="og:title" content="社会戦略フォーラム 資料置き場">
+<meta property="og:description" content="社会戦略レポート、PIVOT動画、対談、関連研究への入口。">
+<meta property="og:image" content="https://i.ytimg.com/vi/hmFxd8bY-lw/hqdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 配置: 細い1カラム。基礎資料(レポート) → レポートの発信+分析アプリ → 研究ブロック2つ → 松村有晃について */
+:root{
+  --bg:#f3f5f6; --panel:#ffffff; --inner:#f3f5f6; --ink:#14202a; --sub:#55646f; --line:#d6dde2; --accent:#0b6a6e; --accent-ink:#ffffff; --rec:#a85a00; --rec-ink:#ffffff;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1519; --panel:#162027; --inner:#0e1519; --ink:#e8eef1; --sub:#9db0bc; --line:#2a3944; --accent:#66c6ca; --accent-ink:#06191a; --rec:#f2b45a; --rec-ink:#231400; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1519; --panel:#162027; --inner:#0e1519; --ink:#e8eef1; --sub:#9db0bc; --line:#2a3944; --accent:#66c6ca; --accent-ink:#06191a; --rec:#f2b45a; --rec-ink:#231400; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.8;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<style>
+.page{min-height:100vh;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 0}
+header h1{font-size:15px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+section{padding:22px 0 0}
+.hero{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:26px 24px 24px}
+.hero .tag{margin:0 0 6px;font-size:12.5px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.hero h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,38px);line-height:1.3}
+.hero p.body{margin:12px 0 0;color:var(--sub);max-width:34em}
+.parts{margin:16px 0 0;padding:0 0 0 1.4em;font-size:14.5px;line-height:1.9}
+.parts li::marker{color:var(--accent);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none}
+.btn:hover{opacity:.88}
+.btn{padding:11px 34px}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:8px 14px;font-size:13px;font-weight:500;align-self:center}
+.block{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px}
+.block>h2{font-size:19px;font-weight:700;line-height:1.5;padding-left:12px;border-left:4px solid var(--accent)}
+.block>h2 small{display:block;font-size:12.5px;font-weight:500;color:var(--sub);letter-spacing:.06em}
+.block .lead-in{margin:10px 0 0;font-size:14px;color:var(--sub);max-width:38em}
+.group{margin:20px 0 10px;font-size:13px;color:var(--sub);font-weight:700}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.pair{grid-template-columns:1fr}.block{padding:20px 16px 18px}}
+.item{display:block;background:var(--inner);border:1px solid var(--line);border-radius:10px;padding:14px 18px 15px;text-decoration:none;color:inherit;transition:border-color .15s}
+a.item:hover{border-color:var(--accent)}
+.eyebrow{display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:12.5px;color:var(--sub);font-weight:500;letter-spacing:.04em}
+.eyebrow b{color:var(--accent);font-weight:700}
+.eyebrow svg{width:15px;height:15px;color:var(--accent);flex:none}
+.item h3{font-size:16.5px;line-height:1.55;font-weight:700}
+.item p{margin:5px 0 0;font-size:14px;line-height:1.7;color:var(--sub)}
+.part{display:inline-block;margin-right:8px;padding:1px 9px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:700;letter-spacing:.06em;vertical-align:2px}
+.app{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;background:var(--inner);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .15s}
+.app:hover{border-color:var(--accent)}
+.app .icon{grid-row:1 / span 2;width:60px;height:60px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.app .icon svg{width:34px;height:34px}
+.app .t{font-size:13.5px;color:var(--sub)}
+.app h3{font-size:18px;font-weight:700;line-height:1.4}
+.app h3 small{margin-left:8px;font-size:12px;font-weight:500;color:var(--sub)}
+.app p{grid-column:1 / -1;margin:8px 0 0;font-size:14px;line-height:1.7;color:var(--sub)}
+.rows{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows li:last-child{border-bottom:0}
+.rows a{display:block;padding:12px 2px;text-decoration:none;color:inherit}
+.rows li:last-child a{padding-bottom:2px}
+.rows a:hover b{color:var(--accent)}
+.rows b{font-size:16px;font-weight:700}
+.rows .k{display:block;font-size:12.5px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.rows .d{display:block;font-size:14px;color:var(--sub);line-height:1.7}
+.zone-h{margin:0;font-family:var(--display);font-weight:800;font-size:24px;line-height:1.4}
+.zone-h small{display:block;font-family:var(--body);font-size:13px;font-weight:500;color:var(--sub)}
+.zone{padding-top:18px}
+.zone>section:first-of-type{padding-top:12px}
+.zone.other{margin-top:44px;padding-top:26px;border-top:3px double var(--line)}
+.item .links{margin-top:8px;display:flex;gap:18px}
+.item .links a{color:var(--accent);font-weight:700;text-underline-offset:3px}
+.item.core{background:var(--panel);border:1.5px solid var(--accent);padding:18px 20px 18px}
+.block .item.core{background:var(--inner);margin-top:16px}
+.item.core h3{font-size:19px}
+.sub{padding:4px 4px 0}
+.sub-h{margin:22px 0 0;font-size:12.5px;letter-spacing:.14em;color:var(--sub);font-weight:700}
+.sub .sub-h{margin-top:0}
+.rows.small{margin-top:8px}
+.rows.small a,.rows.small .row{display:block;padding:9px 2px;text-decoration:none;color:inherit}
+.rows.small b{font-size:14.5px;font-weight:700}
+.rows.small .k{font-size:12px;font-weight:500;color:var(--sub)}
+.rows.small .d{font-size:13px}
+.rows.small .links{display:inline-flex;gap:14px;margin-left:14px;font-size:13.5px}
+.rows.small .links a{display:inline;padding:0;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sub .rows.small li:last-child{border-bottom:1px solid var(--line)}
+.sub .app{margin-top:14px;padding:12px 14px;background:transparent}
+.sub .app .icon{width:44px;height:44px;border-radius:11px}
+.sub .app .icon svg{width:26px;height:26px}
+.sub .app h3{font-size:15.5px}
+.sub .app .t{font-size:12.5px}
+.lb{display:inline-block;margin-left:8px;padding:0 8px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:.06em;line-height:1.7;vertical-align:1px}
+.lb.rec{background:var(--rec);color:var(--rec-ink);border-radius:3px;padding:0 6px}
+.lb.rec::before{content:"★ "}
+.lb.rec::after{content:" ★"}
+.lb.proto{border:1.5px solid var(--sub);color:var(--sub);border-radius:3px;font-weight:700;transform:rotate(-5deg);background:var(--panel)}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:12px;background:var(--inner)}
+.go{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:13.5px;font-weight:700}
+a.item.core:hover .go{opacity:.88}
+.rows.small a{position:relative;padding-right:30px}
+.rows.small a::after{content:"→";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700}
+.rows.small a b{color:var(--accent);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.rows.small a:hover b{text-decoration-color:var(--accent)}
+.talks{margin:12px 0 0;font-size:13px;line-height:2;color:var(--sub)}
+.talks span{margin-right:10px;font-weight:700}
+.talks a{margin-right:14px;color:var(--accent);text-underline-offset:3px;white-space:nowrap}
+.app{position:relative}
+.app .chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700}
+.sub .app{border-color:var(--accent)}
+.foot{margin-top:40px;padding:22px 0 56px;border-top:1px solid var(--line)}
+.foot a{font-size:15px;font-weight:700;color:var(--accent);text-underline-offset:3px}
+.foot p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--panel:#fff;--inner:#fff;--ink:#000;--sub:#333;--line:#999;--accent:#0b6a6e;--accent-ink:#fff;--rec:#000;--rec-ink:#fff;color-scheme:light}
+  .page{min-height:0}
+  header{padding-top:0}
+  .item,.rows li,.hero,.app{break-inside:avoid}
+  a.item::after,.btn::after,.rows a::after,.app::after{content:attr(href);display:block;grid-column:1 / -1;font-size:11px;font-weight:400;word-break:break-all}
+  .btn{background:#fff;color:#000;border:1px solid #000}
+  .part,.go{background:#fff;color:#000;border:1px solid #000}
+  .rows.small a::after,.app .chev{display:none}
+  @page{margin:14mm}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-video" viewBox="0 0 16 16"><rect x="1" y="2.5" width="14" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 7.5h5M5.5 10.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 16 16"><path d="M2 3h9v6H6l-2.5 2V9H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 6h1.5v5.5h-1.2V13l-2-1.5H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-app" viewBox="0 0 34 34"><path d="M5 28.5h24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="20" r="2.6" fill="currentColor"/><circle cx="17" cy="14" r="2.6" fill="currentColor"/><circle cx="24.5" cy="7.5" r="2.6" fill="currentColor"/><circle cx="23" cy="20.5" r="2.6" fill="currentColor" opacity=".55"/><circle cx="9.5" cy="10" r="2.6" fill="currentColor" opacity=".55"/><path d="M6 25L27 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 4"/></symbol>
+</svg>
+
+<div class="wrap">
+<header><h1>社会戦略フォーラム　資料置き場</h1></header>
+
+<main>
+<div class="zone">
+<p class="zone-h">社会戦略</p>
+<section>
+  <div class="hero">
+    <p class="tag">基礎資料<span class="lb rec">おすすめ</span></p>
+    <h2>社会戦略レポート</h2>
+    <p class="body">世界のベンチマークデータをもとに、日本が好転するシナリオを描いたレポートです。このページの動画、対談、分析アプリは、このレポートから派生した発信です。</p>
+    <ol class="parts">
+      <li>成功指標の国際比較で、日本は順調かを見る</li>
+      <li>ボトルネックのランキングで、停滞の原因を示す</li>
+      <li>阻害要因が残る根本原因を分析する</li>
+      <li>再興に向けた取り組み方を考える</li>
+    </ol>
+    <div class="btns">
+      <a class="btn" href="https://r10.to/socialstrategy">レポート</a>
+      <a class="btn alt" href="https://speakerdeck.com/socialstrategyunit/6ff79e4201d11309b1e8ac988a2783c3">プレゼンノート付き（2025年4月）</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="pair">
+    <a class="item core" href="https://www.youtube.com/watch?v=hmFxd8bY-lw">
+      <img class="thumb" src="https://i.ytimg.com/vi/hmFxd8bY-lw/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <span class="eyebrow"><svg><use href="#i-video"/></svg><b>動画</b>2025年5月<span class="lb rec">おすすめ</span></span>
+      <h3><span class="part">パート1</span>PIVOT　日本の衰退と再興</h3>
+      <p>国際データを徹底比較。日本復活のカギは「社員の熱意」と「婚外子率アップ」。</p>
+      <span class="go">YouTubeで見る →</span></a>
+    <a class="item core" href="https://www.youtube.com/watch?v=sXIqcch_WjU">
+      <img class="thumb" src="https://i.ytimg.com/vi/sXIqcch_WjU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <span class="eyebrow"><svg><use href="#i-video"/></svg><b>動画</b>2025年5月<span class="lb rec">おすすめ</span></span>
+      <h3><span class="part">パート2</span>PIVOT　2050年 日本好転の3つのカギ</h3>
+      <p>学力は世界一、人生の意味は世界最下位。人生の意味を取り戻す方法まで。</p>
+      <span class="go">YouTubeで見る →</span></a>
+  </div>
+</section>
+
+<section>
+  <div class="sub">
+    <h3 class="sub-h">関連コンテンツ</h3>
+    <ul class="rows small">
+      <li><a href="https://rak.box.com/s/6w9doc2sslxdws0jb435lfublc3sxzsd"><span class="k">講演動画　2025年</span><b>Rakuten AI Optimism 2025　講演</b></a></li>
+    </ul>
+    <p class="talks"><span>対談記事</span>
+      <a href="https://seikatsusha-ddm.com/article/15961/">博報堂DYHD 森正弥さん 前編</a>
+      <a href="https://seikatsusha-ddm.com/article/15964/">後編</a>
+      <a href="https://hatarakigai.openwork.jp/posts/56316449/">OpenWork 大澤陽樹さん</a>
+    </p>
+    <a class="app" href="https://chiyo400.github.io/World-Effect-Benchmark/">
+      <span class="icon"><svg><use href="#i-app"/></svg></span>
+      <span class="t">社会戦略のデータ分析　ベンチマークデータを自分で分析してみる</span>
+      <h3>World Effect Benchmark<small>分析アプリ・test版</small></h3>
+      <span class="chev" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+</div>
+
+<div class="zone other">
+<p class="zone-h">関連研究<small>根本要因への構造分析</small></p>
+
+<section>
+  <div class="block">
+    <h2><small>幸福の研究</small>広福論　― 25相の幸福分布</h2>
+    <a class="item core" href="https://kuniakimat.com/happiness/">
+      <span class="eyebrow"><b>診断</b>25問・約3分<span class="lb rec">おすすめ</span></span>
+      <h3>幸福の地図</h3>
+      <p>空間と時間の25マスで、自分の幸福の地形を見ます。</p>
+      <span class="go">診断をはじめる →</span></a>
+    <h3 class="sub-h">関連コンテンツ</h3>
+    <ul class="rows small">
+      <li><a href="https://kuniakimat.com/happiness-map/happiness-report-20260407.html"><span class="k">レポート（N=4,000）</span><b>感じる広さが、幸せの高さを決める</b><span class="d">2025年12月の全国調査の分析です。</span></a></li>
+      <li><a href="https://kuniakimat.com/happiness-map/happiness-story.html"><span class="k">物語<span class="lb proto">試作版</span></span><b>小説で読む広福の旅</b><span class="d">25の幸福体験を物語で読みます。</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="block">
+    <h2><small>社会意識の研究</small>恩源継承論　Success on Succession</h2>
+    <a class="item core" href="https://kuniakimat.com/kinomi/">
+      <span class="eyebrow"><b>絵本</b><span class="lb rec">おすすめ</span><span class="lb proto">試作版</span></span>
+      <h3>木の実をひとつ</h3>
+      <p>タップで読み進める絵本です。</p>
+      <span class="go">絵本を読む →</span></a>
+    <h3 class="sub-h">関連コンテンツ</h3>
+    <ul class="rows small">
+      <li><a href="https://kuniakimat.com/onehour/"><span class="k">データ物語<span class="lb proto">試作版</span></span><b>日本人の1時間</b><span class="d">1996年と2024年の最低賃金で、世界の都市の食事がどれだけ買えるか。</span></a></li>
+      <li><a href="https://kuniakimat.com/country/"><span class="k">シミュレーター<span class="lb proto">試作版</span></span><b>あの国だったら富裕層？</b><span class="d">生まれた国だけを変えた年収を比べます。</span></a></li>
+      <li><a href="https://kuniakimat.com/sons/"><span class="k">診断（12問）<span class="lb rec">おすすめ</span><span class="lb proto">試作版</span></span><b>Your Tower of Life（あなたの人生の基盤診断）</b><span class="d">幸福を支える人生の基盤の大きさと、その危うさを見ます。</span></a></li>
+      <li><a href="https://kuniakimat.com/sons_story/"><span class="k">物語<span class="lb proto">試作版</span></span><b>TOWER OF LIFE（ある男の物語）</b><span class="d">ひとりの50年の人生で描く、私小説形式の物語。</span></a></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<aside class="foot">
+  <a href="https://note.com/kuniakimat/n/n00ed1f34939c">フォーラム代表　松村有晃の経歴 →</a>
+</aside>
+</main>
+</div>
+</div>
+</body>
+</html>
