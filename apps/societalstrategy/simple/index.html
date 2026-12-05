@@ -7,6 +7,7 @@
 <meta name="description" content="社会戦略レポート、PIVOT動画、対談、関連研究への入口をまとめたページです。">
 <meta property="og:title" content="社会戦略フォーラム ライブラリ">
 <meta property="og:description" content="社会戦略レポート、PIVOT動画、対談、関連研究への入口。">
+<meta property="og:image" content="https://i.ytimg.com/vi/hmFxd8bY-lw/hqdefault.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -129,6 +130,17 @@ a.item:hover{border-color:var(--accent)}
 .lb.rec::before{content:"★ "}
 .lb.rec::after{content:" ★"}
 .lb.proto{border:1px solid var(--sub);color:var(--sub);border-radius:2px;font-size:8.5px;font-weight:500;letter-spacing:.04em;line-height:1.5;padding:0 4px;transform:rotate(5deg);background:var(--panel);opacity:.85}
+.thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:12px;background:var(--inner)}
+svg.thumb{height:auto}
+.tb-bg{fill:var(--accent)}
+.tb-ink{fill:var(--accent-ink)}
+.tb-s{font-size:17px;font-weight:700;letter-spacing:.08em;font-family:var(--body)}
+.tb-l{font-size:58px;font-weight:800;font-family:var(--display)}
+.tb-m{font-size:21px;font-weight:700;font-family:var(--body)}
+.item.wide{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:4px 18px;align-items:center}
+.item.wide .thumb{margin-bottom:0}
+@media (max-width:560px){.item.wide{grid-template-columns:1fr}.item.wide .thumb{margin-bottom:8px}}
+.nb{white-space:nowrap}
 .go{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:13.5px;font-weight:700}
 a.item.core:hover .go{opacity:.88}
 .rows.small a{position:relative;padding-right:30px}
@@ -214,13 +226,15 @@ a.item.core:hover .go{opacity:.88}
 <section>
   <div class="pair">
     <a class="item core" href="https://www.youtube.com/watch?v=hmFxd8bY-lw">
+      <img class="thumb" src="https://i.ytimg.com/vi/hmFxd8bY-lw/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
       <span class="eyebrow"><svg><use href="#i-video"/></svg><b>動画</b>2025年5月・30分<span class="lb rec">おすすめ</span></span>
-      <h3><span class="part">パート1</span>PIVOT　日本の衰退と再興</h3>
+      <h3><span class="part">パート1</span>PIVOT　<span class="nb">日本の衰退と再興</span></h3>
       <p>国際データを徹底比較。成長と幸福の両方に効くカギは「社員の熱意」。</p>
       <span class="go">YouTubeで見る →</span></a>
     <a class="item core" href="https://www.youtube.com/watch?v=sXIqcch_WjU">
+      <img class="thumb" src="https://i.ytimg.com/vi/sXIqcch_WjU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
       <span class="eyebrow"><svg><use href="#i-video"/></svg><b>動画</b>2025年5月・30分</span>
-      <h3><span class="part">パート2</span>PIVOT　2050年 日本好転の3つのカギ</h3>
+      <h3><span class="part">パート2</span>PIVOT　<span class="nb">2050年</span> <span class="nb">日本好転の</span><span class="nb">3つのカギ</span></h3>
       <p>学力は世界一、人生の意味は世界最下位。人生の意味を取り戻す方法まで。</p>
       <span class="go">YouTubeで見る →</span></a>
   </div>
@@ -232,11 +246,23 @@ a.item.core:hover .go{opacity:.88}
 <details class="acc">
   <summary><span>講演・対談・分析アプリ<small>社会戦略レポートから派生した発信</small></span></summary>
   <div class="acc-body">
-  <a class="item core" href="https://rak.box.com/s/6w9doc2sslxdws0jb435lfublc3sxzsd">
+  <a class="item core wide" href="https://rak.box.com/s/6w9doc2sslxdws0jb435lfublc3sxzsd">
+    <svg class="thumb tb" viewBox="0 0 480 270" role="img" aria-label="Rakuten AI Optimism 2025 講演">
+      <rect class="tb-bg" width="480" height="270"/>
+      <circle class="tb-ink" cx="410" cy="40" r="130" opacity=".07"/>
+      <circle class="tb-ink" cx="40" cy="270" r="110" opacity=".07"/>
+      <text class="tb-ink tb-s" x="32" y="58">Rakuten AI Optimism 2025</text>
+      <text class="tb-ink tb-l" x="30" y="150">社会戦略</text>
+      <text class="tb-ink tb-m" x="32" y="198">世界データで見る日本の現在地</text>
+      <circle class="tb-ink" cx="424" cy="214" r="30"/>
+      <path class="tb-bg" d="M414 198v32l28-16z"/>
+    </svg>
+    <span class="wide-t">
     <span class="eyebrow"><svg><use href="#i-video"/></svg><b>動画</b>2025年・30分</span>
     <h3>Rakuten AI Optimism 2025　講演</h3>
     <p>楽天最大級のビジネスイベントでの講演です。</p>
-    <span class="go">動画を見る →</span></a>
+    <span class="go">動画を見る →</span>
+    </span></a>
   <div class="sub">
     <p class="talks"><span>対談記事</span>
       <a href="https://seikatsusha-ddm.com/article/15961/">博報堂DYHD 森正弥さん 前編</a>
@@ -297,8 +323,8 @@ a.item.core:hover .go{opacity:.88}
   <div class="acc-body">
 <aside class="foot">
   <p class="foot-h">いま考えていること</p>
-  <a href="https://note.com/kuniakimat/n/n03cd057488fc">私たちは、四つの幻想から卒業できていない →</a>
-  <p class="foot-d">日本の停滞をどう捉え直すか｜研究中の仮説</p>
+  <a href="https://kagiri-irodori.kuniakimat1.chatgpt.site/">彩りある世界で、限りある自分はどう生きるか →</a>
+  <p class="foot-d">広福観、四ツ原理と四幻想の現在地</p>
   <p class="foot-h">個人的な背景</p>
   <a href="https://note.com/kuniakimat/n/nbb481117ceb7">社会戦略研究を始めた背景 →</a>
   <a href="https://note.com/kuniakimat/n/n00ed1f34939c">フォーラム代表　松村有晃の経歴 →</a>
