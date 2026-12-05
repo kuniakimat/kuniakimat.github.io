@@ -124,7 +124,7 @@ story-sons-fable:
   legacy_url: https://kuniakimat.github.io/sons_fable/
   repo: kuniakimat/sons_fable
   concepts: [恩源, 恩源継承, 知恩]
-  summary: 恩源を「森を保つ亀爺さん」、受益者を「サル」として描く全十話の寓話
+  summary: 恩源を「森を保つ亀爺さん」、受益者を「サル」として描く寓話
   related: [app-sons, story-kinomi]
   status: public
 
@@ -141,7 +141,7 @@ story-kinomi:
   status: public
 
 story-pyramid-of-life:
-  title: TOWER OF LIFE（ある男の物語）
+  title: A Tower of Life（ある男の物語）
   kind: story
   genre: 物語
   url: /sons_story/
