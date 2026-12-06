@@ -29,6 +29,14 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 h1,h2,h3{margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.gate{display:block;position:relative;margin-top:18px;padding:14px 28px 0 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;break-inside:avoid}
+.gate::after{content:"→";position:absolute;right:4px;top:calc(50% + 7px);transform:translateY(-50%);color:var(--accent);font-weight:700}
+.gate-k{display:block;font-size:12px;letter-spacing:.1em;color:var(--sub);font-weight:700}
+.gate b{display:inline-block;margin-top:2px;font-size:16px;font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.gate:hover b{text-decoration-color:var(--accent)}
+.gate-d{display:block;margin-top:2px;font-size:13.5px;color:var(--sub);line-height:1.7}
+.gate-m{display:block;margin-top:2px;font-size:12px;color:var(--sub)}
+@media print{.gate{padding-right:0}.gate::after{content:attr(href);position:static;display:block;transform:none;font-size:11px;font-weight:400;word-break:break-all}}
 </style>
 </head>
 <body>
@@ -237,6 +245,12 @@ a.item.core:hover .go{opacity:.88}
       <span class="btn-row"><a class="btn" href="https://r10.to/socialstrategy">本レポート（2026年7月増補版）</a><span class="lb rec">おすすめ</span></span>
       <a class="btn alt" href="https://speakerdeck.com/socialstrategyunit/6ff79e4201d11309b1e8ac988a2783c3">プレゼンノート付き（2025年4月）</a>
     </div>
+    <a class="gate" href="https://note.com/kuniakimat/n/n8d989e8ea430">
+      <span class="gate-k">研究の入口</span>
+      <b>日本の現在地</b>
+      <span class="gate-d">成長と幸福の二軸で見ると、日本はどこから来て、どこへ向かっているのか。国際比較の図から、日本がたどった軌跡を読み解きます。</span>
+      <span class="gate-m">note・2024年</span>
+    </a>
   </div>
 </section>
 
