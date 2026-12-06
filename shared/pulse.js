@@ -1,0 +1,97 @@
+/* pulse.js: 閲覧の基本数値（閲覧数・滞在時間・読了）と、試作版ページの感想欄。
+   build.mjs が site/<name>/ の各ページへ自動で差し込む。Cookie と端末保存は使わない。
+   data-fb="1" で感想欄を出す。data-book="1" は絵本（#ending が見えた時だけ感想ボタンを出す）。
+   自分の閲覧を数えたくない端末では、URL に ?nopulse=1 を付けて一度開く（以後その端末は記録を休む）。 */
+!function(){
+  if(window.__pulseLoaded)return;window.__pulseLoaded=!0;
+  var EP='https://script.google.com/macros/s/AKfycbwHLV-JUWhJBRUuOBBFRwWafRCzEpHFSLCZGSaJVKbDdpmOG6cVsIotH1AMWc3AzDc1/exec';
+  var sc=document.currentScript,FB=sc&&sc.getAttribute('data-fb')==='1',BOOK=sc&&sc.getAttribute('data-book')==='1';
+  var off=!1;try{if(/[?&]nopulse=1/.test(location.search))localStorage.setItem('pulse_off','1');off=localStorage.getItem('pulse_off')==='1'}catch(e){}
+  if(/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent))off=!0;
+  var sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+  var page=location.pathname,dev=innerWidth<600?'mobile':innerWidth<1000?'tablet':'desktop';
+  function send(o,beacon){
+    if(off||EP.indexOf('http')!==0)return;
+    o.p=page;o.s=sid;o.d=dev;
+    var body=JSON.stringify(o);
+    try{
+      if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(EP,new Blob([body],{type:'text/plain;charset=UTF-8'})))return;
+      fetch(EP,{method:'POST',mode:'no-cors',keepalive:!0,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:body}).catch(function(){});
+    }catch(e){}
+  }
+  /* 閲覧 */
+  var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+  if(/[?&]from=qr/.test(location.search))ref='qr';
+  send({t:'pv',ref:ref,l:(navigator.language||'').slice(0,5)});
+  /* 滞在（画面に出ている時間だけ数える）とスクロール到達 */
+  var vis=0,t0=document.visibilityState==='visible'?Date.now():0,maxSc=0,done=!1,lastSent=-1;
+  function tick(){if(t0){vis+=Date.now()-t0;t0=Date.now()}}
+  function scPct(){var h=document.documentElement,H=Math.max(h.scrollHeight,document.body?document.body.scrollHeight:0)-innerHeight;return H<=40?0:Math.min(100,Math.round((window.scrollY||h.scrollTop)/H*100))}
+  function markDone(){if(done)return;done=!0;tick();send({t:'done',dur:Math.round(vis/1000),sc:maxSc})}
+  window.pulseDone=markDone;
+  function onScroll(){var v=scPct();if(v>maxSc)maxSc=v;if(!BOOK&&maxSc>=90&&vis+(t0?Date.now()-t0:0)>15000)markDone()}
+  addEventListener('scroll',onScroll,{passive:!0});
+  setInterval(onScroll,5000);
+  function leave(){tick();var s=Math.round(vis/1000);if(s<2||s===lastSent)return;lastSent=s;send({t:'leave',dur:s,sc:maxSc},!0)}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){leave();t0=0}else{t0=Date.now()}});
+  addEventListener('pagehide',leave);
+
+  if(!FB)return;
+  /* 感想欄 */
+  var css=document.createElement('style');
+  css.textContent=':root{--pl-bg:rgba(255,255,255,.96);--pl-fg:#1a1a1a;--pl-sub:#5b5b5b;--pl-bd:rgba(0,0,0,.16);--pl-in:#fff;--pl-ac:#1a1a1a;--pl-acfg:#fff;--pl-star:#c9c9c9;--pl-on:#d99a1c}'+
+  '@media (prefers-color-scheme:dark){:root{--pl-bg:rgba(34,34,38,.96);--pl-fg:#f2f2f2;--pl-sub:#b5b5b5;--pl-bd:rgba(255,255,255,.24);--pl-in:#1c1c1f;--pl-ac:#f2f2f2;--pl-acfg:#111;--pl-star:#5a5a5a;--pl-on:#f0b53c}}'+
+  '.pl-wrap{position:relative;z-index:2147482500;display:flex;justify-content:center;padding:36px 16px 4px}'+
+  '.pl-card{box-sizing:border-box;width:min(100%,460px);background:var(--pl-bg);color:var(--pl-fg);border:1px solid var(--pl-bd);border-radius:14px;padding:18px 18px 16px;text-align:left;font:400 13.5px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}'+
+  '.pl-card p{margin:0 0 10px;color:var(--pl-fg)}'+
+  '.pl-stars{display:flex;gap:2px;margin:0 0 10px}'+
+  '.pl-stars button{all:unset;cursor:pointer;font-size:26px;line-height:1;padding:4px 5px;color:var(--pl-star);-webkit-tap-highlight-color:transparent}'+
+  '.pl-stars button.on{color:var(--pl-on)}'+
+  '.pl-stars button:focus-visible,.pl-send:focus-visible{outline:2px solid var(--pl-on);outline-offset:2px}'+
+  '.pl-card textarea{box-sizing:border-box;display:block;width:100%;min-height:76px;resize:vertical;border:1px solid var(--pl-bd);border-radius:10px;background:var(--pl-in);color:var(--pl-fg);padding:9px 11px;font:inherit;font-size:16px;line-height:1.6}'+
+  '.pl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}'+
+  '.pl-note{font-size:11px;color:var(--pl-sub);line-height:1.5}'+
+  '.pl-send{all:unset;box-sizing:border-box;cursor:pointer;flex:none;background:var(--pl-ac);color:var(--pl-acfg);font-weight:600;font-size:13px;line-height:1;padding:11px 18px;border-radius:10px}'+
+  '.pl-send[disabled]{opacity:.4;cursor:default}'+
+  '.pl-open{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(116px + env(safe-area-inset-bottom));z-index:2147482000;border:1px solid var(--pl-bd);background:var(--pl-bg);color:var(--pl-fg);cursor:pointer;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding:11px 16px;border-radius:12px;white-space:nowrap}'+
+  '.pl-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}.pl-ov.on{display:flex}'+
+  '@media print{.pl-wrap,.pl-open,.pl-ov{display:none!important}}';
+  document.head.appendChild(css);
+
+  function card(){
+    var c=document.createElement('div');c.className='pl-card';
+    c.innerHTML='<p>試作版をご覧いただき、ありがとうございます。感想をひとこといただけると、改善の助けになります。</p>'+
+      '<div class="pl-stars" role="radiogroup" aria-label="評価（5段階）"></div>'+
+      '<textarea aria-label="感想" maxlength="2000" placeholder="よかった点、わかりにくかった点など"></textarea>'+
+      '<div class="pl-row"><span class="pl-note">匿名で届きます。</span><button type="button" class="pl-send" disabled>送る</button></div>';
+    var stars=c.querySelector('.pl-stars'),ta=c.querySelector('textarea'),btn=c.querySelector('.pl-send'),r=0;
+    function paint(){[].forEach.call(stars.children,function(b,i){b.className=i<r?'on':'';b.setAttribute('aria-checked',i+1===r?'true':'false')});btn.disabled=!(r||ta.value.trim())}
+    for(var i=1;i<=5;i++)(function(n){var b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',n+' / 5');b.addEventListener('click',function(e){e.stopPropagation();r=r===n?0:n;paint()});stars.appendChild(b)})(i);
+    ta.addEventListener('input',paint);
+    ['click','keydown','keyup','touchstart','touchend','pointerdown','pointerup','mousedown','mouseup'].forEach(function(ev){c.addEventListener(ev,function(e){e.stopPropagation()})});
+    btn.addEventListener('click',function(){
+      if(btn.disabled)return;
+      var was=off;off=!1;send({t:'fb',r:r,c:ta.value.trim()});off=was;
+      c.innerHTML='<p style="margin:0">ありがとうございます。受け取りました。</p>';
+    });
+    paint();return c;
+  }
+  function mount(){
+    if(BOOK){
+      var ob=document.createElement('button');ob.type='button';ob.className='pl-open';ob.textContent='感想を送る';
+      var ov=document.createElement('div');ov.className='pl-ov';ov.appendChild(card());
+      ov.addEventListener('click',function(e){e.stopPropagation();if(e.target===ov)ov.className='pl-ov'});
+      ob.addEventListener('click',function(e){e.stopPropagation();ov.className='pl-ov on'});
+      document.body.appendChild(ob);document.body.appendChild(ov);
+      var end=document.getElementById('ending');
+      var sync=function(){var on=end&&getComputedStyle(end).display!=='none';ob.style.display=on?'inline-block':'none';if(on)markDone()};
+      if(end)new MutationObserver(sync).observe(end,{attributes:!0,attributeFilter:['style','class']});
+      sync();
+    }else{
+      var w=document.createElement('div');w.className='pl-wrap';w.appendChild(card());
+      var foot=document.querySelector('.qrs-foot');
+      if(foot&&foot.parentNode)foot.parentNode.insertBefore(w,foot);else document.body.appendChild(w);
+    }
+  }
+  if(document.readyState==='complete')setTimeout(mount,0);else addEventListener('load',function(){setTimeout(mount,0)});
+}();
