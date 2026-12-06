@@ -1,14 +1,20 @@
 /* pulse.js: 閲覧の基本数値（閲覧数・滞在時間・読了）と、試作版ページの感想欄。
    build.mjs が site/<name>/ の各ページへ自動で差し込む。Cookie と端末保存は使わない。
    data-fb="1" で感想欄を出す。data-book="1" は絵本（#ending が見えた時だけ感想ボタンを出す）。
-   自分の閲覧を数えたくない端末では、URL に ?nopulse=1 を付けて一度開く（以後その端末は記録を休む）。 */
+   自分の端末では、URL に ?me=1 を付けて一度開く。以後その端末の記録は sid が "me-" で始まる（集計から外せる。記録は残る）。?me=0 で解除。
+   経路（ref 列）: ?from= / ?src= / ?utm_source=（+ utm_campaign）があればその値、なければ参照元ホスト、サイト内の移動は internal:<直前のページ>、どれも無ければ direct。 */
 !function(){
   if(window.__pulseLoaded)return;window.__pulseLoaded=!0;
   var EP='https://script.google.com/macros/s/AKfycbwHLV-JUWhJBRUuOBBFRwWafRCzEpHFSLCZGSaJVKbDdpmOG6cVsIotH1AMWc3AzDc1/exec';
   var sc=document.currentScript,FB=sc&&sc.getAttribute('data-fb')==='1',BOOK=sc&&sc.getAttribute('data-book')==='1';
-  var off=!1;try{if(/[?&]nopulse=1/.test(location.search))localStorage.setItem('pulse_off','1');off=localStorage.getItem('pulse_off')==='1'}catch(e){}
+  var off=!1,me=!1,q=new URLSearchParams(location.search);
+  try{
+    if(q.get('me')==='1'||q.get('nopulse')==='1'){localStorage.setItem('pulse_me','1');localStorage.removeItem('pulse_off')}
+    if(q.get('me')==='0')localStorage.removeItem('pulse_me');
+    me=localStorage.getItem('pulse_me')==='1'||localStorage.getItem('pulse_off')==='1';
+  }catch(e){}
   if(/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent))off=!0;
-  var sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+  var sid=(me?'me-':'')+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
   var page=location.pathname,dev=innerWidth<600?'mobile':innerWidth<1000?'tablet':'desktop';
   function send(o,beacon){
     if(off||EP.indexOf('http')!==0)return;
@@ -20,8 +26,13 @@
     }catch(e){}
   }
   /* 閲覧 */
-  var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
-  if(/[?&]from=qr/.test(location.search))ref='qr';
+  var host='',prev='';try{if(document.referrer){var ru=new URL(document.referrer);host=ru.hostname;prev=ru.pathname}}catch(e){}
+  function clean(v){return String(v||'').toLowerCase().replace(/[^a-z0-9_.\-\u3040-\u30ff\u4e00-\u9fff]/g,'').slice(0,40)}
+  var tag=clean(q.get('from')||q.get('src')||q.get('utm_source')),camp=clean(q.get('utm_campaign')||q.get('c'));
+  var ref;
+  if(tag)ref=camp?tag+'/'+camp:tag;
+  else if(host&&host===location.hostname)ref='internal:'+prev;
+  else ref=host||'direct';
   send({t:'pv',ref:ref,l:(navigator.language||'').slice(0,5)});
   /* 滞在（画面に出ている時間だけ数える）とスクロール到達 */
   var vis=0,t0=document.visibilityState==='visible'?Date.now():0,maxSc=0,done=!1,lastSent=-1;
