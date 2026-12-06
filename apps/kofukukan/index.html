@@ -115,6 +115,9 @@ a.hero:hover .go{opacity:.88}
 .shelf small{font-size:13.5px;font-weight:500;color:var(--sub)}
 .rows .t2{display:block;margin-top:1px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.6}
 #exp{scroll-margin-top:16px}
+.guide-tag{display:inline-block;margin-left:4px;padding:0 8px;border:1px solid var(--sub);border-radius:99px;font-family:var(--body);font-size:11px;font-weight:500;letter-spacing:.08em;line-height:1.7;color:var(--sub);align-self:center}
+.main-h{font-size:26px}
+.about{margin:34px 0 0;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;font-size:13px;line-height:1.8;color:var(--sub)}
 @media (max-width:560px){
   .what{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
@@ -135,7 +138,8 @@ a.hero:hover .go{opacity:.88}
 
 <main>
 <section>
-  <h2 class="sec-h">広福観とは</h2>
+  <h2 class="sec-h">広福観とは<span class="guide-tag">手引き</span></h2>
+  <p class="sec-d">論説を読む前の、短い要約です。</p>
   <ul class="what">
     <li><b>幸福を、広さで捉える。</b><span>幸福の豊かさを、一つの満足度ではなく、どれほど多様な幸福にひらかれているかで捉えます。</span></li>
     <li><b>幸福には、いくつもの相がある。</b><span>人や世界との関わり方には五つの相が、時間の生き方にも五つの相があります。その掛け合わせが、25相の広がりです。</span></li>
@@ -145,7 +149,50 @@ a.hero:hover .go{opacity:.88}
 </section>
 
 <section>
-  <h2 class="sec-h">思想の見取り図</h2>
+  <h2 class="sec-h main-h">論説集</h2>
+  <p class="sec-d">広福観の本文は、ここに並ぶ論説です。</p>
+  <nav class="jump" aria-label="関心から読む">
+    <a href="#s1">全体像</a>
+    <a href="#s2">思想の骨格</a>
+    <a href="#s4">社会への応用</a>
+    <a href="#exp">体験とデータ</a>
+  </nav>
+
+  <h3 class="shelf" id="s1"><span class="n">Ⅰ</span>総論</h3>
+  <ul class="rows">
+    <li><a href="https://kagiri-irodori.kuniakimat1.chatgpt.site/"><span class="k">総論「限りと彩り」</span><b>彩りある世界で、限りある自分はどう生きるか</b><span class="d">限りある自分が、彩りある世界をどう生きるか。有限性から広福の旅までを一続きに語る、全体の入口。</span><span class="m">論説・2026年8月</span></a></li>
+  </ul>
+
+  <h3 class="shelf" id="s2"><span class="n">Ⅱ</span>思想の基礎 <small>― 有限性と四ツ原理</small></h3>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/nb70a7c439dc9"><b>人生の有限性と四つの前提</b><span class="d">人は世界の一部で、人生には終わりがある。その二つの限りのもとに、圧・熱・滅・切という四つの原理が現れる。</span><span class="m">note・2026年8月</span></a></li>
+  </ul>
+
+  <h3 class="shelf" id="s3"><span class="n">Ⅲ</span>世界の多相性 <small>― 関係相・時間相</small></h3>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/n7cdc62a496c2"><span class="k">関係相</span><b>「知性の熱力学」その個人史と日本の課題</b><span class="d">人の集まりにも、気体・液体・固体のような相がある。圧と熱の二軸で、関係のかたちを捉える。</span><span class="m">note・2026年3月</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/nfe1aefc199df"><span class="k">時間相</span><b>48歳に自覚する時間の構造</b><span class="d">人生の時間は、ただ過ぎるのではない。瞬・進・頂・回・久という五つの相から、その質の違いを捉える。</span><span class="m">note・2026年1月</span></a></li>
+  </ul>
+
+  <h3 class="shelf" id="s4"><span class="n">Ⅳ</span>現実を読む <small>― 個人・組織・日本社会</small></h3>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/n03cd057488fc"><b>私たちは、四つの幻想から卒業できていない</b><span class="d">人は何を手放すことで大人になるのか。四ツ原理を「四つの幻想」から捉え、個人の成熟と社会の停滞をつなぐ。</span><span class="m">note・2026年8月</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/n2061349b761c"><b>脱皮できない日本 ― 結婚・終身雇用・学歴主義と低熱高圧社会</b><span class="d">中身を失った形式が、外骨格のように残り続けるのはなぜか。低熱高圧という日本社会の姿。</span><span class="m">note・2026年4月</span></a></li>
+    <li><a href="https://kuniakimat.com/societalstrategy/"><b>社会戦略フォーラム ライブラリ</b><span class="d">世界のベンチマークデータから、日本の成長と幸福の道筋を探る研究。</span></a></li>
+  </ul>
+
+  <h3 class="shelf" id="s5"><span class="n">Ⅴ</span>源流と隣接思想</h3>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/ne01f3b19b71a"><span class="k">源流</span><b>幸福フレーム体系はどこから来たか。僕の思考の基底</b><span class="d">有限性と部分性への直観から、四ツ原理、関係相・時間相、広福観へ。この体系が生まれた思考の源流。</span><span class="m">note・2026年8月</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/ndd5e08cfedab"><span class="k">広福観の初期稿</span><b>「広福観」──幸福を“拡張可能なもの”として捉え直す思想</b><span class="d">幸福は、取り合うものから広げるものへ。狭福と広福の対比から、幸福の射程を描く。</span><span class="m">note・2026年1月</span></a></li>
+    <li><a href="https://kuniakimat.com/chugo/"><span class="k">隣接思想</span><b>多元中合</b><span class="d">両極のあいだに「中」を見出す、もうひとつの思索の目次。</span></a></li>
+    <li><a href="https://kuniakimat.com/kinomi/"><span class="k">隣接研究</span><b>木の実をひとつ</b><span class="lb proto">試作版</span><span class="d">社会意識の研究（恩源継承論）の入口となる絵本。</span></a></li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec-h">思想の見取り図<span class="guide-tag">手引き</span></h2>
+  <p class="sec-d">論説に出てくる言葉のつながりを、一枚にまとめた案内図です。</p>
   <ol class="steps">
     <li>
       <h3>人生の有限性 ― 部分性と期限性</h3>
@@ -202,47 +249,6 @@ a.hero:hover .go{opacity:.88}
   </ol>
 </section>
 
-<section>
-  <h2 class="sec-h">論説集</h2>
-  <nav class="jump" aria-label="関心から読む">
-    <a href="#s1">全体像</a>
-    <a href="#s2">思想の骨格</a>
-    <a href="#s4">社会への応用</a>
-    <a href="#exp">体験とデータ</a>
-  </nav>
-
-  <h3 class="shelf" id="s1"><span class="n">Ⅰ</span>総論</h3>
-  <ul class="rows">
-    <li><a href="https://kagiri-irodori.kuniakimat1.chatgpt.site/"><span class="k">総論「限りと彩り」</span><b>彩りある世界で、限りある自分はどう生きるか</b><span class="d">限りある自分が、彩りある世界をどう生きるか。有限性から広福の旅までを一続きに語る、全体の入口。</span><span class="m">論説・2026年8月</span></a></li>
-  </ul>
-
-  <h3 class="shelf" id="s2"><span class="n">Ⅱ</span>思想の基礎 <small>― 有限性と四ツ原理</small></h3>
-  <ul class="rows">
-    <li><a href="https://note.com/kuniakimat/n/nb70a7c439dc9"><b>人生の有限性と四つの前提</b><span class="d">人は世界の一部で、人生には終わりがある。その二つの限りのもとに、圧・熱・滅・切という四つの原理が現れる。</span><span class="m">note・2026年8月</span></a></li>
-  </ul>
-
-  <h3 class="shelf" id="s3"><span class="n">Ⅲ</span>世界の多相性 <small>― 関係相・時間相</small></h3>
-  <ul class="rows">
-    <li><a href="https://note.com/kuniakimat/n/n7cdc62a496c2"><span class="k">関係相</span><b>「知性の熱力学」その個人史と日本の課題</b><span class="d">人の集まりにも、気体・液体・固体のような相がある。圧と熱の二軸で、関係のかたちを捉える。</span><span class="m">note・2026年3月</span></a></li>
-    <li><a href="https://note.com/kuniakimat/n/nfe1aefc199df"><span class="k">時間相</span><b>48歳に自覚する時間の構造</b><span class="d">人生の時間は、ただ過ぎるのではない。瞬・進・頂・回・久という五つの相から、その質の違いを捉える。</span><span class="m">note・2026年1月</span></a></li>
-  </ul>
-
-  <h3 class="shelf" id="s4"><span class="n">Ⅳ</span>現実を読む <small>― 個人・組織・日本社会</small></h3>
-  <ul class="rows">
-    <li><a href="https://note.com/kuniakimat/n/n03cd057488fc"><b>私たちは、四つの幻想から卒業できていない</b><span class="d">人は何を手放すことで大人になるのか。四ツ原理を「四つの幻想」から捉え、個人の成熟と社会の停滞をつなぐ。</span><span class="m">note・2026年8月</span></a></li>
-    <li><a href="https://note.com/kuniakimat/n/n2061349b761c"><b>脱皮できない日本 ― 結婚・終身雇用・学歴主義と低熱高圧社会</b><span class="d">中身を失った形式が、外骨格のように残り続けるのはなぜか。低熱高圧という日本社会の姿。</span><span class="m">note・2026年4月</span></a></li>
-    <li><a href="https://kuniakimat.com/societalstrategy/"><b>社会戦略フォーラム ライブラリ</b><span class="d">世界のベンチマークデータから、日本の成長と幸福の道筋を探る研究。</span></a></li>
-  </ul>
-
-  <h3 class="shelf" id="s5"><span class="n">Ⅴ</span>源流と隣接思想</h3>
-  <ul class="rows">
-    <li><a href="https://note.com/kuniakimat/n/ne01f3b19b71a"><span class="k">源流</span><b>幸福フレーム体系はどこから来たか。僕の思考の基底</b><span class="d">有限性と部分性への直観から、四ツ原理、関係相・時間相、広福観へ。この体系が生まれた思考の源流。</span><span class="m">note・2026年8月</span></a></li>
-    <li><a href="https://note.com/kuniakimat/n/ndd5e08cfedab"><span class="k">広福観の初期稿</span><b>「広福観」──幸福を“拡張可能なもの”として捉え直す思想</b><span class="d">幸福は、取り合うものから広げるものへ。狭福と広福の対比から、幸福の射程を描く。</span><span class="m">note・2026年1月</span></a></li>
-    <li><a href="https://kuniakimat.com/chugo/"><span class="k">隣接思想</span><b>多元中合</b><span class="d">両極のあいだに「中」を見出す、もうひとつの思索の目次。</span></a></li>
-    <li><a href="https://kuniakimat.com/kinomi/"><span class="k">隣接研究</span><b>木の実をひとつ</b><span class="lb proto">試作版</span><span class="d">社会意識の研究（恩源継承論）の入口となる絵本。</span></a></li>
-  </ul>
-</section>
-
 <section id="exp">
   <h2 class="sec-h">体験とデータ</h2>
   <p class="sec-d">広福観を、体験し、確かめる。</p>
@@ -252,6 +258,8 @@ a.hero:hover .go{opacity:.88}
     <li><a href="https://kuniakimat.com/happiness-map/happiness-story.html"><span class="k">小説</span><b>小説で読む広福の旅</b><span class="lb proto">試作版</span><span class="d">一人の男の人生を追い、幸福の感度が広がっていく様子を読む。</span></a></li>
   </ul>
 </section>
+
+<p class="about">このページは、論説への案内です。「広福観とは」と「思想の見取り図」は、松村有晃の論説をもとにAIが編集した暫定の手引きで、広福観そのものの言葉は各論説の本文にあります。</p>
 
 <aside class="foot">
   <a href="https://kuniakimat.com/societalstrategy/">社会戦略フォーラム ライブラリへ →</a>
