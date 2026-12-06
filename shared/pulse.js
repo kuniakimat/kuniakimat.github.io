@@ -1,12 +1,12 @@
 /* pulse.js: 閲覧の基本数値（閲覧数・滞在時間・読了）と、試作版ページの感想欄。
    build.mjs が site/<name>/ の各ページへ自動で差し込む。Cookie と端末保存は使わない。
-   data-fb="1" で感想欄を出す。data-book="1" は絵本（#ending が見えた時だけ感想ボタンを出す）。
+   data-fb="1" で感想欄を出す（ページ末尾）。data-end="sel:CSS" / "text:文言" で、その条件が成り立つ最終画面にだけ出す。data-book="1" は絵本（#ending が見えた時だけ感想ボタンを出す）。
    自分の端末では、URL に ?me=1 を付けて一度開く。以後その端末の記録は sid が "me-" で始まる（集計から外せる。記録は残る）。?me=0 で解除。
    経路（ref 列）: ?from= / ?src= / ?utm_source=（+ utm_campaign）があればその値、なければ参照元ホスト、サイト内の移動は internal:<直前のページ>、どれも無ければ direct。 */
 !function(){
   if(window.__pulseLoaded)return;window.__pulseLoaded=!0;
   var EP='https://script.google.com/macros/s/AKfycbwHLV-JUWhJBRUuOBBFRwWafRCzEpHFSLCZGSaJVKbDdpmOG6cVsIotH1AMWc3AzDc1/exec';
-  var sc=document.currentScript,FB=sc&&sc.getAttribute('data-fb')==='1',BOOK=sc&&sc.getAttribute('data-book')==='1';
+  var sc=document.currentScript,FB=sc&&sc.getAttribute('data-fb')==='1',BOOK=sc&&sc.getAttribute('data-book')==='1',END=(sc&&sc.getAttribute('data-end'))||'';
   var off=!1,me=!1,q=new URLSearchParams(location.search);
   try{
     if(q.get('me')==='1'||q.get('nopulse')==='1'){localStorage.setItem('pulse_me','1');localStorage.removeItem('pulse_off')}
@@ -101,6 +101,13 @@
       sync();
     }else{
       var w=document.createElement('div');w.className='pl-wrap';w.appendChild(card());
+      /* data-end="sel:CSS" または "text:文言" があれば、最終画面になるまで感想欄を隠す（画面が切り替わる診断用） */
+      if(END){
+        w.style.display='none';
+        var chk=function(){var ok=!1;try{ok=END.indexOf('sel:')===0?!!document.querySelector(END.slice(4)):document.body.innerText.indexOf(END.slice(5))>=0}catch(e){}w.style.display=ok?'':'none'};
+        new MutationObserver(chk).observe(document.body,{childList:!0,subtree:!0,attributes:!0,characterData:!0});
+        setInterval(chk,1000);chk();
+      }
       var foot=document.querySelector('.qrs-foot');
       if(foot&&foot.parentNode)foot.parentNode.insertBefore(w,foot);else document.body.appendChild(w);
     }
