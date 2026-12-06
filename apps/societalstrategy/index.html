@@ -144,6 +144,9 @@ svg.thumb{height:auto}
 .rt{display:block;width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--inner)}
 .app .rt{grid-row:1 / span 2}
 .wide-t,.rt-b{display:block;min-width:0}
+.app .cat{position:absolute;top:-11px;right:14px;padding:1px 10px;border-radius:3px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;letter-spacing:.1em}
+.sub .app{margin-top:6px}
+.sub .talks{margin-top:16px}
 .rows.small .row.has-t{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
 .rt.ph{display:grid;place-items:center;color:var(--accent)}
 .rt.ph svg{width:28px;height:28px}
@@ -246,7 +249,7 @@ a.item.core:hover .go{opacity:.88}
     <span class="wide-t">
     <span class="eyebrow"><svg><use href="#i-video"/></svg><b>動画</b>2025年・30分</span>
     <h3>Rakuten AI Optimism 2025　講演</h3>
-    <p>1000人超の聴衆で、歴代最高の反響を頂きました。</p>
+    <p>1000人を超える会場で、大きな反響をいただいた講演です。</p>
     <span class="go">動画を見る →</span>
     </span></a>
 </section>
@@ -254,21 +257,22 @@ a.item.core:hover .go{opacity:.88}
 <section>
   <div class="sub">
     <h3 class="sub-h">関連コンテンツ</h3>
-    <p class="talks"><span>対談記事</span>
-      <a href="https://hatarakigai.openwork.jp/posts/56316449/">OpenWork 大澤陽樹さん</a>
-    </p>
     <a class="app" href="https://chiyo400.github.io/World-Effect-Benchmark/">
       <img class="rt" src="data:image/jpeg;base64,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" alt="">
       <span class="t">社会戦略のデータ分析　ベンチマークデータを自分で分析してみる</span>
-      <h3>World Effect Benchmark<small>分析アプリ</small><span class="lb proto">試作版</span></h3>
+      <span class="cat">分析ツール</span>
+      <h3>World Effect Benchmark<span class="lb proto">試作版</span></h3>
       <span class="chev" aria-hidden="true">→</span>
     </a>
+    <p class="talks"><span>対談記事</span>
+      <a href="https://hatarakigai.openwork.jp/posts/56316449/">OpenWork 大澤陽樹さん</a>
+    </p>
   </div>
 </section>
 </div>
 
 <div class="zone other">
-<p class="zone-h">関連研究<small>根本要因への構造分析</small></p>
+<p class="zone-h">関連する研究<small>根本要因としての幸福観と社会観</small></p>
 
 <section>
   <div class="block">
