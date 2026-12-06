@@ -485,6 +485,23 @@ a{color:inherit!important}
 .profile-icon{color:#bbb!important}
 
 </style>
+<style id="share-css">
+.shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
+.shb-tag{display:inline-block;font-size:10px;letter-spacing:.14em;color:#111;background:#ddd;padding:2px 9px;margin-bottom:10px}
+.shb-tag2{background:#8fb8d8}
+.shb-ttl{font-size:14px;font-family:'Shippori Mincho',serif;font-weight:700;color:#ddd;margin:0 0 8px;line-height:1.5}
+.shb-txt{font-size:12px;color:#aaa;line-height:1.8;margin:0 0 14px;font-weight:300}
+.shb-url{font-size:11px;color:#999;word-break:break-all;margin-bottom:14px;padding:12px;background:#111;border:1px solid #2a2a2a;min-height:36px;line-height:1.7}
+.shb-row{display:flex;flex-wrap:wrap;gap:8px}
+.shb-main{background:#ddd;color:#111;border:none;padding:11px 20px;font-size:12px;letter-spacing:.08em;cursor:pointer;font-family:'Noto Sans JP',sans-serif;font-weight:500}
+.shb-sub{background:transparent;color:#ddd;border:1px solid #666;padding:11px 18px;font-size:12px;letter-spacing:.08em;cursor:pointer;font-family:'Noto Sans JP',sans-serif}
+.shqr{position:fixed;inset:0;z-index:2147483002;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:16px}
+.shqr-card{background:#fff;color:#111;border-radius:16px;padding:20px;max-width:340px;width:100%;text-align:center}
+.shqr-card .shb-main{background:#111;color:#fff}.shqr-card .shb-sub{color:#111;border-color:#999}
+.shqr-ttl{font-size:14px;font-weight:700;margin:0 0 12px}
+.shqr-code{background:#fff;padding:6px}.shqr-code svg{width:100%;height:auto;display:block}
+.shqr-sub{font-size:11px;color:#555;margin:10px 0 14px;word-break:break-all;line-height:1.5}
+</style>
 </head>
 <body>
 <div id="prog" style="width:0%"></div>
@@ -616,12 +633,31 @@ a{color:inherit!important}
     </div>
     <div id="share-section" style="display:none;margin:24px 0">
       <span class="sec" style="margin-top:0">この地図を保存・シェアする</span>
-      <div style="border:1px solid #222;border-top:2px solid #666;background:#141414;padding:20px 20px 18px">
-        <p style="font-size:14px;font-family:'Shippori Mincho',serif;font-weight:700;color:#ddd;margin-bottom:8px;line-height:1.5">このページにまた戻りたいときは、URLを保存してください。</p>
-        <p style="font-size:12px;color:#aaa;line-height:1.8;margin-bottom:16px;font-weight:300">友人に送れば、あなたの幸福地図を見てもらえます。相手も診断を受ければ、2つの地図を見比べられます。</p>
-        <div id="share-url-display" style="font-size:11px;color:#999;word-break:break-all;margin-bottom:14px;padding:12px;background:#111;border:1px solid #2a2a2a;min-height:36px;line-height:1.7"></div>
-        <button onclick="copyShareURL()" id="copy-btn" style="background:#ddd;color:#111;border:none;padding:11px 24px;font-size:12px;letter-spacing:.1em;cursor:pointer;font-family:'Noto Sans JP',sans-serif;font-weight:500">URLをコピー</button>
+      <div class="shb">
+        <span class="shb-tag">あなたの結果</span>
+        <p class="shb-ttl">結果つきで共有する</p>
+        <p class="shb-txt">受け取った人は、あなたの幸福地図を見られます。相手も診断を受ければ、2つの地図を見比べられます。このURLを保存すれば、あとから結果に戻れます。</p>
+        <div id="share-url-display" class="shb-url"></div>
+        <div class="shb-row">
+          <button type="button" class="shb-main" id="copy-btn" onclick="copyShareURL()">URLをコピー</button>
+          <button type="button" class="shb-sub" onclick="showShareQR('result')">QRを表示</button>
+          <button type="button" class="shb-sub share-native" style="display:none" onclick="sendShare('result')">送る</button>
+        </div>
       </div>
+      <div class="shb">
+        <span class="shb-tag shb-tag2">診断をすすめる</span>
+        <p class="shb-ttl">診断の入口だけを共有する</p>
+        <p class="shb-txt">友人が自分の回答から、自分の幸福地図を描きます。あなたの結果は届かず、診断のはじまりの画面が開きます。</p>
+        <div id="invite-url-display" class="shb-url"></div>
+        <div class="shb-row">
+          <button type="button" class="shb-main" id="invite-copy-btn" onclick="copyInviteURL()">URLをコピー</button>
+          <button type="button" class="shb-sub" onclick="showShareQR('invite')">QRを表示</button>
+          <button type="button" class="shb-sub share-native" style="display:none" onclick="sendShare('invite')">送る</button>
+        </div>
+      </div>
+    </div>
+    <div id="shqr" class="shqr" style="display:none" role="dialog" aria-modal="true" onclick="if(event.target===this)closeShareQR()">
+      <div class="shqr-card"><p class="shqr-ttl" id="shqr-ttl"></p><div class="shqr-code" id="shqr-code"></div><p class="shqr-sub" id="shqr-sub"></p><div class="shb-row" style="justify-content:center"><button type="button" class="shb-main" id="shqr-copy">URLをコピー</button><button type="button" class="shb-sub" onclick="closeShareQR()">閉じる</button></div></div>
     </div>
     <div class="foot"><button class="btn-s" onclick="showScreen('pg-land');window.scrollTo(0,0)">← トップへ戻る</button><button class="btn-s" id="btn-restart" onclick="restart()">最初から</button></div>
   </div>
@@ -707,38 +743,57 @@ function startOwnQuiz(){
 }
 
 /* ── シェアURL ──────────────────────────────────────── */
+function _origin(){
+  var o=window.location.origin,p=window.location.pathname;
+  if(!o||o==='null'){o='https://kuniakimat.com';p='/happiness/';}
+  return {o:o,p:p};
+}
 function buildShareURL(){
-  var origin=window.location.origin;
-  var pathname=window.location.pathname;
-  // file:// or srcdoc環境では origin が "null" になる → GitHub PagesのURLをフォールバック
-  if(!origin||origin==='null'){
-    origin='https://kuniakimat.github.io';
-    pathname='/happiness/';
-  }
-  // スコアをURLに埋め込む（友人が開いたとき結果を表示するため）
-  var s=[];
+  var b=_origin(),s=[];
   for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)s.push(scores[ki][ji]);
-  return origin+pathname+'?uuid='+myUUID+'&s='+s.join(',');
+  return b.o+b.p+'?uuid='+myUUID+'&s='+s.join(',');
 }
-function copyShareURL(){
-  var url=buildShareURL();
+function buildInviteURL(){var b=_origin();return b.o+b.p+'?from=invite';}
+function _shareUrl(kind){return kind==='invite'?buildInviteURL():buildShareURL();}
+var _lbl={'copy-btn':'URLをコピー','invite-copy-btn':'URLをコピー','shqr-copy':'URLをコピー'};
+function _done(id){var btn=document.getElementById(id);if(btn){btn.textContent='コピーしました ✓';setTimeout(function(){btn.textContent=_lbl[id]||'URLをコピー';},2500);}}
+function _copy(url,id){
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(function(){
-      var btn=document.getElementById('copy-btn');
-      if(btn){btn.textContent='コピーしました ✓';setTimeout(function(){btn.textContent='URLをコピー';},2500);}
-    }).catch(function(){_fallbackCopy(url);});
-  }else{_fallbackCopy(url);}
+    navigator.clipboard.writeText(url).then(function(){_done(id);}).catch(function(){_fallbackCopy(url,id);});
+  }else{_fallbackCopy(url,id);}
 }
-function _fallbackCopy(text){
+function copyShareURL(){_copy(buildShareURL(),'copy-btn');}
+function copyInviteURL(){_copy(buildInviteURL(),'invite-copy-btn');}
+function _fallbackCopy(text,id){
   var ta=document.createElement('textarea');
   ta.value=text;ta.style.cssText='position:fixed;top:-9999px;left:-9999px';
   document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');
-    var btn=document.getElementById('copy-btn');
-    if(btn){btn.textContent='コピーしました ✓';setTimeout(function(){btn.textContent='URLをコピー';},2500);}
-  }catch(e){}
+  try{document.execCommand('copy');_done(id);}catch(e){}
   document.body.removeChild(ta);
 }
+function sendShare(kind){
+  var url=_shareUrl(kind);
+  if(navigator.share){navigator.share({title:'広福観 — 幸福の地図',url:url}).catch(function(){});}
+  else{_copy(url,kind==='invite'?'invite-copy-btn':'copy-btn');}
+}
+function showShareQR(kind){
+  var url=_shareUrl(kind);
+  if(typeof window.__qrsLib!=='function'){_copy(url,kind==='invite'?'invite-copy-btn':'copy-btn');return;}
+  var q=window.__qrsLib(0,'M');q.addData(url);q.make();
+  document.getElementById('shqr-code').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true});
+  document.getElementById('shqr-ttl').textContent=kind==='invite'?'診断をすすめるQR':'あなたの結果のQR';
+  document.getElementById('shqr-sub').textContent=kind==='invite'?'読み取ると診断のはじまりの画面が開きます':'読み取ると、あなたの幸福地図が開きます';
+  document.getElementById('shqr-copy').onclick=function(){_copy(url,'shqr-copy');};
+  document.getElementById('shqr').style.display='flex';
+}
+function closeShareQR(){document.getElementById('shqr').style.display='none';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeShareQR();});
+window.addEventListener('DOMContentLoaded',function(){
+  if(navigator.share){var n=document.querySelectorAll('.share-native');for(var i=0;i<n.length;i++)n[i].style.display='';}
+});
+/* ページ全体の「このページを共有」は常に入口URL（結果を含めない） */
+window.__qrsUrl=function(){var u=new URL(location.href);u.searchParams.delete('uuid');u.searchParams.delete('s');u.searchParams.delete('from');return u.toString();};
+var as=null,ageEl=null,genderEl=null;
 
 
 
@@ -1194,6 +1249,7 @@ function showResults(){
       shareEl.style.display='block';
       var urlEl=document.getElementById('share-url-display');
       if(urlEl)urlEl.textContent=buildShareURL();
+      var invEl=document.getElementById('invite-url-display');if(invEl)invEl.textContent=buildInviteURL();
     }
     // 友人CTAは非表示
     var friendEl=document.getElementById('friend-cta');
