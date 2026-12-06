@@ -231,12 +231,12 @@ const QR_BOOK = ['kinomi'];
 const BOOK_SNIPPET = '<style>.qrs-foot{display:none!important}' +
   '.qrs-book{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:2147482000;' +
   'align-items:center;gap:8px;border:1px solid var(--qrs-bd);background:var(--qrs-bg);color:var(--qrs-fg);cursor:pointer;-webkit-tap-highlight-color:transparent;' +
-  'font:600 13px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding:11px 16px;border-radius:12px;white-space:nowrap}' +
+  'font:400 12px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding:11px 16px;border-radius:12px;white-space:nowrap}' +
   '.qrs-book svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}@media print{.qrs-book{display:none!important}}</style>' +
   '<script>(function(){var b;function ico(){var s=document.querySelector(".qrs-foot svg");return s?s.outerHTML:""}' +
   'function open(e){e.stopPropagation();var f=document.querySelector(".qrs-foot button");if(f)f.click()}' +
   'function sync(){if(!b)return;var on=["cover","ending"].some(function(id){var el=document.getElementById(id);return el&&getComputedStyle(el).display!=="none"});b.style.display=on?"inline-flex":"none"}' +
-  'window.addEventListener("load",function(){b=document.createElement("button");b.type="button";b.className="qrs-book";b.innerHTML=ico()+"このページをQRで共有";' +
+  'window.addEventListener("load",function(){b=document.createElement("button");b.type="button";b.className="qrs-book";b.innerHTML=ico()+"このページを共有";' +
   'b.addEventListener("click",open);document.body.appendChild(b);var mo=new MutationObserver(sync);' +
   '["cover","ending"].forEach(function(id){var el=document.getElementById(id);if(el)mo.observe(el,{attributes:true,attributeFilter:["style"]})});sync()})})()</script>';
 function injectQr(dir, app) {
