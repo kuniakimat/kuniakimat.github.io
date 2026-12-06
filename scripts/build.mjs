@@ -262,7 +262,12 @@ for (const a of APP_NAMES) qrInjected += injectQr(p('site/' + a), a);
 
 // ---------- 全アプリに閲覧計測（shared/pulse.js）を差し込む ----------
 // 閲覧数・滞在時間・読了を Cookie なしで記録する。試作版のページ（PULSE_FB）には末尾に感想欄も出す。
-const PULSE_FB = ['kinomi/index.html', 'onehour/index.html', 'country/index.html', 'sons/index.html', 'sons_story/index.html', 'happiness-map/happiness-story.html'];
+// 感想欄を出すページ（読者向けのコンテンツは基本すべて）。出さないもの: 入口・一覧（index, societalstrategy, socialstrategy）、
+// 管理・作業用（admin, workshop, group）、旧版の複製（happiness-map の index/index_fix/日付つき版、chugo の複製）
+const PULSE_FB = ['kinomi/index.html', 'onehour/index.html', 'country/index.html', 'sons/index.html', 'sons_story/index.html', 'sons_fable/index.html',
+  'character/index.html', 'chugo/index.html', 'happiness/index.html', 'happiness-map/happiness-story.html', 'happiness-map/happiness-report.html'];
+// 画面が切り替わる診断は、最終画面にだけ出す（sel: は要素が現れたら、text: は文言が現れたら）
+const PULSE_END = { 'sons/index.html': 'text:診断は、ここで一区切りです', 'happiness/index.html': 'sel:#pg-res.on' };
 const PULSE_BOOK = ['kinomi'];
 function injectPulse(dir, app, rel) {
   if (!fs.existsSync(dir)) return 0;
@@ -274,7 +279,8 @@ function injectPulse(dir, app, rel) {
     if (/admin|debug/i.test(e.name)) continue;
     const t = fs.readFileSync(f, 'utf8');
     if (t.includes('/shared/pulse.js')) continue;
-    const attrs = (PULSE_FB.includes(app + '/' + rel + e.name) ? ' data-fb="1"' : '') + (PULSE_BOOK.includes(app) ? ' data-book="1"' : '');
+    const key = app + '/' + rel + e.name;
+    const attrs = (PULSE_FB.includes(key) ? ' data-fb="1"' : '') + (PULSE_END[key] ? ` data-end="${PULSE_END[key]}"` : '') + (PULSE_BOOK.includes(app) ? ' data-book="1"' : '');
     const tag = `<script src="/shared/pulse.js"${attrs} defer></script>`;
     const i = t.toLowerCase().lastIndexOf('</body>');
     fs.writeFileSync(f, i >= 0 ? t.slice(0, i) + tag + '\n' + t.slice(i) : t + '\n' + tag + '\n');
