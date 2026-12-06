@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>広福観 ― 世界観と人生観</title>
+<meta name="description" content="彩りある世界で、限りある自分はどう生きるか。広福観の論説と記事への案内です。">
+<meta property="og:title" content="広福観 ― 世界観と人生観">
+<meta property="og:description" content="彩りある世界で、限りある自分はどう生きるか。広福観の論説と記事への案内。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f6; --panel:#ffffff; --inner:#f3f5f6; --ink:#14202a; --sub:#55646f; --line:#d6dde2; --accent:#0b6a6e; --accent-ink:#ffffff; --rec:#a85a00; --rec-ink:#ffffff;
+  --display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1519; --panel:#162027; --inner:#0e1519; --ink:#e8eef1; --sub:#9db0bc; --line:#2a3944; --accent:#66c6ca; --accent-ink:#06191a; --rec:#f2b45a; --rec-ink:#231400; color-scheme:dark;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.8;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 0}
+.crumb{margin:0;font-size:12.5px;letter-spacing:.1em;color:var(--sub);font-weight:700}
+.crumb a{color:var(--accent);text-decoration:none}
+h1{margin:10px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(28px,6.4vw,40px);line-height:1.3}
+.intro{margin:14px 0 0;max-width:36em;font-size:15px;line-height:1.9;color:var(--sub)}
+section{padding:30px 0 0}
+.sec-h{margin:0;display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;line-height:1.4}
+.sec-h .n{font-family:var(--body);font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.sec-d{margin:4px 0 0;font-size:13.5px;color:var(--sub);line-height:1.7}
+
+/* 総論 */
+.hero{display:block;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:24px 24px 22px;text-decoration:none;color:inherit}
+.hero .tag{display:block;font-size:12.5px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.hero h2{margin:6px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(24px,5.4vw,32px);line-height:1.35}
+.hero .sub{display:block;margin-top:4px;font-size:15px;font-weight:700;color:var(--ink)}
+.hero p{margin:10px 0 0;color:var(--sub);font-size:14.5px;line-height:1.85;max-width:36em}
+.meta{display:block;margin-top:6px;font-size:12px;color:var(--sub)}
+.go{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:700}
+a.hero:hover .go{opacity:.88}
+
+/* 見取り図 */
+.map{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.map ol{margin:0;padding:0;list-style:none}
+.map li{display:grid;grid-template-columns:9.5em 1fr;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.7}
+.map li:first-child{border-top:0;padding-top:2px}
+.map li:last-child{padding-bottom:2px}
+.map b{font-weight:700;color:var(--ink)}
+.map span{color:var(--sub)}
+.map li::before{content:none}
+
+/* まず読む3本 */
+.first{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:f}
+.first a{display:block;background:var(--panel);border:1.5px solid var(--accent);border-radius:10px;padding:12px 14px 14px;text-decoration:none;color:inherit;counter-increment:f}
+.first a::before{content:counter(f);display:block;font-family:var(--display);font-size:22px;font-weight:800;color:var(--accent);line-height:1.2}
+.first b{display:block;margin-top:2px;font-size:14.5px;font-weight:700;line-height:1.55;color:var(--accent);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.first span{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.6}
+.first a:hover b{text-decoration-color:var(--accent)}
+
+/* 記事の行 */
+.rows{margin:12px 0 0;padding:0;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.rows li{border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0}
+.rows a{display:block;position:relative;padding:14px 44px 14px 18px;text-decoration:none;color:inherit}
+.rows a::after{content:"→";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700}
+.rows .k{display:block;font-size:12px;letter-spacing:.08em;color:var(--sub);font-weight:700}
+.rows b{display:inline;font-size:16px;font-weight:700;line-height:1.6;color:var(--accent);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.rows a:hover b{text-decoration-color:var(--accent)}
+.rows .d{display:block;margin-top:3px;font-size:13.5px;color:var(--sub);line-height:1.75}
+.rows .m{display:block;margin-top:2px;font-size:12px;color:var(--sub)}
+.lb.proto{display:inline-block;margin-left:8px;border:1px solid var(--sub);color:var(--sub);border-radius:2px;font-size:8.5px;font-weight:500;letter-spacing:.04em;line-height:1.5;padding:0 4px;transform:rotate(5deg);background:var(--panel);opacity:.85;vertical-align:2px;white-space:nowrap}
+
+.foot{margin-top:40px;padding:22px 0 56px;border-top:1px solid var(--line);font-size:14.5px}
+.foot a{font-weight:700;color:var(--accent);text-underline-offset:3px}
+
+@media (max-width:560px){
+  header{padding-top:28px}
+  .hero{padding:20px 18px 18px}
+  .first{grid-template-columns:1fr}
+  .first a{display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:10px 12px 12px}
+  .first a::before{grid-row:1 / span 2}
+  .first b{margin-top:0}
+  .map li{grid-template-columns:1fr;gap:0}
+  .rows a{padding:13px 38px 13px 14px}
+  .rows a::after{right:12px}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--inner:#fff;--ink:#000;--sub:#333;--line:#999;--accent:#0b6a6e;--accent-ink:#fff;color-scheme:light}
+  body{font-size:11pt}
+  header{padding-top:0}
+  .hero,.rows li,.first a,.map{break-inside:avoid}
+  .go{background:#fff;color:#000;border:1px solid #000}
+  .rows a{padding-right:18px}
+  .rows a::after,.hero::after,.first a::after{content:attr(href);position:static;transform:none;display:block;font-size:9pt;font-weight:400;color:#333;word-break:break-all}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="crumb"><a href="https://kuniakimat.com/societalstrategy/">社会戦略フォーラム ライブラリ</a>　／　幸福の研究</p>
+  <h1>広福観 ― 世界観と人生観</h1>
+  <p class="intro">彩りある世界で、限りある自分はどう生きるか。人と世界の関係、時間の多相性、幸福の広がり。その背景にある原理を、論説と記事で紹介します。</p>
+</header>
+
+<main>
+<a class="hero" href="https://kagiri-irodori.kuniakimat1.chatgpt.site/">
+  <span class="tag">総論</span>
+  <h2>限りと彩り</h2>
+  <span class="sub">彩りある世界で、限りある自分はどう生きるか。</span>
+  <p>人生の有限性から、広福観、四ツ原理と四幻想、日本社会の課題、広福の旅までを、一つの話として読める論説です。</p>
+  <span class="meta">論説・2026年8月</span>
+  <span class="go">論説を読む →</span>
+</a>
+
+<section>
+  <h2 class="sec-h">まず読む3本</h2>
+  <div class="first">
+    <a href="https://kagiri-irodori.kuniakimat1.chatgpt.site/"><b>限りと彩り</b><span>全体を一つの話で</span></a>
+    <a href="https://note.com/kuniakimat/n/n03cd057488fc"><b>四つの幻想から卒業できていない</b><span>原理を身近な問いから</span></a>
+    <a href="https://note.com/kuniakimat/n/n7cdc62a496c2"><b>知性の熱力学</b><span>関係相を個人史から</span></a>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-h">体系の見取り図</h2>
+  <p class="sec-d">診断などの身近な体験から入り、下から上へ遡って読むこともできます。</p>
+  <div class="map">
+    <ol>
+      <li><b>人生の有限性</b><span>部分性（自分は世界の一部である）と、期限性（人生には時間の限りがある）</span></li>
+      <li><b>四ツ原理</b><span>圧（つながる）・熱（ばらける）・滅（きえゆく）・切（わかれる）</span></li>
+      <li><b>世界の多相性</b><span>関係相（圧×熱）：自・合・他・共・理　／　時間相（滅×切）：瞬・進・頂・回・久</span></li>
+      <li><b>広福観</b><span>関係相と時間相を掛け合わせた25相の世界観・幸福観。多様な相のあいだを動いていく「広福の旅」</span></li>
+      <li><b>現実への応用</b><span>個人の幸福、恩源継承論、社会戦略、組織とリーダーシップ</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec-h"><span class="n">Ⅰ</span>世界の多相性</h2>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/n7cdc62a496c2"><span class="k">関係相</span><b>「知性の熱力学」その個人史と日本の課題</b><span class="d">建築、マッキンゼー、博報堂という異なる思考文化の経験から、気体・液体・固体としての知性と、圧と熱の二軸を説明します。</span><span class="m">note・2026年3月</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/nfe1aefc199df"><span class="k">時間相</span><b>48歳に自覚する時間の構造</b><span class="d">自身の人生経験から時間の五つの相を説明し、関係相と合わせた広福観へつなぎます。</span><span class="m">note・2026年1月</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/ndd5e08cfedab"><span class="k">概念解説</span><b>「広福観」──幸福を“拡張可能なもの”として捉え直す思想</b><span class="d">幸福の射程と広がり、個人と社会にとっての効用を整理しています。2026年1月時点の整理です。</span><span class="m">note・2026年1月</span></a></li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec-h"><span class="n">Ⅱ</span>世界を成立させる原理</h2>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/n03cd057488fc"><span class="k">四幻想</span><b>私たちは、四つの幻想から卒業できていない</b><span class="d">人間の成熟という身近な問いから、四ツ原理と四つの幻想を説明し、日本社会の構造へ広げます。</span><span class="m">note・2026年8月</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/nb70a7c439dc9"><span class="k">四ツ原理</span><b>補足）人生の有限性と四つの前提</b><span class="d">圧・熱・滅・切の四原理、多相世界、スポイルプラットフォームを詳しく説明します。</span><span class="m">note・2026年8月</span></a></li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec-h"><span class="n">Ⅲ</span>現実社会への応用</h2>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/n2061349b761c"><span class="k">日本社会</span><b>脱皮できない日本 ― 結婚・終身雇用・学歴主義と低熱高圧社会</b><span class="d">社会制度を外骨格に見立て、内実を失った形式が残り続ける理由を考えます。</span><span class="m">note・2026年4月</span></a></li>
+    <li><a href="https://kuniakimat.com/societalstrategy/"><span class="k">社会戦略</span><b>社会戦略フォーラム ライブラリ</b><span class="d">世界のベンチマークデータをもとに、日本が好転するシナリオを描いた研究です。</span></a></li>
+    <li><a href="https://kuniakimat.com/kinomi/"><span class="k">恩源継承論</span><b>木の実をひとつ</b><span class="lb proto">試作版</span><span class="d">タップで読み進める絵本です。</span></a></li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec-h"><span class="n">Ⅳ</span>源流と関連研究</h2>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/ne01f3b19b71a"><span class="k">源流</span><b>幸福フレーム体系はどこから来たか。僕の思考の基底</b><span class="d">人生の部分性と期限性から、四ツ、関係相と時間相、広福観へ至る道筋を短く記しています。</span><span class="m">note・2026年8月</span></a></li>
+    <li><a href="https://kuniakimat.com/chugo/"><span class="k">フレームワーク集</span><b>多元中合</b><span class="d">その他の研究の目次です。</span></a></li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="sec-h">体験する</h2>
+  <ul class="rows">
+    <li><a href="https://kuniakimat.com/happiness/"><span class="k">診断・25問・約3分</span><b>幸福の地図</b><span class="d">空間と時間の25マスで、自分の幸福の地形を見ます。</span></a></li>
+    <li><a href="https://kuniakimat.com/happiness-map/happiness-report-20260407.html"><span class="k">レポート</span><b>幸福調査レポート</b><span class="d">広福25モデルに基づく全国調査（2025年　N=4,000）</span></a></li>
+    <li><a href="https://kuniakimat.com/happiness-map/happiness-story.html"><span class="k">小説</span><b>小説で読む広福の旅</b><span class="lb proto">試作版</span><span class="d">幸福の感度が広がっていく様子を一人の男のライフストーリーとして読み解きます。</span></a></li>
+  </ul>
+</section>
+
+<aside class="foot">
+  <a href="https://kuniakimat.com/societalstrategy/">社会戦略フォーラム ライブラリへ →</a>
+</aside>
+</main>
+</div>
+</body>
+</html>
