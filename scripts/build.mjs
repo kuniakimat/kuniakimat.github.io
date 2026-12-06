@@ -260,6 +260,31 @@ function injectQr(dir, app) {
 let qrInjected = 0;
 for (const a of APP_NAMES) qrInjected += injectQr(p('site/' + a), a);
 
+// ---------- 全アプリに閲覧計測（shared/pulse.js）を差し込む ----------
+// 閲覧数・滞在時間・読了を Cookie なしで記録する。試作版のページ（PULSE_FB）には末尾に感想欄も出す。
+const PULSE_FB = ['kinomi/index.html', 'onehour/index.html', 'country/index.html', 'sons/index.html', 'sons_story/index.html', 'happiness-map/happiness-story.html'];
+const PULSE_BOOK = ['kinomi'];
+function injectPulse(dir, app, rel) {
+  if (!fs.existsSync(dir)) return 0;
+  let n = 0;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = dir + '/' + e.name;
+    if (e.isDirectory()) { n += injectPulse(f, app, rel + e.name + '/'); continue; }
+    if (!e.isFile() || !/\.html?$/i.test(e.name)) continue;
+    if (/admin|debug/i.test(e.name)) continue;
+    const t = fs.readFileSync(f, 'utf8');
+    if (t.includes('/shared/pulse.js')) continue;
+    const attrs = (PULSE_FB.includes(app + '/' + rel + e.name) ? ' data-fb="1"' : '') + (PULSE_BOOK.includes(app) ? ' data-book="1"' : '');
+    const tag = `<script src="/shared/pulse.js"${attrs} defer></script>`;
+    const i = t.toLowerCase().lastIndexOf('</body>');
+    fs.writeFileSync(f, i >= 0 ? t.slice(0, i) + tag + '\n' + t.slice(i) : t + '\n' + tag + '\n');
+    n++;
+  }
+  return n;
+}
+let pulseInjected = 0;
+for (const a of APP_NAMES) pulseInjected += injectPulse(p('site/' + a), a, '');
+
 // ---------- 旧住所（/apps/<name>/…、/-happiness-map/…）から新住所へ飛ばす ----------
 // 旧リンクが生き続けるようにする。クエリとハッシュは引き継ぐ。
 function stub(to) {
