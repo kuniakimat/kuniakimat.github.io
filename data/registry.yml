@@ -54,7 +54,7 @@ app-sons:
   status: public
 
 app-kofukukan:
-  title: 広福観 ― 世界観と人生観
+  title: 広福観を読む
   kind: app
   genre: 論説集
   url: /kofukukan/
