@@ -77,7 +77,7 @@ a.hero:hover .go{opacity:.88}
 
 /* ヒーロー */
 .sub-t{margin:8px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(17px,4vw,21px);line-height:1.5;color:var(--accent)}
-.cta{display:inline-block;margin-top:20px;padding:12px 22px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none}
+.cta-old{display:inline-block;margin-top:20px;padding:12px 22px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none}
 .cta:hover{opacity:.9}
 
 /* 広福観とは */
@@ -122,6 +122,32 @@ a.hero:hover .go{opacity:.88}
   .steps>li{padding-left:40px}
 }
 @media print{.cta{background:#fff;color:#000;border:1px solid #000}.jump{display:none}}
+
+/* リンク（押せる）と解説（読む）の見分け */
+.rows{background:none;border:0;border-radius:0;display:grid;gap:10px}
+.rows li,.rows li:first-child{border:1.5px solid var(--accent);border-radius:12px;background:var(--panel)}
+.rows a{padding:16px 150px 16px 18px;border-radius:12px}
+.rows a::after{content:none}
+.rows a:hover{background:#f1f6f3}
+.rows b{font-size:17.5px}
+.rows .go{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0;white-space:nowrap}
+.jump a.quiet{border-color:var(--line);color:var(--sub);font-weight:500}
+.guide{margin:48px -20px 0;padding:30px 20px 34px;background:var(--inner);scroll-margin-top:0}
+.g-tag{font-family:var(--body);font-size:12px;font-weight:700;color:var(--sub);border:1px solid var(--sub);border-radius:3px;padding:0 7px;line-height:1.7}
+.g-sec{padding-top:26px}
+.g-h{margin:0;font-size:17px;font-weight:700;line-height:1.6;color:var(--ink)}
+.guide .what{gap:14px 22px}
+.guide .what li{background:none;border:0;border-left:3px solid var(--line);border-radius:0;padding:0 0 0 14px}
+.guide .what b{font-size:15px}
+.guide .defs{background:#fff;border:0}
+.guide .steps>li::before{background:#fff}
+.st-h{margin:0;font-size:16px;font-weight:700;line-height:1.75}
+.about{margin-top:26px}
+@media (max-width:560px){
+  .rows a{padding:14px 14px 14px 14px}
+  .rows .go{position:static;transform:none;display:inline-block;margin-top:10px}
+}
+@media print{.rows a{padding-right:18px}.rows .go{display:none}.rows a::after{content:attr(href);position:static;transform:none;display:block;font-size:9pt;font-weight:400;color:#333;word-break:break-all}.guide{background:#fff;margin:24px 0 0;padding:0}.rows li{border:1px solid #999}}
 </style>
 </head>
 <body>
@@ -130,13 +156,68 @@ a.hero:hover .go{opacity:.88}
   <p class="crumb"><a href="https://kuniakimat.com/societalstrategy/">社会戦略フォーラム ライブラリ</a>　／　幸福の研究　／　広福観</p>
   <h1>広福観を読む</h1>
   <p class="sub-t">限りある人生を、広く生きるために</p>
-  <p class="intro">幸福には、広がりがある。人や世界との関わり方にも、時間の生き方にも、いくつもの相がある。広福観は、幸福を一つの尺度で測るのではなく、さまざまな相を感じ取り、そのあいだを動けることとして捉えます。限りある人生を、より広く生きるための世界観です。</p>
-  <a class="cta" href="https://kagiri-irodori.kuniakimat1.chatgpt.site/">総論「限りと彩り」を読む →</a>
+  <p class="intro">幸福を一つの尺度で測るのではなく、さまざまな相の広がりとして捉える世界観です。本文は、下に並ぶ論説です。</p>
 </header>
 
 <main>
 <section>
-  <h2 class="sec-h">広福観とは</h2>
+  <h2 class="sec-h main-h">論説集</h2>
+  <p class="sec-d">題を押すと、それぞれの論説が開きます。</p>
+  <nav class="jump" aria-label="関心から読む">
+    <a href="#s1">全体像</a>
+    <a href="#s2">思想の骨格</a>
+    <a href="#s4">社会への応用</a>
+    <a href="#exp">体験とデータ</a>
+    <a class="quiet" href="#guide">構造の解説 ↓</a>
+  </nav>
+
+  <h3 class="shelf" id="s1"><span class="n">Ⅰ</span>総論</h3>
+  <ul class="rows">
+    <li><a href="https://kagiri-irodori.kuniakimat1.chatgpt.site/"><span class="k">総論「限りと彩り」</span><b>彩りある世界で、限りある自分はどう生きるか</b><span class="d">限りある自分が、彩りある世界をどう生きるか。有限性から広福の旅までを一続きに語る、全体の入口。</span><span class="m">論説・2026年8月</span><span class="go">読む →</span></a></li>
+  </ul>
+
+  <h3 class="shelf" id="s2"><span class="n">Ⅱ</span>思想の基礎 <small>― 有限性と四ツ原理</small></h3>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/nb70a7c439dc9"><b>人生の有限性と四つの前提</b><span class="d">人は世界の一部で、人生には終わりがある。その二つの限りのもとに、圧・熱・滅・切という四つの原理が現れる。</span><span class="m">note・2026年8月</span><span class="go">読む →</span></a></li>
+  </ul>
+
+  <h3 class="shelf" id="s3"><span class="n">Ⅲ</span>世界の多相性 <small>― 関係相・時間相</small></h3>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/n7cdc62a496c2"><span class="k">関係相</span><b>「知性の熱力学」その個人史と日本の課題</b><span class="d">人の集まりにも、気体・液体・固体のような相がある。圧と熱の二軸で、関係のかたちを捉える。</span><span class="m">note・2026年3月</span><span class="go">読む →</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/nfe1aefc199df"><span class="k">時間相</span><b>48歳に自覚する時間の構造</b><span class="d">人生の時間は、ただ過ぎるのではない。瞬・進・頂・回・久という五つの相から、その質の違いを捉える。</span><span class="m">note・2026年1月</span><span class="go">読む →</span></a></li>
+  </ul>
+
+  <h3 class="shelf" id="s4"><span class="n">Ⅳ</span>現実を読む <small>― 個人・組織・日本社会</small></h3>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/n03cd057488fc"><b>私たちは、四つの幻想から卒業できていない</b><span class="d">人は何を手放すことで大人になるのか。四ツ原理を「四つの幻想」から捉え、個人の成熟と社会の停滞をつなぐ。</span><span class="m">note・2026年8月</span><span class="go">読む →</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/n2061349b761c"><b>脱皮できない日本 ― 結婚・終身雇用・学歴主義と低熱高圧社会</b><span class="d">中身を失った形式が、外骨格のように残り続けるのはなぜか。低熱高圧という日本社会の姿。</span><span class="m">note・2026年4月</span><span class="go">読む →</span></a></li>
+    <li><a href="https://kuniakimat.com/societalstrategy/"><b>社会戦略フォーラム ライブラリ</b><span class="d">世界のベンチマークデータから、日本の成長と幸福の道筋を探る研究。</span><span class="go">開く →</span></a></li>
+  </ul>
+
+  <h3 class="shelf" id="s5"><span class="n">Ⅴ</span>源流と隣接思想</h3>
+  <ul class="rows">
+    <li><a href="https://note.com/kuniakimat/n/ne01f3b19b71a"><span class="k">源流</span><b>幸福フレーム体系はどこから来たか。僕の思考の基底</b><span class="d">有限性と部分性への直観から、四ツ原理、関係相・時間相、広福観へ。この体系が生まれた思考の源流。</span><span class="m">note・2026年8月</span><span class="go">読む →</span></a></li>
+    <li><a href="https://note.com/kuniakimat/n/ndd5e08cfedab"><span class="k">広福観の初期稿</span><b>「広福観」──幸福を“拡張可能なもの”として捉え直す思想</b><span class="d">幸福は、取り合うものから広げるものへ。狭福と広福の対比から、幸福の射程を描く。</span><span class="m">note・2026年1月</span><span class="go">読む →</span></a></li>
+    <li><a href="https://kuniakimat.com/chugo/"><span class="k">隣接思想</span><b>多元中合</b><span class="d">両極のあいだに「中」を見出す、もうひとつの思索の目次。</span><span class="go">開く →</span></a></li>
+    <li><a href="https://kuniakimat.com/kinomi/"><span class="k">隣接研究</span><b>木の実をひとつ</b><span class="lb proto">試作版</span><span class="d">社会意識の研究（恩源継承論）の入口となる絵本。</span><span class="go">開く →</span></a></li>
+  </ul>
+</section>
+
+<section id="exp">
+  <h2 class="sec-h">体験とデータ</h2>
+  <p class="sec-d">広福観を、体験し、確かめる。</p>
+  <ul class="rows">
+    <li><a href="https://kuniakimat.com/happiness/"><span class="k">診断・25問・約3分</span><b>幸福の地図</b><span class="d">自分の幸福が、25相のどこに広がっているかを地図にする。</span><span class="go">診断をはじめる →</span></a></li>
+    <li><a href="https://kuniakimat.com/happiness-map/happiness-report-20260407.html"><span class="k">調査・2025年・N=4,000</span><b>幸福調査レポート</b><span class="d">4,000人は、25相のどこで幸福を感じているか。広福25による全国調査。</span><span class="go">読む →</span></a></li>
+    <li><a href="https://kuniakimat.com/happiness-map/happiness-story.html"><span class="k">小説</span><b>小説で読む広福の旅</b><span class="lb proto">試作版</span><span class="d">一人の男の人生を追い、幸福の感度が広がっていく様子を読む。</span><span class="go">読む →</span></a></li>
+  </ul>
+</section>
+
+<div class="guide" id="guide">
+  <h2 class="sec-h">広福観の構造<span class="g-tag">解説</span></h2>
+  <p class="sec-d">ここから下は解説です。論説を読む前後の、見取り図としてお使いください。</p>
+<section class="g-sec">
+  <h3 class="g-h">広福観とは</h3>
   <p class="sec-d">幸福を一つの尺度から解放する、広福観の四つの基本です。</p>
   <ul class="what">
     <li><b>幸福を、広さで捉える。</b><span>幸福の豊かさを、一つの満足度ではなく、どれほど多様な幸福にひらかれているかで捉えます。</span></li>
@@ -146,16 +227,16 @@ a.hero:hover .go{opacity:.88}
   </ul>
 </section>
 
-<section>
-  <h2 class="sec-h">思想の見取り図</h2>
+<section class="g-sec">
+  <h3 class="g-h">思想の見取り図</h3>
   <p class="sec-d">四ツ原理から広福の旅まで、思想の骨格をたどります。</p>
   <ol class="steps">
     <li>
-      <h3>人生の有限性 ― 部分性と期限性</h3>
+      <h4 class="st-h">人生の有限性 ― 部分性と期限性</h4>
       <p>自分は世界の全体ではなく、その一部である（部分性）。人生には時間の限りがある（期限性）。広福観はここから始まります。</p>
     </li>
     <li>
-      <h3>四ツ原理</h3>
+      <h4 class="st-h">四ツ原理</h4>
       <p>有限な世界を生きるうえで現れる、四つの根本原理です。部分性からは、関係を生む圧と熱。期限性からは、時間を生む滅と切。</p>
       <ul class="defs four">
         <li><b>圧</b><i>つながる。</i><span>ひとりではない。</span></li>
@@ -165,7 +246,7 @@ a.hero:hover .go{opacity:.88}
       </ul>
     </li>
     <li>
-      <h3>関係相と時間相</h3>
+      <h4 class="st-h">関係相と時間相</h4>
       <p>四ツ原理から、幸福の現れ方の二つの軸が生まれます。</p>
       <div class="two">
         <div>
@@ -191,71 +272,21 @@ a.hero:hover .go{opacity:.88}
       </div>
     </li>
     <li>
-      <h3>広福25</h3>
+      <h4 class="st-h">広福25</h4>
       <p>関係相と時間相を掛け合わせた、25相のモデルです。25相のそれぞれに、固有の幸福があります。</p>
     </li>
     <li>
-      <h3>広福観と広福の旅</h3>
+      <h4 class="st-h">広福観と広福の旅</h4>
       <p>25相を見渡し、幸福の広がりとして生きる世界観が、広福観です。特定の相を上位とせず、感じ取れる世界と、相のあいだを動く自由を広げていく。その歩みを、広福の旅と呼びます。</p>
     </li>
     <li>
-      <h3>応用</h3>
+      <h4 class="st-h">応用</h4>
       <p>一人の人生、組織とリーダーシップ、日本社会の読み直しへ。</p>
     </li>
   </ol>
 </section>
 
-<section>
-  <h2 class="sec-h main-h">論説集</h2>
-  <p class="sec-d">広福観の本文は、ここに並ぶ論説です。</p>
-  <nav class="jump" aria-label="関心から読む">
-    <a href="#s1">全体像</a>
-    <a href="#s2">思想の骨格</a>
-    <a href="#s4">社会への応用</a>
-    <a href="#exp">体験とデータ</a>
-  </nav>
-
-  <h3 class="shelf" id="s1"><span class="n">Ⅰ</span>総論</h3>
-  <ul class="rows">
-    <li><a href="https://kagiri-irodori.kuniakimat1.chatgpt.site/"><span class="k">総論「限りと彩り」</span><b>彩りある世界で、限りある自分はどう生きるか</b><span class="d">限りある自分が、彩りある世界をどう生きるか。有限性から広福の旅までを一続きに語る、全体の入口。</span><span class="m">論説・2026年8月</span></a></li>
-  </ul>
-
-  <h3 class="shelf" id="s2"><span class="n">Ⅱ</span>思想の基礎 <small>― 有限性と四ツ原理</small></h3>
-  <ul class="rows">
-    <li><a href="https://note.com/kuniakimat/n/nb70a7c439dc9"><b>人生の有限性と四つの前提</b><span class="d">人は世界の一部で、人生には終わりがある。その二つの限りのもとに、圧・熱・滅・切という四つの原理が現れる。</span><span class="m">note・2026年8月</span></a></li>
-  </ul>
-
-  <h3 class="shelf" id="s3"><span class="n">Ⅲ</span>世界の多相性 <small>― 関係相・時間相</small></h3>
-  <ul class="rows">
-    <li><a href="https://note.com/kuniakimat/n/n7cdc62a496c2"><span class="k">関係相</span><b>「知性の熱力学」その個人史と日本の課題</b><span class="d">人の集まりにも、気体・液体・固体のような相がある。圧と熱の二軸で、関係のかたちを捉える。</span><span class="m">note・2026年3月</span></a></li>
-    <li><a href="https://note.com/kuniakimat/n/nfe1aefc199df"><span class="k">時間相</span><b>48歳に自覚する時間の構造</b><span class="d">人生の時間は、ただ過ぎるのではない。瞬・進・頂・回・久という五つの相から、その質の違いを捉える。</span><span class="m">note・2026年1月</span></a></li>
-  </ul>
-
-  <h3 class="shelf" id="s4"><span class="n">Ⅳ</span>現実を読む <small>― 個人・組織・日本社会</small></h3>
-  <ul class="rows">
-    <li><a href="https://note.com/kuniakimat/n/n03cd057488fc"><b>私たちは、四つの幻想から卒業できていない</b><span class="d">人は何を手放すことで大人になるのか。四ツ原理を「四つの幻想」から捉え、個人の成熟と社会の停滞をつなぐ。</span><span class="m">note・2026年8月</span></a></li>
-    <li><a href="https://note.com/kuniakimat/n/n2061349b761c"><b>脱皮できない日本 ― 結婚・終身雇用・学歴主義と低熱高圧社会</b><span class="d">中身を失った形式が、外骨格のように残り続けるのはなぜか。低熱高圧という日本社会の姿。</span><span class="m">note・2026年4月</span></a></li>
-    <li><a href="https://kuniakimat.com/societalstrategy/"><b>社会戦略フォーラム ライブラリ</b><span class="d">世界のベンチマークデータから、日本の成長と幸福の道筋を探る研究。</span></a></li>
-  </ul>
-
-  <h3 class="shelf" id="s5"><span class="n">Ⅴ</span>源流と隣接思想</h3>
-  <ul class="rows">
-    <li><a href="https://note.com/kuniakimat/n/ne01f3b19b71a"><span class="k">源流</span><b>幸福フレーム体系はどこから来たか。僕の思考の基底</b><span class="d">有限性と部分性への直観から、四ツ原理、関係相・時間相、広福観へ。この体系が生まれた思考の源流。</span><span class="m">note・2026年8月</span></a></li>
-    <li><a href="https://note.com/kuniakimat/n/ndd5e08cfedab"><span class="k">広福観の初期稿</span><b>「広福観」──幸福を“拡張可能なもの”として捉え直す思想</b><span class="d">幸福は、取り合うものから広げるものへ。狭福と広福の対比から、幸福の射程を描く。</span><span class="m">note・2026年1月</span></a></li>
-    <li><a href="https://kuniakimat.com/chugo/"><span class="k">隣接思想</span><b>多元中合</b><span class="d">両極のあいだに「中」を見出す、もうひとつの思索の目次。</span></a></li>
-    <li><a href="https://kuniakimat.com/kinomi/"><span class="k">隣接研究</span><b>木の実をひとつ</b><span class="lb proto">試作版</span><span class="d">社会意識の研究（恩源継承論）の入口となる絵本。</span></a></li>
-  </ul>
-</section>
-
-<section id="exp">
-  <h2 class="sec-h">体験とデータ</h2>
-  <p class="sec-d">広福観を、体験し、確かめる。</p>
-  <ul class="rows">
-    <li><a href="https://kuniakimat.com/happiness/"><span class="k">診断・25問・約3分</span><b>幸福の地図</b><span class="d">自分の幸福が、25相のどこに広がっているかを地図にする。</span></a></li>
-    <li><a href="https://kuniakimat.com/happiness-map/happiness-report-20260407.html"><span class="k">調査・2025年・N=4,000</span><b>幸福調査レポート</b><span class="d">4,000人は、25相のどこで幸福を感じているか。広福25による全国調査。</span></a></li>
-    <li><a href="https://kuniakimat.com/happiness-map/happiness-story.html"><span class="k">小説</span><b>小説で読む広福の旅</b><span class="lb proto">試作版</span><span class="d">一人の男の人生を追い、幸福の感度が広がっていく様子を読む。</span></a></li>
-  </ul>
-</section>
+</div>
 
 <p class="about">このページは、広福観の全体像と論説への入口です。</p>
 
