@@ -1,8 +1,10 @@
 /* pulse.js: 閲覧の基本数値（閲覧数・滞在時間・読了）と、試作版ページの感想欄。
-   build.mjs が site/<name>/ の各ページへ自動で差し込む。Cookie と端末保存は使わない。
+   build.mjs が site/<name>/ の各ページへ自動で差し込む。Cookie は使わない。端末内（localStorage / sessionStorage）に匿名の乱数ID（vid=端末、ss=訪問）だけを保存する。個人を特定する情報は取らない。
    data-fb="1" で感想欄を出す（ページ末尾）。data-end="sel:CSS" / "text:文言" で、その条件が成り立つ最終画面にだけ出す。data-book="1" は絵本（#ending が見えた時だけ感想ボタンを出す）。
    自分の端末では、URL に ?me=1 を付けて一度開く。以後その端末の記録は sid が "me-" で始まる（集計から外せる。記録は残る）。?me=0 で解除。
-   経路（ref 列）: ?from= / ?src= / ?utm_source=（+ utm_campaign）があればその値、なければ参照元ホスト、サイト内の移動は internal:<直前のページ>、どれも無ければ direct。 */
+   経路（ref 列）: ?from= / ?src= / ?utm_source=（+ utm_campaign）があればその値、なければ参照元ホスト、サイト内の移動は internal:<直前のページ>、参照元が無くアプリ内ブラウザ（LINE / Facebook / Instagram / X など）と判る場合は app:<名前>、どれも無ければ direct。
+   追加項目: vid（端末ID）/ ss（訪問ID）/ vs（new=初来訪, ret=再訪）/ z（タイムゾーン）/ w（画面幅）/ x（pv=アプリ名, click=押した先, sc=スクロール到達 25・50・75・100）。
+   click は <a> と <button> の押下。data-pulse="名前" を付けると、その名前で記録する。 */
 !function(){
   if(window.__pulseLoaded)return;window.__pulseLoaded=!0;
   var EP='https://script.google.com/macros/s/AKfycbwHLV-JUWhJBRUuOBBFRwWafRCzEpHFSLCZGSaJVKbDdpmOG6cVsIotH1AMWc3AzDc1/exec';
@@ -14,11 +16,30 @@
     me=localStorage.getItem('pulse_me')==='1'||localStorage.getItem('pulse_off')==='1';
   }catch(e){}
   if(/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent))off=!0;
-  var sid=(me?'me-':'')+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+  function rnd(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
+  var sid=(me?'me-':'')+rnd();
   var page=location.pathname,dev=innerWidth<600?'mobile':innerWidth<1000?'tablet':'desktop';
+  /* 端末ID（vid）と訪問ID（ss）。初来訪か再訪かは、訪問の最初のページで決めて同じ訪問の間は引き継ぐ */
+  var vid='',ssid='',vs='';
+  try{
+    vid=localStorage.getItem('pulse_vid')||'';var had=!!vid;
+    if(!vid){vid='v'+rnd();localStorage.setItem('pulse_vid',vid)}
+    ssid=sessionStorage.getItem('pulse_ss')||'';vs=sessionStorage.getItem('pulse_vs')||'';
+    if(!ssid){ssid='s'+rnd();vs=had?'ret':'new';sessionStorage.setItem('pulse_ss',ssid);sessionStorage.setItem('pulse_vs',vs)}
+  }catch(e){}
+  /* アプリ内ブラウザの判定（参照元が取れない LINE などを direct から切り分ける） */
+  var ua=navigator.userAgent,app='';
+  if(/Messenger/i.test(ua))app='messenger';
+  else if(/\bLine\//i.test(ua))app='line';
+  else if(/FBAN|FBAV|FB_IAB/.test(ua))app='facebook';
+  else if(/Instagram/i.test(ua))app='instagram';
+  else if(/Twitter/i.test(ua))app='x';
+  else if(/MicroMessenger/i.test(ua))app='wechat';
+  else if(/KAKAOTALK/i.test(ua))app='kakao';
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
   function send(o,beacon){
     if(off||EP.indexOf('http')!==0)return;
-    o.p=page;o.s=sid;o.d=dev;
+    o.p=page;o.s=sid;o.d=dev;o.v=vid;o.ss=ssid;
     var body=JSON.stringify(o);
     try{
       if(beacon&&navigator.sendBeacon&&navigator.sendBeacon(EP,new Blob([body],{type:'text/plain;charset=UTF-8'})))return;
@@ -32,20 +53,39 @@
   var ref;
   if(tag)ref=camp?tag+'/'+camp:tag;
   else if(host&&host===location.hostname)ref='internal:'+prev;
-  else ref=host||'direct';
-  send({t:'pv',ref:ref,l:(navigator.language||'').slice(0,5)});
+  else ref=host||(app?'app:'+app:'direct');
+  send({t:'pv',ref:ref,l:(navigator.language||'').slice(0,5),x:app,z:tz,vs:vs,w:innerWidth});
   /* 滞在（画面に出ている時間だけ数える）とスクロール到達 */
   var vis=0,t0=document.visibilityState==='visible'?Date.now():0,maxSc=0,done=!1,lastSent=-1;
   function tick(){if(t0){vis+=Date.now()-t0;t0=Date.now()}}
   function scPct(){var h=document.documentElement,H=Math.max(h.scrollHeight,document.body?document.body.scrollHeight:0)-innerHeight;return H<=40?0:Math.min(100,Math.round((window.scrollY||h.scrollTop)/H*100))}
   function markDone(){if(done)return;done=!0;tick();send({t:'done',dur:Math.round(vis/1000),sc:maxSc})}
   window.pulseDone=markDone;
-  function onScroll(){var v=scPct();if(v>maxSc)maxSc=v;if(!BOOK&&maxSc>=90&&vis+(t0?Date.now()-t0:0)>15000)markDone()}
+  var marks={25:0,50:0,75:0,100:0};
+  function onScroll(){
+    var v=scPct();if(v>maxSc)maxSc=v;
+    for(var m in marks)if(!marks[m]&&maxSc>=+m){marks[m]=1;send({t:'sc',x:m})}
+    if(!BOOK&&maxSc>=90&&vis+(t0?Date.now()-t0:0)>15000)markDone()
+  }
   addEventListener('scroll',onScroll,{passive:!0});
   setInterval(onScroll,5000);
   function leave(){tick();var s=Math.round(vis/1000);if(s<2||s===lastSent)return;lastSent=s;send({t:'leave',dur:s,sc:maxSc},!0)}
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){leave();t0=0}else{t0=Date.now()}});
   addEventListener('pagehide',leave);
+  /* クリック: <a> と <button> の押下を、押した先の名前で記録する（感想欄の中は除く） */
+  document.addEventListener('click',function(e){
+    try{
+      var el=e.target&&e.target.closest&&e.target.closest('a,button,[data-pulse]');
+      if(!el||el.closest('.pl-wrap,.pl-ov,.pl-open'))return;
+      var x=el.getAttribute('data-pulse')||'';
+      if(!x&&el.tagName==='A'&&el.href){
+        var u=new URL(el.href,location.href);
+        x=u.hostname===location.hostname?(u.pathname+u.hash):('ext:'+u.hostname);
+      }
+      if(!x)x=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,30);
+      if(x)send({t:'click',x:x},!0);
+    }catch(err){}
+  },!0);
 
   if(!FB)return;
   /* 感想欄 */
