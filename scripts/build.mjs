@@ -267,7 +267,8 @@ for (const a of APP_NAMES) qrInjected += injectQr(p('site/' + a), a);
 const PULSE_FB = ['kinomi/index.html', 'onehour/index.html', 'country/index.html', 'sons/index.html', 'sons_story/index.html', 'sons_fable/index.html',
   'character/index.html', 'chugo/index.html', 'happiness/index.html', 'happiness-map/happiness-story.html', 'happiness-map/happiness-report.html'];
 // 画面が切り替わる診断は、最終画面にだけ出す（sel: は要素が現れたら、text: は文言が現れたら）
-const PULSE_END = { 'sons/index.html': 'text:診断は、ここで一区切りです', 'happiness/index.html': 'sel:#pg-res.on' };
+const PULSE_END = { 'sons/index.html': 'text:診断は、ここで一区切りです', 'happiness/index.html': 'sel:#pg-res.on',
+  'happiness-map/happiness-story.html': 'text:今の自分は？' };
 const PULSE_BOOK = ['kinomi'];
 function injectPulse(dir, app, rel) {
   if (!fs.existsSync(dir)) return 0;
