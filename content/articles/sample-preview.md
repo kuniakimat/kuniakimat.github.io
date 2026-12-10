@@ -4,7 +4,7 @@ title: 仮公開の見本
 date: 2026-08-28
 concepts: [恩源]
 related: [art-sample-kofukukan]
-status: preview
+status: draft
 distribute:
   note: skip
   x: skip
