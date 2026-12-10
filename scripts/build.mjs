@@ -194,7 +194,7 @@ const genreSection = (g) => {
     `<ul class="index-list">` +
     list.map((x) =>
       `<li><a href="${esc(x.url)}"${x.ext ? ' rel="noopener"' : ''}>${esc(x.title)}</a>` +
-      (x.ext ? ' <span class="ext">note</span>' : '') +
+      (x.ext ? ` <span class="ext">${/note\.com/.test(x.url) ? 'note' : '外部'}</span>` : '') +
       (x.note ? `<div class="item-note">${esc(x.note)}</div>` : '') +
       `</li>`).join('') +
     `</ul></section>`;
