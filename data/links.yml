@@ -14,6 +14,15 @@ note-top:
   url: https://note.com/kuniakimat
   kind: portal
 
+kagiri-irodori:
+  title: 限りと彩り
+  url: https://kagiri-irodori.kuniakimat1.chatgpt.site/
+  genre: 論考
+  top: true
+  kind: external-canon
+  concepts: [広福観]
+  role: 総論
+
 note-n76eaa43c2620:
   title: 社会戦略と自己紹介のリンク
   url: https://note.com/kuniakimat/n/n76eaa43c2620
@@ -66,6 +75,8 @@ note-nb6fc6c6f08bf:
 note-n7cdc62a496c2:
   title: 「知性の熱力学」その個人史と日本の課題
   url: https://note.com/kuniakimat/n/n7cdc62a496c2
+  genre: 論考
+  top: true
   kind: external-canon
   concepts: [関係相, 圧熱]
   role: 関係相の個人史＋日本社会への応用
@@ -84,6 +95,8 @@ note-n0a0af6eacee4:
 note-nfe1aefc199df:
   title: ４８歳に自覚する時間の構造
   url: https://note.com/kuniakimat/n/nfe1aefc199df
+  genre: 論考
+  top: true
   kind: external-canon
   concepts: [時間相, 滅切]
   role: 時間相の主要記事。滅性・切性と時間の位相
@@ -747,6 +760,8 @@ note-nf606cf83c11d:
 note-n2061349b761c:
   title: "脱皮できない日本　‐　結婚・終身雇用・学歴主義と低熱高圧社会"
   url: https://note.com/kuniakimat/n/n2061349b761c
+  genre: 論考
+  top: true
   kind: external-canon
   date: 2026-04-09
   chars: 2273
@@ -803,6 +818,8 @@ note-na462074e9ed7:
 note-n03cd057488fc:
   title: "私たちは、四つの幻想から卒業できていない"
   url: https://note.com/kuniakimat/n/n03cd057488fc
+  genre: 論考
+  top: true
   kind: external-canon
   date: 2026-08-14
   chars: 3975
@@ -819,6 +836,8 @@ note-n050f096f4520:
 note-ne01f3b19b71a:
   title: "幸福フレーム体系はどこから来たか。僕の思考の基底"
   url: https://note.com/kuniakimat/n/ne01f3b19b71a
+  genre: 論考
+  top: true
   kind: external-canon
   date: 2026-08-15
   chars: 1242
@@ -827,6 +846,8 @@ note-ne01f3b19b71a:
 note-nb70a7c439dc9:
   title: "補足）人生の有限性と四つの前提"
   url: https://note.com/kuniakimat/n/nb70a7c439dc9
+  genre: 論考
+  top: true
   kind: external-canon
   date: 2026-08-15
   chars: 4387
