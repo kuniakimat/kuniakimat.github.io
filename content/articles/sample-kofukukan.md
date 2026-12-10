@@ -4,7 +4,7 @@ title: 広福観をひとことで言うと
 date: 2026-08-28
 concepts: [広福観, 幸福25相]
 related: [app-happiness, note-ndd5e08cfedab]
-status: public
+status: draft
 distribute:
   note: lead
   x: card
