@@ -56,11 +56,19 @@ app-sons:
 app-kofukukan:
   title: 広福観を読む
   kind: app
-  genre: 論説集
+  genre: 論考
   url: /kofukukan/
   concepts: [広福観, 関係相, 時間相, 四ツ原理, 四幻想]
-  summary: 広福観の論説と記事への案内。総論「限りと彩り」と、関係相・時間相・四ツ原理・応用・源流の記事を体系に沿って並べる
+  summary: 広福観についての論説の一覧と、構造の解説
   related: [app-happiness, app-chugo]
+  status: public
+
+app-societalstrategy:
+  title: 社会戦略フォーラム ライブラリ
+  kind: app
+  genre: レポート
+  url: /societalstrategy/
+  summary: 社会戦略レポート、動画、関連研究への入口
   status: public
 
 app-chugo:
