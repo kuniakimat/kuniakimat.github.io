@@ -61,7 +61,9 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .rec-m{font-weight:700;color:var(--accent)}
 .rec b{display:block;font-weight:700;color:var(--ink)}
 .rec-d{display:block;color:var(--sub)}
-.rec-d a{color:var(--accent);font-weight:700;text-underline-offset:3px;white-space:nowrap}
+.rec b a.rec-t{color:var(--accent);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.rec b a.rec-t:hover{text-decoration-color:var(--accent)}
+.rec-d a{margin-left:4px;color:var(--accent);font-weight:700;text-underline-offset:3px;white-space:nowrap}
 @media print{.rec li{break-inside:avoid}.rec-d a::after{content:" " attr(href);font-weight:400;font-size:9pt;white-space:normal;word-break:break-all}}
 .pv .pv-th{display:block}
 .pv-l{margin:8px 0 0;padding:0;list-style:none}
@@ -417,20 +419,20 @@ a.item.core:hover .go{opacity:.88}
 <ul class="rec">
   <li><span class="rec-m">10月</span><div><b>SmartHR エグゼクティブセミナー</b><span class="rec-d">講演・パネルディスカッション（60分）。同社COOの倉橋隆文氏らと登壇。</span></div></li>
   <li><span class="rec-m">10月</span><div><b>Gallup エグゼクティブセミナー</b><span class="rec-d">講演・パネルディスカッション。同社日本代表らと登壇。</span></div></li>
-  <li><span class="rec-m">8月</span><div><b>楽天 AI Optimism – 大規模カンファレンス講演</b><span class="rec-d">例年数万人が来場するカンファレンスで30分の講演。講演満足率98%、評価4.72。 <a href="https://rak.box.com/s/6w9doc2sslxdws0jb435lfublc3sxzsd">講演動画 →</a></span></div></li>
-  <li><span class="rec-m">8月</span><div><b>博報堂DYホールディングス – 経営幹部対談</b><span class="rec-d">執行役員・森正弥氏と幸福、AI、社会の未来について対談。 <a href="https://seikatsusha-ddm.com/article/15961/">対談記事 →</a></span></div></li>
-  <li><span class="rec-m">6月</span><div><b>社会戦略レポート公開</b><span class="rec-d">世界各国のデータ分析を通じた日本の構造的課題と好転戦略の提言。 <a href="https://r10.to/socialstrategy">研究レポート →</a></span></div></li>
-  <li><span class="rec-m">5月</span><div><b>ビジネスメディア PIVOT – 代表対談</b><span class="rec-d">佐々木紀彦代表との対談番組2本に出演（各30分）。約10万再生、約2,000いいね、週間ランキング4位・7位。</span></div></li>
+  <li><span class="rec-m">8月</span><div><b><a class="rec-t" href="https://rak.box.com/s/6w9doc2sslxdws0jb435lfublc3sxzsd">楽天 AI Optimism – 大規模カンファレンス講演</a></b><span class="rec-d">例年数万人が来場するカンファレンスで30分の講演。講演満足率98%、評価4.72。 <a href="https://rak.box.com/s/6w9doc2sslxdws0jb435lfublc3sxzsd">講演動画 →</a></span></div></li>
+  <li><span class="rec-m">8月</span><div><b><a class="rec-t" href="https://seikatsusha-ddm.com/article/15961/">博報堂DYホールディングス – 経営幹部対談</a></b><span class="rec-d">執行役員・森正弥氏と幸福、AI、社会の未来について対談。 <a href="https://seikatsusha-ddm.com/article/15961/">対談記事 →</a></span></div></li>
+  <li><span class="rec-m">6月</span><div><b><a class="rec-t" href="https://r10.to/socialstrategy">社会戦略レポート公開</a></b><span class="rec-d">世界各国のデータ分析を通じた日本の構造的課題と好転戦略の提言。 <a href="https://r10.to/socialstrategy">研究レポート →</a></span></div></li>
+  <li><span class="rec-m">5月</span><div><b><a class="rec-t" href="https://www.youtube.com/watch?v=hmFxd8bY-lw">ビジネスメディア PIVOT – 代表対談</a></b><span class="rec-d">佐々木紀彦代表との対談番組2本に出演（各30分）。約10万再生、約2,000いいね、週間ランキング4位・7位。 <a href="https://www.youtube.com/watch?v=hmFxd8bY-lw">パート1 →</a> <a href="https://www.youtube.com/watch?v=sXIqcch_WjU">パート2 →</a></span></div></li>
   <li><span class="rec-m">4月</span><div><b>国会議員・官公庁関係者向け政策セミナー</b><span class="rec-d">衆議院第一議員会館にて60分の講演。党首経験者を含む国会議員・官公庁関係者など約60名が参加。</span></div></li>
   <li><span class="rec-m">2月</span><div><b>Future Earth 日本サミット</b><span class="rec-d">総合地球環境学研究所にて講演。</span></div></li>
   <li><span class="rec-m">2月</span><div><b>新経済連盟 – 会員企業向けセミナー</b><span class="rec-d">経済団体の会員企業関係者約40名に向けた講演。</span></div></li>
-  <li><span class="rec-m">2月</span><div><b>OpenWork – 代表取締役対談</b><span class="rec-d">大澤陽樹代表取締役との対談。 <a href="https://hatarakigai.openwork.jp/posts/56316449/">対談記事 →</a></span></div></li>
+  <li><span class="rec-m">2月</span><div><b><a class="rec-t" href="https://hatarakigai.openwork.jp/posts/56316449/">OpenWork – 代表取締役対談</a></b><span class="rec-d">大澤陽樹代表取締役との対談。 <a href="https://hatarakigai.openwork.jp/posts/56316449/">対談記事 →</a></span></div></li>
 </ul>
 <h3 class="rec-y">2024年</h3>
 <ul class="rec">
   <li><span class="rec-m">11月</span><div><b>大手IT企業 – 幹部研修</b><span class="rec-d">中堅幹部約160名を対象とする連続講義（60分×4回）。各回の満足度4.8〜4.9。</span></div></li>
   <li><span class="rec-m">10月</span><div><b>大手金融企業 – 全社員向け講演</b><span class="rec-d">オンライン参加を含む数千人規模の講演（30分）。</span></div></li>
-  <li><span class="rec-m">8月</span><div><b>社会戦略に関する論説の公開開始</b><span class="rec-d"> <a href="https://note.com/kuniakimat/n/nbb481117ceb7">旅とデータと日本の課題 →</a></span></div></li>
+  <li><span class="rec-m">8月</span><div><b><a class="rec-t" href="https://note.com/kuniakimat/n/nbb481117ceb7">社会戦略に関する論説の公開開始</a></b><span class="rec-d"> <a href="https://note.com/kuniakimat/n/nbb481117ceb7">旅とデータと日本の課題 →</a></span></div></li>
   <li><span class="rec-m">7月</span><div><b>VIPカンファレンス – 基調講演</b></div></li>
 </ul>
   </div>
