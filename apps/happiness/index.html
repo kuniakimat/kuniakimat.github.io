@@ -1180,6 +1180,13 @@ function sendResults(typeNum){
     var core=coreCell();
     var s=[];
     for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)s.push(scores[ki][ji]);
+    var sig=s.join("-");
+    try{
+      // 本人の端末（?me=1 を一度開いた端末）の結果は送らない
+      if(localStorage.getItem('pulse_me')==='1'||localStorage.getItem('pulse_off')==='1')return;
+      // 同じ端末・同じ回答は一度だけ送る（結果画面を開き直しても再送しない）
+      if(localStorage.getItem('hm_sent_sig')===sig)return;
+    }catch(e){}
     var fields={
       uuid: myUUID,
       name: userName||"匿名",
@@ -1207,6 +1214,7 @@ function sendResults(typeNum){
     }
     document.body.appendChild(form);
     form.submit();
+    try{localStorage.setItem('hm_sent_sig',sig);}catch(e){}
     setTimeout(function(){try{document.body.removeChild(form);document.body.removeChild(ifr);}catch(e){}},6000);
   }catch(e){}
 }
