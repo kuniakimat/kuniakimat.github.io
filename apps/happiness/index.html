@@ -1033,17 +1033,8 @@ function prevScreen(){if(curScreen>0)renderScreen(curScreen-1);}
 function getLitCells(){var n=0;for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)if(scores[ki][ji]>=4)n++;return n;}
 function getKAvg(){var a=[];for(var ki=0;ki<5;ki++){var s=0;for(var ji=0;ji<5;ji++)s+=scores[ki][ji];a.push(s/5);}return a;}
 function getJAvg(){var a=[];for(var ji=0;ji<5;ji++){var s=0;for(var ki=0;ki<5;ki++)s+=scores[ki][ji];a.push(s/5);}return a;}
-// 同点の扱い（表の先頭への偏りを避ける）。
-// コア：最高点のマスが並んだら、本人の空間相・時間相の平均が最も高い交点を選ぶ。
-// 重心：平均が並んだら、灯ったマス（4点以上）が多い相を選ぶ。
-// それでも並ぶ場合は、診断回答者224人（2026年4〜12月）の平均と比べて突出した方を選ぶ。
-var REF_CELL=[[3.95,3.75,3.88,3.52,3.11],[3.18,3.96,3.71,3.79,3.13],[3.07,3.52,3.77,3.50,3.41],[3.79,3.92,3.83,3.35,2.99],[3.16,3.37,3.33,2.98,3.42]];
-var REF_K=[3.64,3.55,3.45,3.58,3.25];
-var REF_J=[3.43,3.71,3.70,3.43,3.21];
-function _litIn(isK,i){var n=0;for(var x=0;x<5;x++){if((isK?scores[i][x]:scores[x][i])>=4)n++;}return n;}
-function _domWithRef(avg,ref,isK){var d=0;for(var i=1;i<5;i++){var diff=avg[i]-avg[d];if(diff>1e-9){d=i;continue;}if(diff<-1e-9)continue;var li=_litIn(isK,i),ld=_litIn(isK,d);if(li>ld||(li===ld&&ref[i]<ref[d]))d=i;}return d;}
-function getDomK(){return _domWithRef(getKAvg(),REF_K,true);}
-function getDomJ(){return _domWithRef(getJAvg(),REF_J,false);}
+function getDomK(){var kAvg=getKAvg();var d=0;for(var k=1;k<5;k++)if(kAvg[k]>kAvg[d])d=k;return d;}
+function getDomJ(){var jAvg=getJAvg();var d=0;for(var j=1;j<5;j++)if(jAvg[j]>jAvg[d])d=j;return d;}
 var DARK_MODE=true;
 function cellColor(s){
   if(DARK_MODE){
@@ -1055,7 +1046,7 @@ function cellColor(s){
   }
   if(s<=1)return'#ffffff';if(s===2)return'#e8e8e8';if(s===3)return'#c8c8c8';if(s===4)return'#888888';return'#333333';
 }
-function coreCell(){var kA=getKAvg(),jA=getJAvg();var mx=0,cki=0,cji=0,cs=-1;for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++){var sc=scores[ki][ji];var sup=kA[ki]+jA[ji];if(sc>mx||(sc===mx&&(sup>cs+1e-9||(Math.abs(sup-cs)<=1e-9&&REF_CELL[ki][ji]<REF_CELL[cki][cji])))){mx=sc;cki=ki;cji=ji;cs=sup;}}return{ki:cki,ji:cji};}
+function coreCell(){var mx=0,cki=0,cji=0;for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)if(scores[ki][ji]>mx){mx=scores[ki][ji];cki=ki;cji=ji;}return{ki:cki,ji:cji};}
 function blankCell(){var activeK={},activeJ={};for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)if(scores[ki][ji]>=4){activeK[ki]=true;activeJ[ji]=true;}var mn=9999,bki=0,bji=4;for(var k in activeK){for(var j in activeJ){if(scores[+k][+j]<mn){mn=scores[+k][+j];bki=+k;bji=+j;}}}return{ki:bki,ji:bji};}
 
 function determineType(){
