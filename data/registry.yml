@@ -63,6 +63,15 @@ app-kofukukan:
   related: [app-happiness, app-chugo]
   status: public
 
+app-plurality:
+  title: The Plurality of Happiness
+  kind: app
+  url: /plurality/
+  concepts: [広福観, 関係相, 時間相]
+  summary: 広福診断の25マスを五色の筆文字で描いた作品と、AIによる解説（プロトタイプ）
+  related: [app-happiness, app-kofukukan]
+  status: public
+
 app-societalstrategy:
   title: 社会戦略フォーラム ライブラリ
   kind: app
