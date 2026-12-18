@@ -163,8 +163,8 @@ function mkWall(id,people,colsOf,spot){const c=el(id);let W=null,cols=5,cs=78,fo
   function init(){W=setup(c,w=>{cols=colsOf(w);cs=w/cols;return Math.ceil(people.length/cols)*cs});draw(T)}
   reg(c,draw);if(spot)c.addEventListener('click',e=>{const r=c.getBoundingClientRect(),s=r.width/cols,n=Math.floor((e.clientY-r.top)/s)*cols+Math.floor((e.clientX-r.left)/s);if(people[n])lift(people[n])});
   return init}
-const R0=rng(7),HERO=P.filter(p=>p.mean>=2.9).map(p=>[R0(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,30);
-const heroInit=mkWall('hero',HERO,w=>w<520?5:6,false),wallInit=mkWall('wall',P,w=>Math.max(5,Math.floor(w/82)),true);
+const R0=rng(7),HERO=P.filter(p=>p.mean>=2.9).map(p=>[R0(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,25); /* 5×5人、一人が5×5文字 */
+const heroInit=mkWall('hero',HERO,w=>5,false),wallInit=mkWall('wall',P,w=>Math.max(5,Math.floor(w/82)),true);
 /* 一人ずつ（小さく添える） */
 const pick=(f,ok)=>P.filter(p=>!ok||ok(p)).reduce((a,p)=>f(p)>f(a)?p:a),used=new Set([113,196]),FIVE=[P[113],P[196]]; /* 最初の二枚は対照的な組：下三段が明るい一枚と、上の理と合が明るい一枚 */
 [[p=>p.mean],[p=>p.cm[4]+p.cm[3]-p.cm[0]-p.cm[1],p=>p.mean>=2.6],[p=>p.rm[4]+p.rm[2]-2*p.mean,p=>p.mean>=2.4&&p.mean<3.4]].forEach(([f,ok])=>{const p=pick(f,q=>!used.has(q.i)&&(!ok||ok(q)));used.add(p.i);FIVE.push(p)});
