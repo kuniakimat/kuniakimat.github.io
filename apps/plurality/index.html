@@ -166,8 +166,8 @@ function mkWall(id,people,colsOf,spot){const c=el(id);let W=null,cols=5,cs=78,fo
 const R0=rng(7),HERO=P.filter(p=>p.mean>=2.9).map(p=>[R0(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,30);
 const heroInit=mkWall('hero',HERO,w=>w<520?5:6,false),wallInit=mkWall('wall',P,w=>Math.max(5,Math.floor(w/82)),true);
 /* 一人ずつ（小さく添える） */
-const pick=(f,ok)=>P.filter(p=>!ok||ok(p)).reduce((a,p)=>f(p)>f(a)?p:a),used=new Set(),FIVE=[];
-[[p=>p.mean],[p=>p.rm[0]-p.mean,p=>p.mean>=2.6],[p=>p.rm[3]-p.mean,p=>p.mean>=2.6],[p=>p.cm[4]+p.cm[3]-p.cm[0]-p.cm[1],p=>p.mean>=2.6],[p=>p.rm[4]+p.rm[2]-2*p.mean,p=>p.mean>=2.4&&p.mean<3.4]].forEach(([f,ok])=>{const p=pick(f,q=>!used.has(q.i)&&(!ok||ok(q)));used.add(p.i);FIVE.push(p)});
+const pick=(f,ok)=>P.filter(p=>!ok||ok(p)).reduce((a,p)=>f(p)>f(a)?p:a),used=new Set([113,196]),FIVE=[P[113],P[196]]; /* 最初の二枚は対照的な組：下三段が明るい一枚と、上の理と合が明るい一枚 */
+[[p=>p.mean],[p=>p.cm[4]+p.cm[3]-p.cm[0]-p.cm[1],p=>p.mean>=2.6],[p=>p.rm[4]+p.rm[2]-2*p.mean,p=>p.mean>=2.4&&p.mean<3.4]].forEach(([f,ok])=>{const p=pick(f,q=>!used.has(q.i)&&(!ok||ok(q)));used.add(p.i);FIVE.push(p)});
 const five=el('five'),slides=FIVE.map((p,n)=>{const f=document.createElement('figure'),c=document.createElement('canvas');f.append(c);five.append(f);
   const s={c,p,S:null};reg(c,t=>{if(!s.S||!KS.ready)return;const {g,w}=s.S;g.clearRect(0,0,w,w);g.globalCompositeOperation='lighter';kportrait(g,p,w*.03,w*.03,w*.94,t,false,1,false);g.globalCompositeOperation='source-over'});return s});
 function fiveInit(){slides.forEach(s=>{s.S=setup(s.c,w=>w)})}
