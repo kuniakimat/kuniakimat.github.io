@@ -4,11 +4,12 @@
    自分の端末では、URL に ?me=1 を付けて一度開く。以後その端末の記録は sid が "me-" で始まる（集計から外せる。記録は残る）。?me=0 で解除。
    経路（ref 列）: ?from= / ?src= / ?utm_source=（+ utm_campaign）があればその値、なければ参照元ホスト、サイト内の移動は internal:<直前のページ>、参照元が無くアプリ内ブラウザ（LINE / Facebook / Instagram / X など）と判る場合は app:<名前>、どれも無ければ direct。
    追加項目: vid（端末ID）/ ss（訪問ID）/ vs（new=初来訪, ret=再訪）/ z（タイムゾーン）/ w（画面幅）/ x（pv=アプリ名, click=押した先, sc=スクロール到達 25・50・75・100）。
+   data-lib="1" で最終画面の下部にライブラリへのリンクを出す（表示の条件は感想欄と同じ。絵本は #ending の中）。
    click は <a> と <button> の押下。data-pulse="名前" を付けると、その名前で記録する。 */
 !function(){
   if(window.__pulseLoaded)return;window.__pulseLoaded=!0;
   var EP='https://script.google.com/macros/s/AKfycbwHLV-JUWhJBRUuOBBFRwWafRCzEpHFSLCZGSaJVKbDdpmOG6cVsIotH1AMWc3AzDc1/exec';
-  var sc=document.currentScript,FB=sc&&sc.getAttribute('data-fb')==='1',BOOK=sc&&sc.getAttribute('data-book')==='1',END=(sc&&sc.getAttribute('data-end'))||'';
+  var sc=document.currentScript,FB=sc&&sc.getAttribute('data-fb')==='1',BOOK=sc&&sc.getAttribute('data-book')==='1',END=(sc&&sc.getAttribute('data-end'))||'',LIB=sc&&sc.getAttribute('data-lib')==='1';
   var off=!1,me=!1,q=new URLSearchParams(location.search);
   try{
     if(q.get('me')==='1'||q.get('nopulse')==='1'){localStorage.setItem('pulse_me','1');localStorage.removeItem('pulse_off')}
@@ -87,8 +88,8 @@
     }catch(err){}
   },!0);
 
-  if(!FB)return;
-  /* 感想欄 */
+  if(!FB&&!LIB)return;
+  /* 感想欄（FB）とライブラリへのリンク（LIB） */
   var css=document.createElement('style');
   css.textContent=':root{--pl-bg:rgba(255,255,255,.96);--pl-fg:#1a1a1a;--pl-sub:#5b5b5b;--pl-bd:rgba(0,0,0,.16);--pl-in:#fff;--pl-ac:#1a1a1a;--pl-acfg:#fff;--pl-star:#c9c9c9;--pl-on:#d99a1c}'+
   '@media (prefers-color-scheme:dark){:root{--pl-bg:rgba(34,34,38,.96);--pl-fg:#f2f2f2;--pl-sub:#b5b5b5;--pl-bd:rgba(255,255,255,.24);--pl-in:#1c1c1f;--pl-ac:#f2f2f2;--pl-acfg:#111;--pl-star:#5a5a5a;--pl-on:#f0b53c}}'+
@@ -107,7 +108,10 @@
   '.pl-open{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(116px + env(safe-area-inset-bottom));z-index:2147482000;border:1px solid rgba(128,128,128,.32);background:transparent;color:#80808a;cursor:pointer;font:400 12px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding:11px 16px;border-radius:12px;white-space:nowrap}'+
   '@media (prefers-color-scheme:dark){.pl-open{color:#9a9aa4}}'+
   '.pl-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}.pl-ov.on{display:flex}'+
-  '@media print{.pl-wrap,.pl-open,.pl-ov{display:none!important}}';
+  '.pl-lib{position:relative;z-index:2147482500;text-align:center;padding:26px 16px 0;font:400 13.5px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}'+
+  '.pl-lib a{color:inherit;opacity:.78;text-decoration:underline;text-underline-offset:3px;padding:8px 6px}'+
+  '#ending .pl-lib{padding:0}'+
+  '@media print{.pl-wrap,.pl-open,.pl-ov,.pl-lib{display:none!important}}';
   document.head.appendChild(css);
 
   function card(){
@@ -128,28 +132,37 @@
     });
     paint();return c;
   }
+  function libLink(){
+    var d=document.createElement('div');d.className='pl-lib';
+    d.innerHTML='<a href="/societalstrategy/" data-pulse="library">ライブラリ →</a>';
+    return d;
+  }
   function mount(){
     if(BOOK){
+      var end=document.getElementById('ending');
+      if(LIB&&end)end.appendChild(libLink());
+      if(!FB)return;
       var ob=document.createElement('button');ob.type='button';ob.className='pl-open';ob.textContent='感想を送る';
       var ov=document.createElement('div');ov.className='pl-ov';ov.appendChild(card());
       ov.addEventListener('click',function(e){e.stopPropagation();if(e.target===ov)ov.className='pl-ov'});
       ob.addEventListener('click',function(e){e.stopPropagation();ov.className='pl-ov on'});
       document.body.appendChild(ob);document.body.appendChild(ov);
-      var end=document.getElementById('ending');
       var sync=function(){var on=end&&getComputedStyle(end).display!=='none';ob.style.display=on?'inline-block':'none';if(on)markDone()};
       if(end)new MutationObserver(sync).observe(end,{attributes:!0,attributeFilter:['style','class']});
       sync();
     }else{
-      var w=document.createElement('div');w.className='pl-wrap';w.appendChild(card());
-      /* data-end="sel:CSS" または "text:文言" があれば、最終画面になるまで感想欄を隠す（画面が切り替わる診断用） */
+      var els=[];
+      if(FB){var w=document.createElement('div');w.className='pl-wrap';w.appendChild(card());els.push(w)}
+      if(LIB)els.push(libLink());
+      /* data-end="sel:CSS" または "text:文言" があれば、最終画面になるまで隠す（画面が切り替わる診断用） */
       if(END){
-        w.style.display='none';
-        var chk=function(){var ok=!1;try{ok=END.indexOf('sel:')===0?!!document.querySelector(END.slice(4)):document.body.innerText.indexOf(END.slice(5))>=0}catch(e){}w.style.display=ok?'':'none'};
+        var chk=function(){var ok=!1;try{ok=END.indexOf('sel:')===0?!!document.querySelector(END.slice(4)):document.body.innerText.indexOf(END.slice(5))>=0}catch(e){}els.forEach(function(x){x.style.display=ok?'':'none'})};
+        els.forEach(function(x){x.style.display='none'});
         new MutationObserver(chk).observe(document.body,{childList:!0,subtree:!0,attributes:!0,characterData:!0});
         setInterval(chk,1000);chk();
       }
       var foot=document.querySelector('.qrs-foot');
-      if(foot&&foot.parentNode)foot.parentNode.insertBefore(w,foot);else document.body.appendChild(w);
+      els.forEach(function(x){if(foot&&foot.parentNode)foot.parentNode.insertBefore(x,foot);else document.body.appendChild(x)});
     }
   }
   if(document.readyState==='complete')setTimeout(mount,0);else addEventListener('load',function(){setTimeout(mount,0)});

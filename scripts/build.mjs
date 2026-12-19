@@ -270,6 +270,9 @@ const PULSE_FB = ['kinomi/index.html', 'onehour/index.html', 'country/index.html
 const PULSE_END = { 'sons/index.html': 'text:診断は、ここで一区切りです', 'happiness/index.html': 'sel:#pg-res.on',
   'happiness-map/happiness-story.html': 'text:今の自分は？' };
 const PULSE_BOOK = ['kinomi'];
+// 最終画面の下部に「ライブラリ →」を出すページ（ライブラリに載っているもの。3charts と kofukukan は本文に同じ導線がある）
+const PULSE_LIB = ['chugo/index.html', 'country/index.html', 'happiness/index.html', 'happiness-map/happiness-report.html', 'happiness-map/happiness-story.html',
+  'kinomi/index.html', 'onehour/index.html', 'plurality/index.html', 'sons/index.html', 'sons_story/index.html'];
 function injectPulse(dir, app, rel) {
   if (!fs.existsSync(dir)) return 0;
   let n = 0;
@@ -281,7 +284,7 @@ function injectPulse(dir, app, rel) {
     const t = fs.readFileSync(f, 'utf8');
     if (t.includes('/shared/pulse.js')) continue;
     const key = app + '/' + rel + e.name;
-    const attrs = (PULSE_FB.includes(key) ? ' data-fb="1"' : '') + (PULSE_END[key] ? ` data-end="${PULSE_END[key]}"` : '') + (PULSE_BOOK.includes(app) ? ' data-book="1"' : '');
+    const attrs = (PULSE_FB.includes(key) ? ' data-fb="1"' : '') + (PULSE_END[key] ? ` data-end="${PULSE_END[key]}"` : '') + (PULSE_BOOK.includes(app) ? ' data-book="1"' : '') + (PULSE_LIB.includes(key) ? ' data-lib="1"' : '');
     const tag = `<script src="/shared/pulse.js"${attrs} defer></script>`;
     const i = t.toLowerCase().lastIndexOf('</body>');
     fs.writeFileSync(f, i >= 0 ? t.slice(0, i) + tag + '\n' + t.slice(i) : t + '\n' + tag + '\n');
