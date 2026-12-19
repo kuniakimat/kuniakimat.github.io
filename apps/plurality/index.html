@@ -117,6 +117,8 @@ const DATA=["5454344444355435444455253","4544324535334344444344511","43342335445
 const COL=[[255,246,120],[255,138,138],[120,245,195],[30,170,240],[255,188,128]],POS=[0,2,3,4,1],ORD=[0,4,1,2,3];
 const KAN='快得誇保足触与結恩慈祭開栄役和戯学顕整悟溶創恍巡愛',EN='comfort gain achieve sustain satisfied touch give engage gratitude compassion gather develop flourish vocation harmony play learn emerge consistent enlighten dissolve generate ecstasy inherit love'.split(' ');
 const P=DATA.map((d,i)=>{const s=[...d].map(Number),m=s.reduce((a,b)=>a+b)/25;return {i,ba:s.map(x=>(x-1)/4),mean:m,rm:[0,1,2,3,4].map(k=>s.slice(k*5,k*5+5).reduce((a,b)=>a+b)/5),cm:[0,1,2,3,4].map(j=>[0,1,2,3,4].reduce((a,k)=>a+s[k*5+j],0)/5),lit:LIT[i]}});
+/* 壁の左上の一枚だけは作者本人の回答。ほかはすべて合成データ */
+const ME=(()=>{const s=[...'2552245532445324452225422'].map(Number);return {i:DATA.length,ba:s.map(x=>(x-1)/4),mean:s.reduce((a,b)=>a+b)/25,lit:13}})();
 const el=id=>document.getElementById(id),KS={ready:false,lg:[],sm:[],gl:[]},SPEED=.62;
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches,T=2.4,last=performance.now();
 function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -144,7 +146,7 @@ function mkWall(id,people,colsOf,spot){const c=el(id);let W=null,cols=5,cs=78,fo
   reg(c,draw);if(spot)c.addEventListener('click',e=>{const r=c.getBoundingClientRect(),s=r.width/cols,n=Math.floor((e.clientY-r.top)/s)*cols+Math.floor((e.clientX-r.left)/s);if(people[n])lift(people[n])});
   return init}
 const R0=rng(7),HERO=P.filter(p=>p.mean>=2.9).map(p=>[R0(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,25); /* 5×5人、一人が5×5文字 */
-const heroInit=mkWall('hero',HERO,w=>5,false),wallInit=mkWall('wall',P,w=>Math.max(5,Math.floor(w/82)),true);
+const heroInit=mkWall('hero',[ME].concat(HERO.slice(0,24)),w=>5,false),wallInit=mkWall('wall',[ME].concat(P.slice(1)),w=>Math.max(5,Math.floor(w/82)),true);
 /* 一人ずつ（小さく添える） */
 const pick=(f,ok)=>P.filter(p=>!ok||ok(p)).reduce((a,p)=>f(p)>f(a)?p:a),used=new Set([26,105]),FIVE=[P[26],P[105]]; /* 最初の二枚は対照的な組：下三段が明るい一枚と、上の理と合が明るい一枚 */
 [[p=>p.mean],[p=>p.cm[4]+p.cm[3]-p.cm[0]-p.cm[1],p=>p.mean>=2.6],[p=>p.rm[4]+p.rm[2]-2*p.mean,p=>p.mean>=2.4&&p.mean<3.4]].forEach(([f,ok])=>{const p=pick(f,q=>!used.has(q.i)&&(!ok||ok(q)));used.add(p.i);FIVE.push(p)});
