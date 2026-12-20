@@ -68,6 +68,7 @@ html{background:#0d0d0d!important}body{background:#0d0d0d!important;color:#e8e8e
 .dyn-sw button:focus-visible,.dyn-go:focus-visible,#dyn-close:focus-visible{outline:1px solid #9ab;outline-offset:2px}
 #dyn-pop{position:fixed;inset:0;z-index:1000;background:#0d0d0d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 16px 20px;box-sizing:border-box;overflow:auto}
 #dyn-pop[hidden]{display:none}
+html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあいだ、共有ボタンが×の上に重ならないようにする */
 #dyn-pop .dyn-box{width:min(100%,560px,calc(100vh - 250px));min-width:240px}
 #dyn-c{display:block;width:100%;height:auto;aspect-ratio:1}
 /* 色字版は作品として見せる。言葉は数行ぶんの余白の下に、最小限 */
@@ -1210,7 +1211,7 @@ function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r)
     /* マウスを載せると、少し置いて色字版が開く（触る端末では押して開く） */
     hover:function(f){clearTimeout(hov);if(f&&!on&&window.matchMedia&&matchMedia('(hover:hover)').matches)hov=setTimeout(function(){api.show(true)},260)},
     /* 色字版を重ねて開く／閉じる */
-    show:function(f){clearTimeout(hov);on=!!f;var o=document.getElementById('dyn-pop');if(o)o.hidden=!on;document.documentElement.style.overflow=on?'hidden':'';
+    show:function(f){clearTimeout(hov);on=!!f;var o=document.getElementById('dyn-pop');if(o)o.hidden=!on;document.documentElement.classList.toggle('dyn-on',on);document.documentElement.style.overflow=on?'hidden':'';
       if(on){try{var jb=document.getElementById('dyn-join'),jc=document.getElementById('dyn-ok');if(jb)jb.hidden=!!window.isViewingOther||(typeof isViewingOther!=='undefined'&&isViewingOther);if(jc){var sg=d.split('').join('-');jc.checked=localStorage.getItem('hm_wall_sig')===sg}}catch(e){}document.addEventListener('keydown',esc);start();var b=document.getElementById('dyn-close');if(b)b.focus()}else{document.removeEventListener('keydown',esc);last=performance.now();if(tOn&&!raf)raf=requestAnimationFrame(loop)}},
     /* 「みんなの地図」のページへ、自分の25マスをこの端末の中だけで渡す */
     carry:function(){try{localStorage.setItem('hf-my-map',d)}catch(e){}}
