@@ -1210,7 +1210,7 @@ function buildSummary(){
   // 広福度スコア：各マスを0〜4点（回答1〜5点から1を引く）で数え、25マスで100点満点
   var kofukudo=0;for(var ski=0;ski<5;ski++)for(var sji=0;sji<5;sji++)kofukudo+=Math.max(0,scores[ski][sji]-1);var domK=getDomK();var domJ=getDomJ();
   var spread=lit<=2?'特定の幸福に深く根ざした、焦点の鋭い構造です。':lit<=7?'核心の幸福はすでに見えており、拡張の途上にあります。':lit<=13?'多面的な幸福の地形が育っています。':'ほぼ全域に幸福が広がっています。';
-  document.getElementById('summary-block').innerHTML='<div class="summary-block"><div style="font-size:11px;letter-spacing:.16em;color:#bbb;margin-bottom:6px">広福度スコア</div><div class="summary-num"><span class="summary-big">'+kofukudo+'</span><span class="summary-denom"> / 100　灯ったマス '+lit+' / 25</span></div><p class="summary-text">'+spread+'空間的には<strong>「'+K_SHORT_DESC[domK]+'」</strong>に、時間的には<strong>「'+J_SHORT_DESC[domJ]+'」</strong>に重心があります。</p></div>';
+  document.getElementById('summary-block').innerHTML='<div class="summary-block"><div style="font-size:11px;letter-spacing:.16em;color:#bbb;margin-bottom:6px">広福度スコア</div><div class="summary-num" style="gap:4px;margin-bottom:6px"><span class="summary-big">'+kofukudo+'</span><span class="summary-denom" style="font-size:22px">%</span></div><div class="summary-denom" style="font-size:13px;letter-spacing:.06em;margin-bottom:16px">灯ったマス　'+lit+' / 25</div><p class="summary-text">'+spread+'空間的には<strong>「'+K_SHORT_DESC[domK]+'」</strong>に、時間的には<strong>「'+J_SHORT_DESC[domJ]+'」</strong>に重心があります。</p></div>';
 }
 
 function buildProfile(name){
