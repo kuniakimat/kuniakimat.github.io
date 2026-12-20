@@ -277,9 +277,9 @@ function layout(){if(embed){const r=c.getBoundingClientRect(),q=c.parentNode.que
 const rect=(i,j)=>({x:W/2+pan[0]+(wx(i)+.09-cam.x)*cam.z,y:H/2+pan[1]+(wx(j)+.09-cam.y)*cam.z,s:cam.z*.82});
 const at=(x,y)=>[inv((x-W/2)/cam.z+cam.x),inv((y-H/2)/cam.z+cam.y)];
 const EX=10,TH={},thumb=p=>{let o=TH[p.i];if(!o){o=TH[p.i]=document.createElement('canvas');o.width=o.height=80;const q=o.getContext('2d'),S=spr(16);q.globalCompositeOperation='lighter';for(let n=0;n<25;n++){const a=LV[Math.round(p.ba[n]*4)],x=(n%5)*16+8,y=(4-POS[n/5|0])*16+8;if(p.ba[n]>=LITB){const L=S.lit[n],e=15.4*L.f;q.globalAlpha=.12*a;q.drawImage(BLOB[n/5|0],x-20.8,y-20.8,41.6,41.6);q.globalAlpha=a;q.drawImage(L,x-e/2,y-e/2,e,e)}else{q.globalAlpha=a;q.drawImage(S[n],x-7.7,y-7.7,15.4,15.4)}}}return o}; /* 外側の写しは、小さいあいだ止まった一枚絵で描く（描く量を抑える） */
-function draw(t,dt){if(!sheetOK||!cam)return;if(embed)auto(dt);const tg=target(),r=Math.min(1,dt*(RM?60:embed?2.2:6.5));
-  {/* 寄り引きは三段のなめらかな追従：ゆっくり動き出し、ゆっくり着く */const k=RM?1:1-Math.exp(-dt*(embed?2.6:3.6)),T=[tg.x,tg.y,Math.log(tg.z)];if(!cam.a){cam.l=Math.log(cam.z);cam.a=[cam.x,cam.y,cam.l];cam.b=cam.a.slice()}for(let n=0;n<3;n++){cam.a[n]+=(T[n]-cam.a[n])*k;cam.b[n]+=(cam.a[n]-cam.b[n])*k}cam.x+=(cam.b[0]-cam.x)*k;cam.y+=(cam.b[1]-cam.y)*k;cam.l+=(cam.b[2]-cam.l)*k;cam.z=Math.exp(cam.l)}if(!drag){pan[0]*=1-r;pan[1]*=1-r}
-  const to=(v,goal)=>{v+=(goal-v)*Math.min(1,dt*(RM?60:embed?2.6:7));return Math.abs(goal-v)<.002?goal:v};f1=to(f1,lv==1?1:0);f2=to(f2,lv>=2?1:0);{const goal=lv==3?1:0,st=RM?1:dt/(embed?2.3:1.6);cz=goal>cz?Math.min(goal,cz+st):Math.max(goal,cz-st)}const ec=ease(cz);
+function draw(t,dt){if(!sheetOK||!cam)return;if(embed)auto(dt);const tg=target(),r=Math.min(1,dt*(RM?60:embed?1.57:6.5));
+  {/* 寄り引きは三段のなめらかな追従：ゆっくり動き出し、ゆっくり着く */const k=RM?1:1-Math.exp(-dt*(embed?1.86:3.6)),T=[tg.x,tg.y,Math.log(tg.z)];if(!cam.a){cam.l=Math.log(cam.z);cam.a=[cam.x,cam.y,cam.l];cam.b=cam.a.slice()}for(let n=0;n<3;n++){cam.a[n]+=(T[n]-cam.a[n])*k;cam.b[n]+=(cam.a[n]-cam.b[n])*k}cam.x+=(cam.b[0]-cam.x)*k;cam.y+=(cam.b[1]-cam.y)*k;cam.l+=(cam.b[2]-cam.l)*k;cam.z=Math.exp(cam.l)}if(!drag){pan[0]*=1-r;pan[1]*=1-r}
+  const to=(v,goal)=>{v+=(goal-v)*Math.min(1,dt*(RM?60:embed?1.86:7));return Math.abs(goal-v)<.002?goal:v};f1=to(f1,lv==1?1:0);f2=to(f2,lv>=2?1:0);{const goal=lv==3?1:0,st=RM?1:dt/(embed?3.2:1.6);cz=goal>cz?Math.min(goal,cz+st):Math.max(goal,cz-st)}const ec=ease(cz);
   g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#07080d';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
   const set=spr(cam.z*.82/5*1.08*D);let selR=null;
   /* 壁は15×15枚の外へも続いて見える。外側は同じ225枚の写しを暗く置き、遠いほど闇に沈める（触れられるのは内側の225枚だけ） */
@@ -299,7 +299,7 @@ function draw(t,dt){if(!sheetOK||!cam)return;if(embed)auto(dt);const tg=target()
 let backA=0;const BX=30,BY=34;
 let raf=0;function loop(now){raf=0;if(!open)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(!(embed&&el('tw').classList.contains('on'))){if(!RM)T+=dt*SPEED;draw(T,dt)}raf=requestAnimationFrame(loop)}
 /* 見本の進行：5×5枚 → 一枚 → 一文字 → 一枚 → 5×5枚 → 15×15枚 → 別の5×5枚 → …（秒） */
-let ap=0,as=0;const SEQ=[6.5,6,5,3,3.5,6.5];
+let ap=0,as=0;const SEQ=[9.1,8.4,7,4.2,4.9,9.1]; /* 冒頭の見本は、以前の1.4倍ゆっくり（各段の長さと寄り引きの速さ） */
 function auto(dt){if(RM)return;ap+=dt;if(ap<SEQ[as])return;ap=0;as=(as+1)%SEQ.length;
   if(as==1){/* 寄る一枚は5×5枚の真ん中の3×3から選ぶ（端へ寄ると見切れて酔う） */sx=bx*5+1+Math.floor(R()*3);sy=by*5+1+Math.floor(R()*3);lv=2}
   else if(as==2){const p=P2[slots[sy*N+sx]],lit=[];for(let n=0;n<25;n++){const k=n/5|0,j=n%5;if(p.ba[n]>=.75&&j>=1&&j<=3&&POS[k]>=1&&POS[k]<=3)lit.push(n)}chr=chrShow=lit.length?lit[Math.floor(R()*lit.length)]:12;lv=3}
