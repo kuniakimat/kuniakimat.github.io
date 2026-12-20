@@ -44,10 +44,23 @@ h2{font-weight:600;font-size:21px;line-height:1.6;margin:0 0 1.6em;letter-spacin
 .end p{margin:0;padding-top:18px;border-top:1px solid var(--rule)}.end p+p{border:0;padding-top:1.2em}
 .end a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px}
 @media print{.work{print-color-adjust:exact;-webkit-print-color-adjust:exact}.plate button,.nav{display:none}}
+#hero{cursor:pointer}
+#tw{position:fixed;inset:0;z-index:60;background:#07080d;display:none}#tw.on{display:block}
+#twc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#twx{position:absolute;top:8px;right:10px;background:none;border:0;color:#d8d4c8;opacity:.6;font-size:26px;line-height:1;padding:8px 12px;cursor:pointer}#twx:focus-visible{outline:1px solid #9ab}
+#info{position:fixed;left:0;top:0;box-sizing:border-box;pointer-events:none;opacity:0;color:#cfcbbf;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:1.9;font-size:14px}
+#info .en{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:22px;letter-spacing:.06em;line-height:1.3}
+#info .ph{font-size:12.5px;letter-spacing:.14em;color:#8f8c84;margin:6px 0 16px}
+#info .ph i{font-family:Georgia,serif;font-size:12px;letter-spacing:.04em}
+#info .tx{margin:0 0 16px}
+#info .pc{font-size:12px;letter-spacing:.1em;color:#8f8c84}
+#info .pc b{font-family:Georgia,serif;font-weight:400;font-size:20px;letter-spacing:0;color:#cfcbbf;margin:0 3px 0 8px}
+#info .bar{height:1px;background:#2a2c33;margin-top:8px;position:relative}#info .bar span{position:absolute;left:0;top:0;height:1px}
 </style>
 </head>
 <body><div class="page">
-<div class="work"><canvas id="hero" aria-label="五色の筆文字でできた診断結果が、暗闇の中で静かに動いている"></canvas></div>
+<div class="work"><canvas id="hero" role="button" tabindex="0" aria-label="五色の筆文字でできた診断結果が、暗闇の中で静かに動いている。触れると一段ずつ寄っていける"></canvas>
+<div class="plate"><span>触れると、寄っていけます</span></div></div>
 <header><h1>The Plurality of Happiness</h1><p class="by">AIによる解説</p></header>
 <section class="txt lead">
 <p>私たちは、何を幸福とするかを、どれほど自由に選んでいるのだろうか。</p>
@@ -112,6 +125,7 @@ h2{font-weight:600;font-size:21px;line-height:1.6;margin:0 0 1.6em;letter-spacin
 </div>
 </div>
 <button id="lift" type="button" aria-label="閉じる"><canvas id="liftc"></canvas></button>
+<div id="tw" role="dialog" aria-modal="true" aria-label="触れる壁"><canvas id="twc"></canvas><div id="info" aria-live="polite"></div><button id="twx" type="button" aria-label="閉じる">×</button></div>
 <script>
 const DATA=["5454344444355435444455253","4544324535334344444344511","4334233544544343443253512","3554522242345344552223314","4244554243333334444434424","5251123233135523234543212","2341123425435535331144434","5343455543354443442233245","4353455453335544443444425","3334445442544344535133525","2342145244145532342452411","4455133343345553534223333","5445425534345453223232353","4444335434244223443344225","5554545442344543253522245","4544245535224454545423134","4444434343224451332123334","3434313234543334532224232","4443334443144444434211155","2522435522234435542124232","5455445555335434443434524","4254435533332335542223124","5533354443544445454234454","5351134254233432543222422","5444434323145424333124523","4454434554223335432251413","3314213231143334333421451","5353434442255225343533325","3553234445323235554333524","4453132442243524333434323","4444345555434324443443415","5554444352355544544453535","4434345443434454555424322","5444324542345223534244525","4243342332234434333243212","5455543353244443433413434","4452345455235534554433134","3254554545544435444243344","4334334353354324533111351","4122333235335225533454511","5455534434254534253544224","4313233233334445234211334","5343454543533232445145333","4423444341345344334442232","5553344554455515543455434","3344315542434451334125121","5555255555455555443445522","4322233121232323212122133","5554355544452444433343344","4444434453423235233133324","4453135553245544535444435","5443344354244434343434343","2522454455344444343133534","5555545555355234554454554","5334143445233434545452543","4453354354545555344554333","3544325532244435543134344","4454424452344335543255542","5445554545444344554544343","5555345554345354554544343","4443455252335444344423424","5544445443444345543133425","5451324442424335543244344","1441224454233334314522342","5321334325344452344234332","5241114342121231221122422","2441233242233335333113213","3443233334143334333132143","3334224433333333333343224","5335245454233445454345332","4454433544244433223225333","5321335431444443333322333","5555345553544433443444525","4344435543533233433444323","5524445234323433335315534","4112315232233334254124232","3555224433444423441233322","5455435434235535433354443","3233433545254435452543131","3243223233432343333213434","4333213451334342433211435","4543335351445444444444232","3433325455555333325333525","4444345553344355554243435","5453334533434354533443424","4243453223233333443243224","5545425553435433434353435","5455435442435534554534242","5545454343344244455524335","5345435445135433433352443","1333324424112221232322422","5321323544354453444332433","4443255454354444344335233","4454234431442434533325523","5554334555234344554544554","5425433444455534444343441","3443323352343344544544434","5321334343325444342333434","5543233235235434535143325","5443243325454554545133425","3333331134233523323332322","5553135445245545553234434","4144333444434325441211313","5443245442444345544544434","4333213341343445532222324","3552254433344341334154422","2332135543343444333414433","5454445443445543533144434","4355544534444333434323555","3343424244433343434214524","3533234443145534333133343","5345355333345335445155353","5155555342155453453223525","5555555334334343424235333","5554323542344344444434434","5442214551344533424333352","5555454555445335554445455","5555434431545554433355424","4452234445544343233222345","4334233235234334332224214","4444334432555445544324543","5344454545555334543334435","4353455552553425553254555","4434435553445443544253222","2324445433143333213422254","5445524433233434443224445","5424435433254542323254343","5444245533345345444235533","5544345544355445552144343","4444533351443334554454443","4112345433233335343232313","4435445535444455543443423","5445434554455515554455434","3453445443334324553253222","5442254353445345555543344","5432344423335345543135434","4533335533143431342143543","4254543351423344343133353","5444345414335223444312224","4453343552455535554545334","4444334452255224234553545","3544333442444444544325345","4345522232245534334422123","4444534445334434444335533","5544345533323544554433423","5555435434344425552524323","5555424553345434444544524","4454455252333533524122214","3254335434442434444452553","2451223352443333442242432","4553233433434324542223223","5334345442334334343433212","3233423444244244333134244","5555555454455435443444334","5554355543555553333344444","4453444554455555343544424","4444555333533244444443423","4434235542543434543433324","5555445434235435453243434","3432343545144444442524324","3443455454224535443353212","2544345455233445443244443","4443413455433335543214232","4443415442442323332422323","4443244443545344444222123","2522544334333335344423214","5553215532334435433232323","5343543554555533233322135","5351134453423434234533143","3432212212232323333112133","3444334431345343432534344","2544534435354454455542543","5442255555245454544545243","2333332342211111212422532","4112434242222134342211223","5453355333324542333224335","4453333332254545433324555","5542145434444454235333244","5444545442345554434244225","5445445433243543554333525","4343233342442244342214135","3314223243433233552123134","5555535445233434444432235","5543445555455545554543343","3544333343344323333333323","3444335535345324452354544","3433343352333432335111445","4343524334455435433344444","3443344423344353543443355","5342234344435443433343413","5553244323323443442352543","5453324533355544444424345","4423433342235245332343244","4144344424322123242414135","2441225552444244414233343","3445313424334314443432442","5443235553254423444333323","1333321322132321232232331","4454414541444553534253333","3553244234243443543453214","5421334332233525322143132","4443234334335224333212332","5453313455233441423243332","3333334423344343543433234","5554554243454554443444425","5444344333445455555442543","3553335543555455555544545","4424224455132522343232442","5554432343335434541134243","4554325333434343444235423","5524312242434434333434315","3444243325434331344255433","5534325534324543444544524","4443323352335344544254544","4353324352143434554444344","4343245535533334545423424","4455323233254445455213434","5241134231433334342243131","4244444552454435454224335","4244433135423343343243222","4443432334235335234234434","3535455543245215443244325","5345535543255454343153412","2544525331145425554324523"],LIT=[20,16,13,12,15,7,11,15,18,15,12,11,13,14,17,17,11,8,15,10,19,10,19,9,12,13,6,12,12,10,18,20,17,15,7,15,16,19,9,9,17,7,13,13,20,11,21,1,18,11,18,15,15,22,15,18,14,17,22,20,16,18,15,10,10,5,4,6,5,15,12,8,19,12,12,6,11,16,12,5,8,17,11,18,14,8,16,18,18,14,4,12,16,13,20,18,14,10,11,16,2,17,11,20,8,12,10,19,16,12,9,14,15,13,17,12,23,18,13,7,18,18,18,16,9,15,13,16,19,17,6,19,22,12,18,13,10,11,13,18,16,17,10,17,15,16,20,12,16,9,9,10,11,21,18,21,16,14,17,15,14,17,12,10,15,10,9,12,11,1,13,19,20,3,6,10,13,16,19,16,10,6,16,21,6,16,8,16,14,12,12,17,10,11,13,12,12,0,16,13,6,7,10,9,21,19,20,11,13,13,11,12,17,15,15,14,14,7,18,9,11,15,15,14];
 const COL=[[255,246,120],[255,138,138],[120,245,195],[30,170,240],[255,188,128]],POS=[0,2,3,4,1],ORD=[0,4,1,2,3];
@@ -168,10 +182,112 @@ let LP=null,LF=null;const liftEl=el('lift');
 function lift(p){LP=p;liftEl.classList.add('on');const c=el('liftc'),d=Math.min(2,devicePixelRatio||1),w=c.getBoundingClientRect().width||320;c.width=c.height=Math.round(w*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);LF={g,w};liftEl.focus();liftDraw(T)}
 function liftDraw(t){if(!LP||!LF)return;const {g,w}=LF;g.clearRect(0,0,w,w);g.globalCompositeOperation='lighter';kportrait(g,LP,w*.03,w*.03,w*.94,t,false,1,false);g.globalCompositeOperation='source-over'}
 const unlift=()=>{LP=null;liftEl.classList.remove('on')};liftEl.onclick=unlift;addEventListener('keydown',e=>{if(e.key=='Escape')unlift()});
+/* ── 触れる壁（冒頭の5×5枚に触れると開く）───────────────────────
+   入れ子：一文字 ⊂ 一枚（5×5字）⊂ 5×5枚 ⊂ 15×15枚。触れると一段寄り、左上の印で一段引く。
+   冒頭の25枚がそのまま左上の区画になる。広福診断から来た人の一枚は、壁のど真ん中に入る */
+const TW=(function(){
+const c=el('twc'),g=c.getContext('2d'),SPEED=.62,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,box=el('tw');
+let T=2.4,last=0,sheetOK=false,W=0,H=0,D=1,M=0,open=false;
+const ease=u=>u*u*(3-2*u),R=rng(20261219),N=15,GAP=.55;
+const first=[ME].concat(HERO.slice(0,24)),taken=new Set(first.map(p=>p.i)),rest=P.filter(p=>!taken.has(p.i)).map(p=>[R(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const PP=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++)PP.push(i<5&&j<5?first[j*5+i]:rest.shift());
+let MINE=false;try{const v=localStorage.getItem('hf-my-map');if(v&&/^[1-5]{25}$/.test(v)){PP[7*N+7]={i:9999,ba:[...v].map(x=>(x-1)/4)};MINE=true}}catch(e){}
+const P2=PP,slots=PP.map((p,n)=>n);
+const wx=i=>i+Math.floor(i/5)*GAP,WT=N+2*GAP,inv=v=>{for(let i=0;i<N;i++)if(v>=wx(i)&&v<wx(i)+1)return i;return -1};
+const SPR={};
+function mk(n,size){const k=n/5|0,j=n%5,o=document.createElement('canvas');o.width=o.height=size;const q=o.getContext('2d');
+  for(let i=0;i<(size<20?3:1);i++)q.drawImage(sheet,j*200,(4-POS[k])*200,200,200,size*.04,size*.04,size*.92,size*.92);
+  if(size>=20&&size<100){const im=q.getImageData(0,0,size,size),d=im.data;for(let i=3;i<d.length;i+=4)d[i]=255*Math.pow(d[i]/255,1.5);q.putImageData(im,0,0)}
+  q.globalCompositeOperation='source-in';q.fillStyle='rgb('+COL[k]+')';q.fillRect(0,0,size,size);return o}
+function spr(px){const z=[10,16,24,36,56,96,240].find(v=>v>=px)||240;if(!SPR[z]){SPR[z]=[];for(let n=0;n<25;n++)SPR[z][n]=mk(n,z)}return SPR[z]}
+/* 一人ぶん。動きは作品ページと同じ（最小の更新）。
+   一枚の中の順：行は下（自）から上（理）へ順に始まり、行の中では瞬のきらめき → 進 → 頂 の順（左下から右上へ）。
+   瞬＝行の始まりにきらめく／進＝元の場所に薄い字を残し、明るい字が右上へ進んで着いたら消える／頂＝進が着くたびに一段ずつ大きくなり止まる／回＝一定のリズムで円／久＝静止。
+   壁のうねりは明るさを触らず、動く時刻だけで作る。左下の隅から輪が広がり、一枚ごと・行ごとに早い遅いのゆらぎがある */
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},frac=x=>((x%1)+1)%1,fr=x=>{const v=Math.sin(x)*43758.5453;return v-Math.floor(v)},TR0=.08,TR1=.6,FD=.2;
+function flash(x,y,r,a,k){if(a<.01)return;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,'+a+')');gr.addColorStop(.35,'rgba('+COL[k]+','+a*.7+')');gr.addColorStop(1,'rgba('+COL[k]+',0)');g.globalAlpha=1;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+/* 行の時刻。w=[左からの列, 下からの段, 壁の中の番号]（壁の外では null） */
+function rowState(p,k,t,w){const id=w?w[2]:p.i,dl=(w?Math.hypot(w[0],w[1])/5.2+(fr(id*12.9898+7.1)-.5)*.2:0)+POS[k]*.09+(fr(id*78.233+k*37.7)-.5)*.11,hk=frac(-dl),ph=t*.26+hk,u=frac(ph);return {id,hk,ph,u,q:sm((u-TR0)/(TR1-TR0))}}
+/* 一マス。cx,cy=マスの中心、s=マスの一辺、bb=明るさ */
+function cellDraw(k,j,cx,cy,s,t,bb,set,st){const n=k*5+j,d0=s*.96,{u,q,ph,hk,id}=st,h=((id*7+k*13+j*29)*.6180339)%1,put=(x,y,d,a)=>{if(a<.004)return;g.globalAlpha=Math.min(1,a);g.drawImage(set[n],x-d/2,y-d/2,d,d)};
+  if(j==0){const f=Math.max(0,1-u/.12),tw=.5+.5*Math.sin(t*5+h*9);put(cx,cy,d0*(1+.12*f),bb*(.5+.12*tw+.38*Math.sqrt(f)))}
+  else if(j==1){const ux=s*.5,home=-.26,off=home+.5*q,vis=u<TR0?0:u<TR1?1:1-sm((u-TR1)/FD);put(cx+home*ux,cy-home*ux,d0*.9,bb*.26);put(cx+off*ux,cy-off*ux,d0*.9,bb*vis*(.35+.65*q))}
+  else if(j==2){const cnt=Math.max(0,Math.floor(ph-TR1)-Math.floor(hk-TR1)),lv=cnt<1?0:Math.min(3,(cnt-1)%5+1),again=cnt>1&&(cnt-1)%5==0,since=frac(ph-TR1)/.26,hit=cnt>0&&!again?Math.exp(-since*5):0;
+    let a=Math.min(1,[.38,.6,.8,1][lv]+hit*.3);if(again)a*=1-.6*Math.exp(-since*3);if(hit>.02&&s>7)flash(cx,cy,s*.36,bb*hit*.4,k);put(cx,cy,d0*[.5,.66,.82,.98][lv],bb*a)}
+  else if(j==3){const an=t*Math.PI*2/7.5+h*6.28;put(cx+Math.cos(an)*s*.16,cy+Math.sin(an)*s*.16,d0*.86,bb)}
+  else put(cx,cy,d0,bb);g.globalAlpha=1}
+function portrait(p,x0,y0,size,t,base,set,w){if(base<.004)return;const s=size/5;
+  for(let k=0;k<5;k++){const st=rowState(p,k,t,w);for(let j=0;j<5;j++)cellDraw(k,j,x0+(j+.5)*s,y0+(4-POS[k]+.5)*s,s,t,base*(.07+.93*Math.pow(p.ba[k*5+j],1.15)),set,st)}
+  g.globalAlpha=1}
+/* 一文字の説明。英語は地図「幸福を旅する」に併記の語、記述は広福診断の設問の文 */
+const KN=['自','他','共','理','合'],KE=['self','relation','society','principle','flow'],JN=['瞬','進','頂','回','久'],JE=['passing','progress','peak','perpetual','permanent'];
+const EN2=['comfort','gain','achieve','sustain','satisfied','touch','give','engage','gratitude','compassion','gather','develop','flourish','vocation','harmony','play','learn','emerge','consistent','enlighten','dissolve','generate','ecstasy','inherit','love'];
+const TX=['好きな食事、音楽、香り——今この瞬間の感覚が鮮明に満ちているとき','昨日できなかったことが今日できる。自分の能力が確かに伸びていると実感するとき','自分が本当にやりたいことをやりきった。その達成感と誇りの瞬間','自分のペースとリズムで、安定して生きていられるとき','これで十分だ、という静かな充足。欲しいものはすでにここにある','誰かとの偶然の出会い、目が合う瞬間——関係の生きた始まり','自分の言葉や行動が、誰かの力になっていると感じるとき','長い時間をかけた関係が深く実った瞬間。信頼が完成した感覚','大切な人との変わらない日常のやりとり。繰り返すことで積み上がる絆','大切なあの人を、変わらず慈しみ続けているという感覚','祭り、試合、集会——集団の熱気の中で自分も燃えているとき','自分が属する組織やコミュニティが前に進んでいると感じるとき','自分が関わった社会的な取り組みが、実を結んだとき','自分の役割をきちんと果たせている。義務を誠実に続けていられるとき','社会の中に自分の居場所がある。長く続く秩序と調和の中にいる感覚','面白い問いに突然出会ったとき。知的好奇心が弾けるような瞬間','知識が積み上がり、世界の見え方が変わっていく実感があるとき','長年追い求めた答えが突然つながった瞬間。知的発見の喜び','自分の思想や哲学を、一貫して実践し続けていられるとき','宇宙や生命の秩序の大きさに静かに圧倒されるとき。真理への畏敬','何かに完全に没入して、自分という境界が消えていくとき','自分と何かが一体になって、新しいものが生まれていく感覚','これ以上ない高揚と一体感。恍惚の頂点に達した瞬間','季節、伝統、祈り——繰り返される大きなリズムの中に溶け込むとき','自分と誰か、自分と世界が、深く永続的につながっているという感覚'];
+/* この壁の中で、その字が灯っている（4点以上の）一枚の割合 */
+const LIT=EN2.map((_,n)=>Math.round(P2.filter(p=>p.ba[n]>=.75).length/P2.length*100));
+const info=document.getElementById('info');let infoN=-1,wide=false,gx=0,gy=0,cL=0;
+function place(){wide=W>H*1.25;cL=M*(wide?.5:.44);gx=wide?W*.33:W/2;gy=wide?H/2:Math.max(cL*.62+56,H*.3);
+  const s=info.style;if(wide){const l=gx+cL*.62;s.left=l+'px';s.width=Math.min(420,W-l-40)+'px';s.top='50%';s.transform='translateY(-50%)';s.textAlign='left';s.padding='0'}
+  else{s.left='0';s.width='100%';s.top=(gy+cL*.6)+'px';s.transform='none';s.textAlign='center';s.padding='0 '+Math.max(28,(W-380)/2)+'px'}}
+function fill(n){if(n==infoN)return;infoN=n;const k=n/5|0,j=n%5,col='rgb('+COL[k]+')';
+  info.innerHTML='<div class="en" style="color:'+col+'">'+EN2[n]+'</div><div class="ph">'+KN[k]+' × '+JN[j]+'　<i>'+KE[k]+' × '+JE[j]+'</i></div><p class="tx">'+TX[n]+'</p><div class="pc">この壁で灯っている人<b>'+LIT[n]+'</b>%</div><div class="bar"><span style="width:'+LIT[n]+'%;background:'+col+'"></span></div>'}
+/* 段：0＝15×15枚、1＝5×5枚、2＝一枚、3＝一文字。カメラが同じ壁の中を寄り引きする */
+let lv=1,bx=0,by=0,sx=0,sy=0,chr=-1,chrShow=-1,cam=null,f1=1,f2=0,cz=0,pan=[0,0];
+function target(){if(lv==0)return{x:WT/2,y:WT/2,z:M*.95/WT};if(lv==1)return{x:wx(bx*5)+2.5,y:wx(by*5)+2.5,z:M*.94/5};return{x:wx(sx)+.5,y:wx(sy)+.5,z:M*.86/.82}}
+function layout(){W=innerWidth;H=innerHeight;M=Math.min(W,H);D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);place();cam=target()}
+const rect=(i,j)=>({x:W/2+pan[0]+(wx(i)+.09-cam.x)*cam.z,y:H/2+pan[1]+(wx(j)+.09-cam.y)*cam.z,s:cam.z*.82});
+const at=(x,y)=>[inv((x-W/2)/cam.z+cam.x),inv((y-H/2)/cam.z+cam.y)];
+function draw(t,dt){if(!sheetOK||!cam)return;const tg=target(),r=Math.min(1,dt*(RM?60:6.5));
+  cam.x+=(tg.x-cam.x)*r;cam.y+=(tg.y-cam.y)*r;cam.z*=Math.pow(tg.z/cam.z,r);if(!drag){pan[0]*=1-r;pan[1]*=1-r}
+  const to=(v,goal)=>{v+=(goal-v)*Math.min(1,dt*(RM?60:7));return Math.abs(goal-v)<.002?goal:v};f1=to(f1,lv==1?1:0);f2=to(f2,lv>=2?1:0);cz=to(cz,lv==3?1:0);const ec=ease(cz);
+  g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#07080d';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  const set=spr(cam.z*.82/5*1.08*D);let selR=null;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const q=rect(i,j);if(q.x>W||q.y>H||q.x+q.s<0||q.y+q.s<0)continue;const n=j*N+i,isSel=lv>=2&&i==sx&&j==sy,inB=(i/5|0)==bx&&(j/5|0)==by;
+    /* 一枚ごとの明るさは触らない。いま見ている範囲の外だけを沈める */
+    let m=1-(inB?0:.8*f1);m*=isSel?1-.93*ec:1-.9*f2;if(isSel)selR=q;portrait(P2[slots[n]],q.x,q.y,q.s,t,m,set,[i,N-1-j,n])}
+  info.style.opacity=ec*ec;
+  /* 一文字へ：選んだマスが、その場所から大きくなる。動きはそのまま続く */
+  if(cz>0&&chrShow>=0&&selR){fill(chrShow);const k=chrShow/5|0,j=chrShow%5,c0=selR.s/5,x0=selR.x+(j+.5)*c0,y0=selR.y+(4-POS[k]+.5)*c0,p=P2[slots[sy*N+sx]],b=p.ba[chrShow];
+    cellDraw(k,j,x0+(gx-x0)*ec,y0+(gy-y0)*ec,c0+(cL-c0)*ec,t,Math.max(.07+.93*Math.pow(b,1.15),.24*ec)*ec,spr(240),rowState(p,k,t,[sx,N-1-sy,sy*N+sx]))}
+  g.globalCompositeOperation='source-over';
+  /* 戻る印：引ける段があるあいだ、左上に薄く出る */
+  const ba=lv>0?.5:0;backA+=(ba-backA)*Math.min(1,dt*6);if(backA>.01){const q=11;g.globalAlpha=backA;g.strokeStyle='#d8d4c8';g.lineWidth=1.6;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(BX+q*.45,BY-q);g.lineTo(BX-q*.55,BY);g.lineTo(BX+q*.45,BY+q);g.stroke();g.globalAlpha=1}}
+let backA=0;const BX=30,BY=34;
+let raf=0;function loop(now){raf=0;if(!open)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(!RM)T+=dt*SPEED;draw(T,dt);raf=requestAnimationFrame(loop)}
+/* 操作：触れると一段寄る（15×15 → 5×5 → 一枚 → 一文字）。左上の印か、二本指でつまむと一段引く。払うと隣へ移る */
+function back(){if(lv==3){lv=2;chr=-1}else if(lv==2){lv=1;bx=sx/5|0;by=sy/5|0}else if(lv==1)lv=0}
+function into(x,y){const [i,j]=at(x-pan[0],y-pan[1]);
+  if(lv==0){if(i>=0&&j>=0){bx=i/5|0;by=j/5|0;lv=1}}
+  else if(lv==1){if(i>=0&&j>=0){sx=i;sy=j;lv=2}}
+  else if(lv==2){if(i==sx&&j==sy){const q=rect(sx,sy),a=Math.floor((x-q.x)/(q.s/5)),b=Math.floor((y-q.y)/(q.s/5));if(a>=0&&a<5&&b>=0&&b<5){chr=chrShow=POS.indexOf(4-b)*5+a;lv=3}}else if(i>=0&&j>=0){sx=i;sy=j}else back()}
+  else back()}
+function move(dx,dy){const cl=(v,n)=>Math.max(0,Math.min(n,v));
+  if(lv==1){bx=cl(bx+dx,2);by=cl(by+dy,2)}else if(lv==2){sx=cl(sx+dx,N-1);sy=cl(sy+dy,N-1)}
+  else if(lv==3){const j=cl(chr%5+dx,4),rw=cl(4-POS[chr/5|0]+dy,4);chr=chrShow=POS.indexOf(4-rw)*5+j}}
+let drag=null,pinch=0;const pts=new Map(),mid=()=>{const p=[...pts.values()];return[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2,Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])]};
+c.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){pinch=mid()[2];drag=null;return}drag={x:e.clientX,y:e.clientY,moved:false};try{c.setPointerCapture(e.pointerId)}catch(x){}});
+c.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&pts.size==2){const m=mid();if(m[2]<pinch*.72){pinch=0;back()}else if(m[2]>pinch*1.35){pinch=0;if(lv<3)into(m[0],m[1])}return}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)>8||Math.abs(dy)>8)drag.moved=true;if(drag.moved&&(lv==1||lv==2))pan=[dx*.6,dy*.6]});
+function up(e){pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,d=drag;drag=null;
+  if(!d.moved){if(lv>0&&e.clientX<76&&e.clientY<80)back();else into(e.clientX,e.clientY);return}
+  const th=Math.max(36,M*.08);if(Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>th)move(dx<0?1:-1,0)}else if(Math.abs(dy)>th)move(0,dy<0?1:-1)}
+c.addEventListener('pointerup',up);c.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pinch=0;drag=null});
+addEventListener('keydown',e=>{if(!open)return;const k=e.key;if(k=='ArrowRight')move(1,0);else if(k=='ArrowLeft')move(-1,0);else if(k=='ArrowDown')move(0,1);else if(k=='ArrowUp')move(0,-1);else if(k=='Escape'||k=='Backspace'){if(lv>0)back();else api.close()}else if(k=='Enter'||k==' '){if(lv<3)into(W/2,H/2);e.preventDefault()}});
+let wl=0;c.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<24||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const now=performance.now();if(now-wl<500)return;wl=now;if(e.deltaY>0)back();else if(lv<3)into(e.clientX,e.clientY)},{passive:true});
+const api={
+  /* i,j＝冒頭の壁で触れた一枚（左からの列、上からの段）。5×5枚の構えから、その一枚へ寄る */
+  open(i,j){if(!KS.ready)return;sheetOK=true;open=true;box.classList.add('on');document.documentElement.style.overflow='hidden';layout();bx=by=0;sx=i;sy=j;chr=-1;lv=1;f1=1;f2=0;cz=0;cam=target();lv=2;last=performance.now();if(!raf)raf=requestAnimationFrame(loop);el('twx').focus()},
+  close(){open=false;box.classList.remove('on');document.documentElement.style.overflow='';info.style.opacity=0}
+};
+el('twx').onclick=api.close;
+addEventListener('resize',()=>{if(open)layout()});
+return api})();
+{const hc=el('hero'),go=(i,j)=>TW.open(i,j);hc.addEventListener('click',e=>{const r=hc.getBoundingClientRect(),s=r.width/5;go(Math.max(0,Math.min(4,Math.floor((e.clientX-r.left)/s))),Math.max(0,Math.min(4,Math.floor((e.clientY-r.top)/s))))});hc.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){go(2,2);e.preventDefault()}})}
 /* 時計と静止 */
 function setPaused(v){paused=v;document.querySelectorAll('.pz').forEach(b=>{b.textContent=v?'動かす':'静止する';b.setAttribute('aria-pressed',v)})}
 document.querySelectorAll('.pz').forEach(b=>b.onclick=()=>setPaused(!paused));setPaused(paused);
-function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!paused){T+=dt*SPEED;works.forEach(w=>{if(w.vis)w.draw(T)});liftDraw(T)}requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!paused&&!el('tw').classList.contains('on')){T+=dt*SPEED;works.forEach(w=>{if(w.vis)w.draw(T)});liftDraw(T)}requestAnimationFrame(loop)}
 function all(){heroInit();fiveInit();wallInit();lastInit();works.forEach(w=>w.draw(T))}
 const sheet=new Image();sheet.onload=()=>{const mk=(c,size)=>{const k=c/5|0,j=c%5,o=document.createElement('canvas');o.width=o.height=size;const g=o.getContext('2d');
     g.drawImage(sheet,j*200,(4-POS[k])*200,200,200,size*.04,size*.04,size*.92,size*.92);
