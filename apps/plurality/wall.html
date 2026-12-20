@@ -90,8 +90,8 @@ function layout(){W=innerWidth;H=innerHeight;M=Math.min(W,H);D=Math.min(2,device
 const rect=(i,j)=>({x:W/2+pan[0]+(wx(i)+.09-cam.x)*cam.z,y:H/2+pan[1]+(wx(j)+.09-cam.y)*cam.z,s:cam.z*.82});
 const at=(x,y)=>[inv((x-W/2)/cam.z+cam.x),inv((y-H/2)/cam.z+cam.y)];
 function draw(t,dt){if(!sheetOK||!cam)return;const tg=target(),r=Math.min(1,dt*(RM?60:6.5));
-  cam.x+=(tg.x-cam.x)*r;cam.y+=(tg.y-cam.y)*r;cam.z*=Math.pow(tg.z/cam.z,r);if(!drag){pan[0]*=1-r;pan[1]*=1-r}
-  const to=(v,goal)=>{v+=(goal-v)*Math.min(1,dt*(RM?60:7));return Math.abs(goal-v)<.002?goal:v};f1=to(f1,lv==1?1:0);f2=to(f2,lv>=2?1:0);cz=to(cz,lv==3?1:0);const ec=ease(cz);
+  {/* 寄り引きは三段のなめらかな追従：ゆっくり動き出し、ゆっくり着く */const k=RM?1:1-Math.exp(-dt*5.2),T=[tg.x,tg.y,Math.log(tg.z)];if(!cam.a){cam.l=Math.log(cam.z);cam.a=[cam.x,cam.y,cam.l];cam.b=cam.a.slice()}for(let n=0;n<3;n++){cam.a[n]+=(T[n]-cam.a[n])*k;cam.b[n]+=(cam.a[n]-cam.b[n])*k}cam.x+=(cam.b[0]-cam.x)*k;cam.y+=(cam.b[1]-cam.y)*k;cam.l+=(cam.b[2]-cam.l)*k;cam.z=Math.exp(cam.l)}if(!drag){pan[0]*=1-r;pan[1]*=1-r}
+  const to=(v,goal)=>{v+=(goal-v)*Math.min(1,dt*(RM?60:7));return Math.abs(goal-v)<.002?goal:v};f1=to(f1,lv==1?1:0);f2=to(f2,lv>=2?1:0);{const goal=lv==3?1:0,st=RM?1:dt/1.15;cz=goal>cz?Math.min(goal,cz+st):Math.max(goal,cz-st)}const ec=ease(cz);
   g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#07080d';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
   const set=spr(cam.z*.82/5*1.08*D);let selR=null;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const q=rect(i,j);if(q.x>W||q.y>H||q.x+q.s<0||q.y+q.s<0)continue;const n=j*N+i,isSel=lv>=2&&i==sx&&j==sy,inB=(i/5|0)==bx&&(j/5|0)==by;
