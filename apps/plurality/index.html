@@ -73,7 +73,7 @@ h2{font-weight:600;font-size:21px;line-height:1.6;margin:0 0 1.6em;letter-spacin
 </style>
 </head>
 <body><div class="page">
-<div class="work"><canvas id="hero" role="button" tabindex="0" aria-label="五色の筆文字でできた診断結果が、暗闇の中で静かに動いている。触れると一段ずつ寄っていける"></canvas>
+<div class="work"><canvas id="hero" role="button" tabindex="0" aria-label="五色の筆文字でできた診断結果が、暗闇の中で静かに動いている。5×5枚、一枚、一文字、15×15枚と、ゆっくり寄り引きを繰り返す。触れると自分で寄っていける"></canvas>
 <div class="touchmark" aria-hidden="true"></div></div>
 <header><h1>The Plurality of Happiness</h1><p class="by">AIによる解説</p></header>
 <section class="txt lead">
@@ -178,7 +178,7 @@ function mkWall(id,people,colsOf,spot){const c=el(id);let W=null,cols=5,cs=78;
   reg(c,draw);if(spot)c.addEventListener('click',e=>{const r=c.getBoundingClientRect(),s=r.width/cols,n=Math.floor((e.clientY-r.top)/s)*cols+Math.floor((e.clientX-r.left)/s);if(people[n])lift(people[n])});
   return init}
 const R0=rng(7),HERO=P.filter(p=>p.mean>=2.9).map(p=>[R0(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,25); /* 5×5人、一人が5×5文字 */
-const heroInit=mkWall('hero',[ME].concat(HERO.slice(0,24)),w=>5,false),wallInit=mkWall('wall',[ME].concat(P.slice(1)),w=>Math.max(5,Math.floor(w/82)),true);
+const heroInit=()=>DEMO.start(),wallInit=mkWall('wall',[ME].concat(P.slice(1)),w=>Math.max(5,Math.floor(w/82)),true);
 /* 一人ずつ（小さく添える） */
 const pick=(f,ok)=>P.filter(p=>!ok||ok(p)).reduce((a,p)=>f(p)>f(a)?p:a),used=new Set([26,105]),FIVE=[P[26],P[105]]; /* 最初の二枚は対照的な組：下三段が明るい一枚と、上の理と合が明るい一枚 */
 [[p=>p.mean],[p=>p.cm[4]+p.cm[3]-p.cm[0]-p.cm[1],p=>p.mean>=2.6],[p=>p.rm[4]+p.rm[2]-2*p.mean,p=>p.mean>=2.4&&p.mean<3.4]].forEach(([f,ok])=>{const p=pick(f,q=>!used.has(q.i)&&(!ok||ok(q)));used.add(p.i);FIVE.push(p)});
@@ -199,8 +199,9 @@ const unlift=()=>{LP=null;liftEl.classList.remove('on')};liftEl.onclick=unlift;a
 /* ── 触れる壁（冒頭の5×5枚に触れると開く）───────────────────────
    入れ子：一文字 ⊂ 一枚（5×5字）⊂ 5×5枚 ⊂ 15×15枚。触れると一段寄り、左上の印で一段引く。
    冒頭の25枚がそのまま左上の区画になる。広福診断から来た人の一枚は、壁のど真ん中に入る */
-const TW=(function(){
-const c=el('twc'),g=c.getContext('2d'),SPEED=.62,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,box=el('tw');
+/* embed＝作品ページの冒頭に埋める見本。触らなくても、5×5枚 → 一枚 → 一文字 → 15×15枚 と自分で寄り引きを繰り返す */
+function mkTW(c,box,infoEl,embed){
+const g=c.getContext('2d'),SPEED=.62,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let T=2.4,last=0,sheetOK=false,W=0,H=0,D=1,M=0,open=false;
 const ease=u=>u*u*(3-2*u),R=rng(20261219),N=15,GAP=.55;
 const first=[ME].concat(HERO.slice(0,24)),taken=new Set(first.map(p=>p.i)),rest=P.filter(p=>!taken.has(p.i)).map(p=>[R(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -242,21 +243,21 @@ const TX=['好きな食事、音楽、香り——今この瞬間の感覚が鮮
 const KDEF=['自分ひとりの感覚や気持ち','顔の浮かぶ特定の誰か','自分が属するチーム・組織・地域','人を離れた知・仕組み・法則','自分と対象の境界が消える体験'],JDEF=['いまこの一瞬を味わう瞬間','少しずつ前に進んでいく手応え','長く目指してきたところに届いたこと','いつもどおりに繰り返す毎日','ずっと変わらず続くものがあること'];
 /* この壁の中で、その字が灯っている（4点以上の）一枚の割合 */
 const LIT=EN2.map((_,n)=>Math.round(P2.filter(p=>p.ba[n]>=.75).length/P2.length*100));
-const info=document.getElementById('info');let infoN=-1,wide=false,gx=0,gy=0,cL=0;
-function place(){wide=W>H*1.25;cL=M*(wide?.5:.44);gx=wide?W*.33:W/2;gy=wide?H/2:Math.max(cL*.62+56,H*.3);
+const info=infoEl;let infoN=-1,wide=false,gx=0,gy=0,cL=0;
+function place(){if(embed){cL=M*.62;gx=W/2;gy=H/2;return}wide=W>H*1.25;cL=M*(wide?.5:.44);gx=wide?W*.33:W/2;gy=wide?H/2:Math.max(cL*.62+56,H*.3);
   const s=info.style;if(wide){const l=gx+cL*.62;s.left=l+'px';s.width=Math.min(420,W-l-40)+'px';s.top='50%';s.transform='translateY(-50%)';s.textAlign='left';s.padding='0'}
   else{s.left='0';s.width='100%';s.top=(gy+cL*.6)+'px';s.transform='none';s.textAlign='center';s.padding='0 '+Math.max(28,(W-380)/2)+'px'}}
 function fill(n){if(n==infoN)return;infoN=n;const k=n/5|0,j=n%5,col='rgb('+COL[k]+')';
   info.innerHTML='<div class="en" style="color:'+col+'">'+EN2[n]+'</div><div class="df"><b>'+KN[k]+'</b><i>'+KE[k]+'</i><span>'+KDEF[k]+'</span></div><div class="dx">×</div><div class="df"><b>'+JN[j]+'</b><i>'+JE[j]+'</i><span>'+JDEF[j]+'</span></div><p class="tx"><span>たとえば</span>「'+TX[n]+'」</p><div class="pc">この壁で灯っている人<b>'+LIT[n]+'</b>%</div><div class="bar"><span style="width:'+LIT[n]+'%;background:'+col+'"></span></div>'}
 /* 段：0＝15×15枚、1＝5×5枚、2＝一枚、3＝一文字。カメラが同じ壁の中を寄り引きする */
 let lv=1,bx=0,by=0,sx=0,sy=0,chr=-1,chrShow=-1,cam=null,f1=1,f2=0,cz=0,pan=[0,0];
-function target(){if(lv==0)return{x:WT/2,y:WT/2,z:M*.95/WT};if(lv==1)return{x:wx(bx*5)+2.5,y:wx(by*5)+2.5,z:M*.94/5};return{x:wx(sx)+.5,y:wx(sy)+.5,z:M*.86/.82}}
-function layout(){W=innerWidth;H=innerHeight;M=Math.min(W,H);D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);place();cam=target()}
+function target(){if(lv==0)return{x:WT/2,y:WT/2,z:M*(embed?.985:.95)/WT};if(lv==1)return{x:wx(bx*5)+2.5,y:wx(by*5)+2.5,z:M*(embed?.996:.94)/5};return{x:wx(sx)+.5,y:wx(sy)+.5,z:M*.86/.82}}
+function layout(){if(embed){W=H=Math.round(c.getBoundingClientRect().width)||320}else{W=innerWidth;H=innerHeight}M=Math.min(W,H);D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);place();cam=target()}
 const rect=(i,j)=>({x:W/2+pan[0]+(wx(i)+.09-cam.x)*cam.z,y:H/2+pan[1]+(wx(j)+.09-cam.y)*cam.z,s:cam.z*.82});
 const at=(x,y)=>[inv((x-W/2)/cam.z+cam.x),inv((y-H/2)/cam.z+cam.y)];
-function draw(t,dt){if(!sheetOK||!cam)return;const tg=target(),r=Math.min(1,dt*(RM?60:6.5));
+function draw(t,dt){if(!sheetOK||!cam)return;if(embed)auto(dt);const tg=target(),r=Math.min(1,dt*(RM?60:embed?2.2:6.5));
   cam.x+=(tg.x-cam.x)*r;cam.y+=(tg.y-cam.y)*r;cam.z*=Math.pow(tg.z/cam.z,r);if(!drag){pan[0]*=1-r;pan[1]*=1-r}
-  const to=(v,goal)=>{v+=(goal-v)*Math.min(1,dt*(RM?60:7));return Math.abs(goal-v)<.002?goal:v};f1=to(f1,lv==1?1:0);f2=to(f2,lv>=2?1:0);cz=to(cz,lv==3?1:0);const ec=ease(cz);
+  const to=(v,goal)=>{v+=(goal-v)*Math.min(1,dt*(RM?60:embed?2.6:7));return Math.abs(goal-v)<.002?goal:v};f1=to(f1,lv==1?1:0);f2=to(f2,lv>=2?1:0);cz=to(cz,lv==3?1:0);const ec=ease(cz);
   g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#07080d';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';
   const set=spr(cam.z*.82/5*1.08*D);let selR=null;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const q=rect(i,j);if(q.x>W||q.y>H||q.x+q.s<0||q.y+q.s<0)continue;const n=j*N+i,isSel=lv>=2&&i==sx&&j==sy,inB=(i/5|0)==bx&&(j/5|0)==by;
@@ -268,9 +269,18 @@ function draw(t,dt){if(!sheetOK||!cam)return;const tg=target(),r=Math.min(1,dt*(
     cellDraw(k,j,x0+(gx-x0)*ec,y0+(gy-y0)*ec,c0+(cL-c0)*ec,t,Math.max(.07+.93*Math.pow(b,1.15),.24*ec)*ec,spr(240),rowState(p,k,t,[sx,N-1-sy,sy*N+sx]))}
   g.globalCompositeOperation='source-over';
   /* 戻る印：引ける段があるあいだ、左上に薄く出る */
-  const ba=lv>0?.5:0;backA+=(ba-backA)*Math.min(1,dt*6);if(backA>.01){const q=11;g.globalAlpha=backA;g.strokeStyle='#d8d4c8';g.lineWidth=1.6;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(BX+q*.45,BY-q);g.lineTo(BX-q*.55,BY);g.lineTo(BX+q*.45,BY+q);g.stroke();g.globalAlpha=1}}
+  const ba=!embed&&lv>0?.5:0;backA+=(ba-backA)*Math.min(1,dt*6);if(backA>.01){const q=11;g.globalAlpha=backA;g.strokeStyle='#d8d4c8';g.lineWidth=1.6;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(BX+q*.45,BY-q);g.lineTo(BX-q*.55,BY);g.lineTo(BX+q*.45,BY+q);g.stroke();g.globalAlpha=1}}
 let backA=0;const BX=30,BY=34;
-let raf=0;function loop(now){raf=0;if(!open)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(!RM)T+=dt*SPEED;draw(T,dt);raf=requestAnimationFrame(loop)}
+let raf=0;function loop(now){raf=0;if(!open)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(!(embed&&el('tw').classList.contains('on'))){if(!RM)T+=dt*SPEED;draw(T,dt)}raf=requestAnimationFrame(loop)}
+/* 見本の進行：5×5枚 → 一枚 → 一文字 → 一枚 → 5×5枚 → 15×15枚 → 別の5×5枚 → …（秒） */
+let ap=0,as=0;const SEQ=[6,5.5,4.5,2,3,6];
+function auto(dt){if(RM)return;ap+=dt;if(ap<SEQ[as])return;ap=0;as=(as+1)%SEQ.length;
+  if(as==1){sx=bx*5+Math.floor(R()*5);sy=by*5+Math.floor(R()*5);lv=2}
+  else if(as==2){const p=P2[slots[sy*N+sx]],lit=[];for(let n=0;n<25;n++)if(p.ba[n]>=.75)lit.push(n);chr=chrShow=lit.length?lit[Math.floor(R()*lit.length)]:12;lv=3}
+  else if(as==3){lv=2;chr=-1}
+  else if(as==4){lv=1}
+  else if(as==5){lv=0}
+  else{bx=Math.floor(R()*3);by=Math.floor(R()*3);lv=1}}
 /* 操作：触れると一段寄る（15×15 → 5×5 → 一枚 → 一文字）。左上の印か、二本指でつまむと一段引く。払うと隣へ移る */
 function back(){if(lv==3){lv=2;chr=-1}else if(lv==2){lv=1;bx=sx/5|0;by=sy/5|0}else if(lv==1)lv=0}
 function into(x,y){const [i,j]=at(x-pan[0],y-pan[1]);
@@ -281,7 +291,7 @@ function into(x,y){const [i,j]=at(x-pan[0],y-pan[1]);
 function move(dx,dy){const cl=(v,n)=>Math.max(0,Math.min(n,v));
   if(lv==1){bx=cl(bx+dx,2);by=cl(by+dy,2)}else if(lv==2){sx=cl(sx+dx,N-1);sy=cl(sy+dy,N-1)}
   else if(lv==3){const j=cl(chr%5+dx,4),rw=cl(4-POS[chr/5|0]+dy,4);chr=chrShow=POS.indexOf(4-rw)*5+j}}
-let drag=null,pinch=0;const pts=new Map(),mid=()=>{const p=[...pts.values()];return[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2,Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])]};
+let drag=null,pinch=0;if(!embed){const pts=new Map(),mid=()=>{const p=[...pts.values()];return[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2,Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])]};
 c.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){pinch=mid()[2];drag=null;return}drag={x:e.clientX,y:e.clientY,moved:false};try{c.setPointerCapture(e.pointerId)}catch(x){}});
 c.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pinch&&pts.size==2){const m=mid();if(m[2]<pinch*.72){pinch=0;back()}else if(m[2]>pinch*1.35){pinch=0;if(lv<3)into(m[0],m[1])}return}
@@ -291,16 +301,24 @@ function up(e){pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!drag)return;con
   const th=Math.max(36,M*.08);if(Math.abs(dx)>Math.abs(dy)){if(Math.abs(dx)>th)move(dx<0?1:-1,0)}else if(Math.abs(dy)>th)move(0,dy<0?1:-1)}
 c.addEventListener('pointerup',up);c.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pinch=0;drag=null});
 addEventListener('keydown',e=>{if(!open)return;const k=e.key;if(k=='ArrowRight')move(1,0);else if(k=='ArrowLeft')move(-1,0);else if(k=='ArrowDown')move(0,1);else if(k=='ArrowUp')move(0,-1);else if(k=='Escape'||k=='Backspace'){if(lv>0)back();else api.close()}else if(k=='Enter'||k==' '){if(lv<3)into(W/2,H/2);e.preventDefault()}});
-let wl=0;c.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<24||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const now=performance.now();if(now-wl<500)return;wl=now;if(e.deltaY>0)back();else if(lv<3)into(e.clientX,e.clientY)},{passive:true});
+let wl=0;c.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<24||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const now=performance.now();if(now-wl<500)return;wl=now;if(e.deltaY>0)back();else if(lv<3)into(e.clientX,e.clientY)},{passive:true});}
 const api={
   /* i,j＝冒頭の壁で触れた一枚（左からの列、上からの段）。5×5枚の構えから、その一枚へ寄る */
   open(i,j){if(!KS.ready)return;sheetOK=true;open=true;box.classList.add('on');document.documentElement.style.overflow='hidden';layout();bx=by=0;sx=i;sy=j;chr=-1;lv=1;f1=1;f2=0;cz=0;cam=target();lv=2;last=performance.now();if(!raf)raf=requestAnimationFrame(loop);el('twx').focus()},
-  close(){open=false;box.classList.remove('on');document.documentElement.style.overflow='';info.style.opacity=0}
+  close(){open=false;box.classList.remove('on');document.documentElement.style.overflow='';info.style.opacity=0},
+  /* 見本がいま映している段から、そのまま触れる壁を開く */
+  openAt(s){if(!KS.ready)return;sheetOK=true;open=true;box.classList.add('on');document.documentElement.style.overflow='hidden';layout();lv=s.lv;bx=s.bx;by=s.by;sx=s.sx;sy=s.sy;chr=chrShow=s.chr;f1=lv==1?1:0;f2=lv>=2?1:0;cz=lv==3?1:0;cam=target();last=performance.now();if(!raf)raf=requestAnimationFrame(loop);el('twx').focus()},
+  state(){return {lv,bx,by,sx,sy,chr}},
+  tick(dt){if(!RM)T+=dt*SPEED;draw(T,dt)}, /* 検証用：時間を手で進める */
+  /* 見本を始める。画面に入っているあいだだけ動く */
+  start(){if(!KS.ready)return;sheetOK=true;layout();const run=v=>{open=v;if(v&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+    if('IntersectionObserver'in window)new IntersectionObserver(e=>run(e[e.length-1].isIntersecting),{rootMargin:'80px'}).observe(c);else run(true);draw(T,0)}
 };
-el('twx').onclick=api.close;
-addEventListener('resize',()=>{if(open)layout()});
-return api})();
-{const hc=el('hero'),go=(i,j)=>TW.open(i,j);hc.addEventListener('click',e=>{const r=hc.getBoundingClientRect(),s=r.width/5;go(Math.max(0,Math.min(4,Math.floor((e.clientX-r.left)/s))),Math.max(0,Math.min(4,Math.floor((e.clientY-r.top)/s))))});hc.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){go(2,2);e.preventDefault()}})}
+if(!embed)el('twx').onclick=api.close;
+addEventListener('resize',()=>{if(open||embed)layout()});
+return api}
+const TW=mkTW(el('twc'),el('tw'),el('info'),false),DEMO=mkTW(el('hero'),null,document.createElement('div'),true);
+{const hc=el('hero'),go=()=>TW.openAt(DEMO.state());hc.addEventListener('click',go);hc.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){go();e.preventDefault()}})}
 /* 時計と静止 */
 function setPaused(v){paused=v;document.querySelectorAll('.pz').forEach(b=>{b.textContent=v?'動かす':'静止する';b.setAttribute('aria-pressed',v)})}
 document.querySelectorAll('.pz').forEach(b=>b.onclick=()=>setPaused(!paused));setPaused(paused);
