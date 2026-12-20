@@ -66,10 +66,11 @@ html{background:#0d0d0d!important}body{background:#0d0d0d!important;color:#e8e8e
 .dyn-go{background:none;border:1px solid #3a3a3a;padding:7px 14px;color:#aaa;font-family:'Noto Sans JP',sans-serif;font-size:11px;letter-spacing:.12em;cursor:pointer;text-decoration:none;display:inline-block}
 .dyn-sw button:hover,.dyn-go:hover{color:#eee;border-color:#777}
 .dyn-sw button:focus-visible,.dyn-go:focus-visible,#dyn-close:focus-visible{outline:1px solid #9ab;outline-offset:2px}
-#dyn-pop{position:fixed;inset:0;z-index:1000;background:#0d0d0d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 16px 20px;box-sizing:border-box;overflow:auto}
+/* 色字版は、結果ページの手前に重なる一枚の面として開く。後ろのページは暗く透けて見える */
+#dyn-pop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px 14px;box-sizing:border-box;overflow:auto}
 #dyn-pop[hidden]{display:none}
 html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあいだ、共有ボタンが×の上に重ならないようにする */
-#dyn-pop .dyn-box{width:min(100%,560px,calc(100vh - 250px));min-width:240px}
+#dyn-pop .dyn-box{position:relative;width:min(100%,604px,calc(100vh - 290px));min-width:260px;background:#0d0d0d;border:1px solid #262626;box-shadow:0 18px 60px rgba(0,0,0,.6);padding:44px 22px 30px;box-sizing:border-box;margin:auto}
 #dyn-c{display:block;width:100%;height:auto;aspect-ratio:1}
 /* 色字版は作品として見せる。言葉は数行ぶんの余白の下に、最小限 */
 .dyn-foot{text-align:center;margin:5.5em 0 0}
@@ -78,7 +79,7 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 .dyn-join label{cursor:pointer}
 .dyn-join input{accent-color:#888;vertical-align:-2px;margin-right:4px}
 .dyn-join span{font-size:10px;color:#777}
-#dyn-close{position:absolute;top:8px;right:10px;background:none;border:0;color:#aaa;font-size:26px;line-height:1;padding:8px 12px;cursor:pointer}
+#dyn-close{position:absolute;top:4px;right:4px;background:none;border:0;color:#aaa;font-size:26px;line-height:1;padding:8px 12px;cursor:pointer}
 @media print{.dyn-sw,#dyn-pop{display:none!important}}
 .mx-table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed}
 .mx-lbl{text-align:right;padding-right:6px;vertical-align:middle;white-space:nowrap;width:44px}
@@ -585,7 +586,7 @@ a{color:inherit!important}
         <span>幸福を感じない</span>
       </div>
     </div>
-    <p class="dyn-sw"><button type="button" id="dyn-sw" onclick="HFDyn.show(true)" onmouseenter="HFDyn.hover(true)" onmouseleave="HFDyn.hover(false)"><canvas id="dyn-t" aria-hidden="true"></canvas><span>色字版で見る</span></button></p>
+    <p class="dyn-sw"><button type="button" id="dyn-sw" onclick="HFDyn.show(true)"><canvas id="dyn-t" aria-hidden="true"></canvas><span>色字版で見る</span></button></p>
     <div id="summary-block" style="margin-top:20px"></div>
     <span class="sec" id="sec-weight">あなたの幸福の重心</span>
     <div id="profile-block"></div>
@@ -1208,8 +1209,6 @@ function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r)
   function esc(e){if(e.key==='Escape')api.show(false)}
   var api={
     set:function(sc){try{d=sc.map(function(r){return r.map(function(v){return Math.max(1,Math.min(5,v|0))}).join('')}).join('')}catch(e){d=''}if(on){T=RM?21.5:0;T0=0;draw()}startT()},
-    /* マウスを載せると、少し置いて色字版が開く（触る端末では押して開く） */
-    hover:function(f){clearTimeout(hov);if(f&&!on&&window.matchMedia&&matchMedia('(hover:hover)').matches)hov=setTimeout(function(){api.show(true)},260)},
     /* 色字版を重ねて開く／閉じる */
     show:function(f){clearTimeout(hov);on=!!f;var o=document.getElementById('dyn-pop');if(o)o.hidden=!on;document.documentElement.classList.toggle('dyn-on',on);document.documentElement.style.overflow=on?'hidden':'';
       if(on){try{var jb=document.getElementById('dyn-join'),jc=document.getElementById('dyn-ok');if(jb)jb.hidden=!!window.isViewingOther||(typeof isViewingOther!=='undefined'&&isViewingOther);if(jc){var sg=d.split('').join('-');jc.checked=localStorage.getItem('hm_wall_sig')===sg}}catch(e){}document.addEventListener('keydown',esc);start();var b=document.getElementById('dyn-close');if(b)b.focus()}else{document.removeEventListener('keydown',esc);last=performance.now();if(tOn&&!raf)raf=requestAnimationFrame(loop)}},
@@ -1521,8 +1520,7 @@ function buildDetailPage(){
 }
 </script>
 <div id="dyn-pop" role="dialog" aria-modal="true" aria-label="色字版" hidden onclick="if(event.target===this)HFDyn.show(false)">
-  <button type="button" id="dyn-close" aria-label="閉じる" onclick="HFDyn.show(false)">×</button>
-  <div class="dyn-box"><canvas id="dyn-c" role="img" aria-label="25マスの筆文字が、時間相ごとの動きで光っている図"></canvas>
+  <div class="dyn-box"><button type="button" id="dyn-close" aria-label="閉じる" onclick="HFDyn.show(false)">×</button><canvas id="dyn-c" role="img" aria-label="25マスの筆文字が、時間相ごとの動きで光っている図"></canvas>
   <p class="dyn-foot"><a class="dyn-go" href="/plurality/wall.html" target="_blank" rel="noopener" onclick="HFDyn.carry()">みんなの地図のなかで眺める</a></p>
   <p class="dyn-note">真ん中の一枚が、あなたの地図です</p>
   <p class="dyn-join" id="dyn-join"><label><input type="checkbox" id="dyn-ok" onchange="joinWall(this.checked)"> この一枚を、みんなの壁に加える</label><br><span id="dyn-ok-note">匿名です。名前は載らず、25マスの点数だけが並びます</span></p></div>
