@@ -16,6 +16,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 #info .df i{font-family:Georgia,serif;font-size:11.5px;letter-spacing:.04em;color:#8f8c84;margin-right:10px}
 #info .dx{font-size:11px;color:#6f6c66;line-height:1.5;margin:1px 0}
 #info .en{margin-bottom:12px}
+#info .sp{height:20px}
 #info .tx{margin:18px 0 18px;font-size:13.5px}
 #info .tx span{display:block;font-size:11px;letter-spacing:.14em;color:#8f8c84;margin-bottom:2px}
 #info .pc{font-size:12px;letter-spacing:.1em;color:#8f8c84}
@@ -80,7 +81,7 @@ function place(){wide=W>H*1.25;cL=M*(wide?.5:.44);gx=wide?W*.33:W/2;gy=wide?H/2:
   const s=info.style;if(wide){const l=gx+cL*.62;s.left=l+'px';s.width=Math.min(420,W-l-40)+'px';s.top='50%';s.transform='translateY(-50%)';s.textAlign='left';s.padding='0'}
   else{s.left='0';s.width='100%';s.top=(gy+cL*.6)+'px';s.transform='none';s.textAlign='center';s.padding='0 '+Math.max(28,(W-380)/2)+'px'}}
 function fill(n){if(n==infoN)return;infoN=n;const k=n/5|0,j=n%5,col='rgb('+COL[k]+')';
-  info.innerHTML='<div class="en" style="color:'+col+'">'+EN[n]+'</div><div class="df"><b>'+KN[k]+'</b><i>'+KE[k]+'</i><span>'+KDEF[k]+'</span></div><div class="dx">×</div><div class="df"><b>'+JN[j]+'</b><i>'+JE[j]+'</i><span>'+JDEF[j]+'</span></div><p class="tx"><span>たとえば</span>「'+TX[n]+'」</p><div class="pc">この壁で灯っている人<b>'+LIT[n]+'</b>%</div><div class="bar"><span style="width:'+LIT[n]+'%;background:'+col+'"></span></div>'}
+  info.innerHTML='<div class="en" style="color:'+col+'">'+EN[n]+'</div><div class="df"><b>'+KN[k]+'</b><i>'+KE[k]+'</i><span>'+KDEF[k]+'</span></div><div class="dx">×</div><div class="df"><b>'+JN[j]+'</b><i>'+JE[j]+'</i><span>'+JDEF[j]+'</span></div><div class="sp"></div><div class="pc">この壁で灯っている人<b>'+LIT[n]+'</b>%</div><div class="bar"><span style="width:'+LIT[n]+'%;background:'+col+'"></span></div>'}
 /* 段：0＝15×15枚、1＝5×5枚、2＝一枚、3＝一文字。カメラが同じ壁の中を寄り引きする */
 let lv=1,bx=MINE<0?0:1,by=MINE<0?0:1,sx=0,sy=0,chr=-1,chrShow=-1,cam=null,f1=1,f2=0,cz=0,pan=[0,0];
 function target(){if(lv==0)return{x:WT/2,y:WT/2,z:M*.95/WT};if(lv==1)return{x:wx(bx*5)+2.5,y:wx(by*5)+2.5,z:M*.94/5};return{x:wx(sx)+.5,y:wx(sy)+.5,z:M*.86/.82}}
