@@ -268,12 +268,15 @@ const at=(x,y)=>[inv((x-W/2)/cam.z+cam.x),inv((y-H/2)/cam.z+cam.y)];
 /* 飾りのある一枚（全部盛り）：灯ったマスの薄い地色、行を流れる光の点、進の残像、頂の段、回の軌道の補助線、点数で字の大きさ5段階 */
 const cl01=x=>Math.max(0,Math.min(1,x));
 function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+/* きらめき：白い芯と、細い十字の光条 */
+function glint(x,y,r,a){if(a<.02||r<2.5)return;g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,a);const gr=g.createRadialGradient(0,0,0,0,0,r);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;
+  g.save();g.translate(x,y);g.rotate(.26);g.save();g.scale(1,.07);g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore();g.save();g.scale(.07,1);g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore();g.scale(.22,.22);g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore();g.globalAlpha=1}
 function deco(p,x0,y0,size,t0,B,set,w){if(B<.004)return;const s=size/5,pid=w?w[2]:p.i,dl=w?Math.hypot(w[0],w[1])/5.2+(fr(pid*12.9898+7.1)-.5)*.2:0,t=t0/SPEED-dl*7.5+300,cyc=7.5,ux=s*.5,home=-.26,RR=s*.16*1.9,X=j=>x0+(j+.5)*s;
   const glyph=(n,x,y,d,a)=>{a*=B;if(a<.004)return;g.globalAlpha=Math.min(1,a);g.drawImage(set[n],x-d/2,y-d/2,d,d)},spark=(x,y,r,a,k)=>{if(s>7)flash(x,y,r,a*B,k)};
   for(let k=0;k<5;k++){const row=4-POS[k],cy=y0+(row+.5)*s,hk=((-POS[k]*.07+(fr(pid*78.233+k*37.7)-.5)*.06)%1+1)%1,u=(t/cyc+hk)%1,tr0=.10,tr1=.44,fd=.08,ts=.51,ph=t/cyc+hk,ph0=300/cyc-dl+hk;let bm=0;
-    for(let j=0;j<5;j++){const n=k*5+j,sc0=Math.round(p.ba[n]*4)+1,base=.07+.93*Math.pow(p.ba[n],1.15),lit=sc0>=4,cx=X(j),h=((k*13+j*29+5+pid*11)*.6180339)%1;bm+=base/5;
+    for(let j=0;j<5;j++){const n=k*5+j,sc0=Math.round(p.ba[n]*4)+1,base=[.05,.1,.24,.66,1][sc0-1],lit=sc0>=4,cx=X(j),h=((k*13+j*29+5+pid*11)*.6180339)%1;bm+=base/5;
       g.globalCompositeOperation='source-over';
-      if(lit){g.globalAlpha=.13*B;g.fillStyle='rgb('+COL[k]+')';rrect(cx-s*.46,cy-s*.46,s*.92,s*.92,s*.1);g.fill()}
+      if(lit){const gr=g.createRadialGradient(cx-s*.12,cy-s*.16,0,cx,cy,s*.66);gr.addColorStop(0,'rgba('+COL[k]+','+(sc0==5?.3:.2)+')');gr.addColorStop(.6,'rgba('+COL[k]+',.09)');gr.addColorStop(1,'rgba('+COL[k]+',.02)');g.globalAlpha=B;g.fillStyle=gr;rrect(cx-s*.46,cy-s*.46,s*.92,s*.92,s*.1);g.fill()}
       g.globalCompositeOperation='lighter';const dd=s*.8*[.6,.7,.8,.92,1.04][sc0-1];
       if(j==0){const f=cl01(1-u/.1),tw=.5+.5*Math.sin(t*5+h*9);glyph(n,cx,cy,dd*(1+.14*f),base*(.5+.12*tw+.5*Math.sqrt(f)))}
       else if(j==1){const pp=sm((u-tr0)/(tr1-tr0)),gz=q=>.5+.4*q;glyph(n,cx+home*ux,cy-home*ux,dd*gz(0),base*.26);
@@ -285,7 +288,9 @@ function deco(p,x0,y0,size,t0,B,set,w){if(B<.004)return;const s=size/5,pid=w?w[2
       else if(j==3){const R=s*.16,an=t*Math.PI*2/7.5+h*6.28;
         g.globalCompositeOperation='source-over';g.globalAlpha=(lit?.34:.12)*B;g.strokeStyle='rgb('+COL[k]+')';g.lineWidth=Math.max(.35,s*.0105);g.setLineDash([Math.max(.8,s*.021),Math.max(1.6,s*.042)]);g.beginPath();g.arc(cx,cy,R*1.9,0,7);g.stroke();g.setLineDash([]);g.globalCompositeOperation='lighter';
         glyph(n,cx+Math.cos(an)*R,cy+Math.sin(an)*R,dd*.86,base)}
-      else{const since=(((u-.98)%1)+1)%1*cyc;spark(cx,cy,s*.46,base*Math.exp(-since*1.2)*.42,k);glyph(n,cx,cy,dd,base)}}
+      else{const since=(((u-.98)%1)+1)%1*cyc;spark(cx,cy,s*.46,base*Math.exp(-since*1.2)*.42,k);glyph(n,cx,cy,dd,base)}
+      if(sc0==5&&s>7)spark(cx,cy,s*.5,.13,k);
+      if(lit){const h1=fr(pid*3.17+n*9.73),h2=fr(pid*5.31+n*2.19),per=(sc0==5?3.2:5.5)+4.5*h1,gu=((t0/SPEED+h2*per)%per)/per;if(gu<.07)glint(cx+(h2-.5)*s*.5,cy+(h1-.5)*s*.5,s*(sc0==5?.5:.36),Math.sin(Math.PI*gu/.07)*B*(sc0==5?1:.7))}}
     /* 一つの光が左から右へ */
     {const pp=sm((u-tr0)/(tr1-tr0));let bx,by,ba;
       if(u<.03){bx=X(0);by=cy;ba=u/.03}
