@@ -73,6 +73,10 @@ html{background:#0d0d0d!important}body{background:#0d0d0d!important;color:#e8e8e
 /* 色字版は作品として見せる。言葉は数行ぶんの余白の下に、最小限 */
 .dyn-foot{text-align:center;margin:5.5em 0 0}
 .dyn-note{font-size:10px;color:#777;letter-spacing:.1em;text-align:center;margin:10px 0 0}
+.dyn-join{font-size:11px;color:#999;letter-spacing:.08em;text-align:center;line-height:1.9;margin:26px 0 0}
+.dyn-join label{cursor:pointer}
+.dyn-join input{accent-color:#888;vertical-align:-2px;margin-right:4px}
+.dyn-join span{font-size:10px;color:#777}
 #dyn-close{position:absolute;top:8px;right:10px;background:none;border:0;color:#aaa;font-size:26px;line-height:1;padding:8px 12px;cursor:pointer}
 @media print{.dyn-sw,#dyn-pop{display:none!important}}
 .mx-table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed}
@@ -1207,7 +1211,7 @@ function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r)
     hover:function(f){clearTimeout(hov);if(f&&!on&&window.matchMedia&&matchMedia('(hover:hover)').matches)hov=setTimeout(function(){api.show(true)},260)},
     /* 色字版を重ねて開く／閉じる */
     show:function(f){clearTimeout(hov);on=!!f;var o=document.getElementById('dyn-pop');if(o)o.hidden=!on;document.documentElement.style.overflow=on?'hidden':'';
-      if(on){document.addEventListener('keydown',esc);start();var b=document.getElementById('dyn-close');if(b)b.focus()}else{document.removeEventListener('keydown',esc);last=performance.now();if(tOn&&!raf)raf=requestAnimationFrame(loop)}},
+      if(on){try{var jb=document.getElementById('dyn-join'),jc=document.getElementById('dyn-ok');if(jb)jb.hidden=!!window.isViewingOther||(typeof isViewingOther!=='undefined'&&isViewingOther);if(jc){var sg=d.split('').join('-');jc.checked=localStorage.getItem('hm_wall_sig')===sg}}catch(e){}document.addEventListener('keydown',esc);start();var b=document.getElementById('dyn-close');if(b)b.focus()}else{document.removeEventListener('keydown',esc);last=performance.now();if(tOn&&!raf)raf=requestAnimationFrame(loop)}},
     /* 「みんなの地図」のページへ、自分の25マスをこの端末の中だけで渡す */
     carry:function(){try{localStorage.setItem('hf-my-map',d)}catch(e){}}
   };
@@ -1337,6 +1341,28 @@ function sendResults(typeNum){
     document.body.appendChild(form);
     form.submit();
     try{localStorage.setItem('hm_sent_sig',sig);}catch(e){}
+    setTimeout(function(){try{document.body.removeChild(form);document.body.removeChild(ifr);}catch(e){}},6000);
+  }catch(e){}
+}
+
+/* 「みんなの壁に加える」への同意。本人が選んだときだけ、同意つきの記録を一度送る。
+   壁に並ぶのは25マスの点数だけ（名前は載せない）。壁への反映は、同意の記録をもとに後からまとめて行う */
+function joinWall(ok){
+  var note=document.getElementById('dyn-ok-note');
+  try{
+    var s=[];for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)s.push(scores[ki][ji]);
+    var sig=s.join("-");
+    if(!ok){try{localStorage.removeItem('hm_wall_sig');}catch(e){} if(note)note.textContent='匿名です。名前は載らず、25マスの点数だけが並びます';return;}
+    var sent=false;try{sent=localStorage.getItem('hm_wall_sent')===sig;localStorage.setItem('hm_wall_sig',sig);}catch(e){}
+    if(note)note.textContent='ありがとうございます。壁には、後日まとめて加わります';
+    if(sent)return;
+    try{if(localStorage.getItem('pulse_me')==='1'||localStorage.getItem('pulse_off')==='1')return;}catch(e){}
+    var fields={uuid:myUUID,name:"［壁に加える：同意］",wall:"1",type:"",typeName:"",lit:String(getLitCells()),coreCell:"",domK:"",domJ:"",scores:sig};
+    var ifr=document.createElement("iframe");ifr.name="gas_wall_"+Date.now();ifr.style.cssText="display:none;width:0;height:0;border:0;position:absolute";document.body.appendChild(ifr);
+    var form=document.createElement("form");form.method="GET";form.action="https://script.google.com/macros/s/AKfycbwibPeeD6kCM1Nnltlyc410ZGFZ5UqUoNj94l6ZweWshxXjEhOkEaB_V3N8aQUe8XI/exec";form.target=ifr.name;form.style.display="none";
+    for(var k in fields){var inp=document.createElement("input");inp.type="hidden";inp.name=k;inp.value=fields[k];form.appendChild(inp);}
+    document.body.appendChild(form);form.submit();
+    try{localStorage.setItem('hm_wall_sent',sig);}catch(e){}
     setTimeout(function(){try{document.body.removeChild(form);document.body.removeChild(ifr);}catch(e){}},6000);
   }catch(e){}
 }
@@ -1497,7 +1523,8 @@ function buildDetailPage(){
   <button type="button" id="dyn-close" aria-label="閉じる" onclick="HFDyn.show(false)">×</button>
   <div class="dyn-box"><canvas id="dyn-c" role="img" aria-label="25マスの筆文字が、時間相ごとの動きで光っている図"></canvas>
   <p class="dyn-foot"><a class="dyn-go" href="/plurality/wall.html" target="_blank" rel="noopener" onclick="HFDyn.carry()">みんなの地図のなかで眺める</a></p>
-  <p class="dyn-note">真ん中の一枚が、あなたの地図です</p></div>
+  <p class="dyn-note">真ん中の一枚が、あなたの地図です</p>
+  <p class="dyn-join" id="dyn-join"><label><input type="checkbox" id="dyn-ok" onchange="joinWall(this.checked)"> この一枚を、みんなの壁に加える</label><br><span id="dyn-ok-note">匿名です。名前は載らず、25マスの点数だけが並びます</span></p></div>
 </div>
 </body>
 </html>
