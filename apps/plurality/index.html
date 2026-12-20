@@ -260,7 +260,7 @@ function fill(n){if(n==infoN)return;infoN=n;const k=n/5|0,j=n%5,col='rgb('+COL[k
   info.innerHTML='<div class="en" style="color:'+col+'">'+EN2[n]+'</div><div class="df"><b>'+KN[k]+'</b><i>'+KE[k]+'</i><span>'+KDEF[k]+'</span></div><div class="dx">×</div><div class="df"><b>'+JN[j]+'</b><i>'+JE[j]+'</i><span>'+JDEF[j]+'</span></div><p class="tx"><span>たとえば</span>「'+TX[n]+'」</p><div class="pc">この壁で灯っている人<b>'+LIT[n]+'</b>%</div><div class="bar"><span style="width:'+LIT[n]+'%;background:'+col+'"></span></div>'}
 /* 段：0＝15×15枚、1＝5×5枚、2＝一枚、3＝一文字。カメラが同じ壁の中を寄り引きする */
 let lv=1,bx=0,by=0,sx=0,sy=0,chr=-1,chrShow=-1,cam=null,f1=1,f2=0,cz=0,pan=[0,0];
-function target(){if(lv==0)return{x:WT/2,y:WT/2,z:M*.8/WT};if(lv==1)return{x:wx(bx*5)+2.5,y:wx(by*5)+2.5,z:M*(embed?.996:.94)/5};return{x:wx(sx)+.5,y:wx(sy)+.5,z:M*.86/.82}}
+function target(){if(lv==0)return{x:WT/2,y:WT/2,z:M*.8/WT};if(lv==1)return{x:wx(bx*5)+2.5,y:wx(by*5)+2.5,z:M*.84/5};return{x:wx(sx)+.5,y:wx(sy)+.5,z:M*.86/.82}}
 function layout(){if(embed){const r=c.getBoundingClientRect(),q=c.parentNode.querySelector('.sq');W=Math.round(r.width)||320;H=Math.round(r.height)||W;M=Math.min(W,H);if(q){const m=Math.round(q.getBoundingClientRect().width);if(m)M=m}}else{W=innerWidth;H=innerHeight;M=Math.min(W,H)}D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);place();cam=target()}
 const rect=(i,j)=>({x:W/2+pan[0]+(wx(i)+.09-cam.x)*cam.z,y:H/2+pan[1]+(wx(j)+.09-cam.y)*cam.z,s:cam.z*.82});
 const at=(x,y)=>[inv((x-W/2)/cam.z+cam.x),inv((y-H/2)/cam.z+cam.y)];
@@ -272,11 +272,11 @@ function draw(t,dt){if(!sheetOK||!cam)return;if(embed)auto(dt);const tg=target()
   const set=spr(cam.z*.82/5*1.08*D);let selR=null;
   /* 壁は15×15枚の外へも続いて見える。外側は同じ225枚の写しを暗く置き、遠いほど闇に沈める（触れられるのは内側の225枚だけ） */
   for(let j=-EX;j<N+EX;j++)for(let i=-EX;i<N+EX;i++){const q=rect(i,j);if(q.x>W||q.y>H||q.x+q.s<0||q.y+q.s<0)continue;
-    if(i<0||i>=N||j<0||j>=N){const d=Math.max(-i,i-N+1,-j,j-N+1),mo=.36*Math.pow(1-d/(EX+1),1.4)*(1-(embed?1:.8)*f1)*(1-.9*f2);if(mo<.004)continue;const p=P2[slots[((j%N)+N)%N*N+((i%N)+N)%N]];
+    if(i<0||i>=N||j<0||j>=N){const d=Math.max(-i,i-N+1,-j,j-N+1),mo=Math.pow(1-d/(EX+1),1.4)*(.36-.16*f1)*(1-.9*f2);if(mo<.004)continue;const p=P2[slots[((j%N)+N)%N*N+((i%N)+N)%N]];
       if(q.s<70){g.globalAlpha=mo;g.drawImage(thumb(p),q.x,q.y,q.s,q.s);g.globalAlpha=1}else portrait(p,q.x,q.y,q.s,t,mo,set,[i,N-1-j,p.i]);continue}
     const n=j*N+i,isSel=lv>=2&&i==sx&&j==sy,inB=(i/5|0)==bx&&(j/5|0)==by;
     /* 一枚ごとの明るさは触らない。いま見ている範囲の外だけを沈める */
-    let m=1-(inB?0:(embed?1:.8)*f1);m*=isSel?1-.93*ec:1-.9*f2;if(isSel)selR=q;portrait(P2[slots[n]],q.x,q.y,q.s,t,m,set,[i,N-1-j,n])}
+    let m=1-(inB?0:.8*f1);m*=isSel?1-.93*ec:1-.9*f2;if(isSel)selR=q;portrait(P2[slots[n]],q.x,q.y,q.s,t,m,set,[i,N-1-j,n])}
   info.style.opacity=ec*ec;
   /* 一文字へ：選んだマスが、その場所から大きくなる。動きはそのまま続く */
   if(cz>0&&chrShow>=0&&selR){fill(chrShow);const k=chrShow/5|0,j=chrShow%5,c0=selR.s/5,x0=selR.x+(j+.5)*c0,y0=selR.y+(4-POS[k]+.5)*c0,p=P2[slots[sy*N+sx]],b=p.ba[chrShow];
