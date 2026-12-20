@@ -1134,7 +1134,7 @@ function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r)
     for(let r=0;r<5;r++)g.fillText(ROWS[r],pad*.5,y0+(r+.5)*s);for(let j=0;j<5;j++)g.fillText(COLS[j],x0+(j+.5)*s,y0+5*s+pad*.42);
     tile(d,x0,y0,s,t,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
   function tile(d,x0,y0,s,t,pid){const relay=O.link=='relay',cellM=view=='wall'&&O.wall=='none'?'none':O.cell;CUR=s<40?SPS:SP;
-  for(let k=0;k<5;k++){const row=4-POS[k],cy=y0+(row+.5)*s,hk=((k*13+3+pid*17)*.6180339)%1;
+  for(let k=0;k<5;k++){const row=4-POS[k],cy=y0+(row+.5)*s,hk=((-POS[k]*.07)%1+1)%1; /* 行は下（自）から上（理）へ順に始まる。左下から右上へ */
     /* 一行の時間。relay は約7.5秒で一巡、solo は約3.8秒 */
     const u=relay?((t/7.5+hk)%1):((t*.26+hk)%1);
     const tr0=relay?.10:0,tr1=relay?.44:.6,fd=relay?.08:.2,ts=relay?.51:tr1;          /* 進：出発・到着・消える長さ */
