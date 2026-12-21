@@ -1125,8 +1125,16 @@ var HFDyn=(function(){
   const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   let c=null,g=null,W=0,D=1,T=0,T0=0,last=0,SP=[],SPS=[],ok=false,on=false,vis=true,d='',raf=0;
   const sheet=new Image();
-  sheet.onload=function(){setTimeout(drawT,0);for(let n=0;n<25;n++){const k=n/5|0,j=n%5,o=document.createElement('canvas');o.width=o.height=240;const q=o.getContext('2d');q.drawImage(sheet,j*200,(4-POS[k])*200,200,200,10,10,220,220);q.globalCompositeOperation='source-in';q.fillStyle='rgb('+COL[k]+')';q.fillRect(0,0,240,240);SP[n]=o;SPS[n]=o}ok=true;draw()};
-  let CUR=null;function glyph(n,x,y,d,a){if(a<.004)return;g.globalAlpha=Math.min(1,a);g.drawImage(CUR[n],x-d/2,y-d/2,d,d)}
+  sheet.onload=function(){setTimeout(drawT,0);for(let n=0;n<25;n++){const k=n/5|0,j=n%5,o=document.createElement('canvas');o.width=o.height=240;const q=o.getContext('2d');q.drawImage(sheet,j*200,(4-POS[k])*200,200,200,10,10,220,220);q.globalCompositeOperation='source-in';q.fillStyle='rgb('+COL[k]+')';q.fillRect(0,0,240,240);SP[n]=o;SPS[n]=o;SPL[n]=litOfC(o,k,240)}ok=true;draw()};
+/* 灯った字（4点以上）：輪郭はくっきり保つ。光は線のすぐ外側の細い縁だけにし、字を上に重ね、線の中心だけをほんのり白へ寄せる（色は字の色を保つ）。明るさの段は 1〜5点で 5・10・24・67・100% */
+const LVC=[.05,.1,.24,.67,1],LITC=.75;
+function litOfC(srcC,k,size){const m=Math.max(2,Math.round(size*.12)),S=size+2*m,o=document.createElement('canvas');o.width=o.height=S;o.f=S/size;const q=o.getContext('2d');
+  q.save();q.shadowColor='rgba('+COL[k]+',.55)';q.shadowBlur=size*.05;q.shadowOffsetX=S*2;q.drawImage(srcC,m-S*2,m);q.restore();
+  q.drawImage(srcC,m,m);q.globalCompositeOperation='lighter';
+  const w=document.createElement('canvas');w.width=w.height=size;const wq=w.getContext('2d');wq.drawImage(srcC,0,0);const im=wq.getImageData(0,0,size,size),d=im.data;
+  for(let i=0;i<d.length;i+=4){const a=Math.max(0,d[i+3]/255*2.2-1.2);d[i]=d[i+1]=d[i+2]=255;d[i+3]=255*Math.pow(a,1.5)*.2}wq.putImageData(im,0,0);q.drawImage(w,m,m);return o}
+  const SPL=[];let LITF=false;
+  let CUR=null;function glyph(n,x,y,d,a){if(a<.004)return;g.globalAlpha=Math.min(1,a);const L=LITF?SPL[n]:null;if(L){const e=d*L.f;g.drawImage(L,x-e/2,y-e/2,e,e)}else g.drawImage(CUR[n],x-d/2,y-d/2,d,d)}
 function spark(x,y,r,a,k){if(a<.01)return;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,'+a+')');gr.addColorStop(.35,'rgba('+COL[k]+','+a*.7+')');gr.addColorStop(1,'rgba('+COL[k]+',0)');g.globalAlpha=1;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
   function draw(){if(!ok||!W||!d)return;const t=T;
@@ -1143,7 +1151,7 @@ function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r)
     const step=O.peak!='swell',cyc=relay?7.5:1/.26,ph=(relay?t/7.5:t*.26)+hk,ph0=(relay?T0/7.5:T0*.26)+hk;
     const pk0=relay?.46:0,pk1=relay?.66:.6,pk2=relay?.76:.9,flow=relay&&O.baton=='on',ux=s*.5,home=-.26,RR=s*.16*1.9,X=j=>x0+(j+.5)*s;let bm=0;
               /* 頂：育ち始め・頂点・頂点の終わり */
-        for(let j=0;j<5;j++){const n=k*5+j,sc0=+d[n],b=(sc0-1)/4,base=.07+.93*Math.pow(b,1.15),lit=sc0>=4,cx=x0+(j+.5)*s,h=((k*13+j*29+5+pid*11)*.6180339)%1;bm+=base/5;
+        for(let j=0;j<5;j++){const n=k*5+j,sc0=+d[n],b=(sc0-1)/4,base=LVC[sc0-1],lit=sc0>=4,cx=x0+(j+.5)*s,h=((k*13+j*29+5+pid*11)*.6180339)%1;bm+=base/5;LITF=lit;
       g.globalCompositeOperation='source-over';
       if(lit&&(cellM=='tint'||cellM=='both'||cellM=='deep')){g.globalAlpha=cellM=='deep'?.26:.13;g.fillStyle='rgb('+COL[k]+')';rrect(cx-s*.46,cy-s*.46,s*.92,s*.92,s*.1);g.fill()}
       if(cellM=='frame'||cellM=='both'){g.globalAlpha=lit?(s<40?.42:.55):(s<40?.05:.09);g.strokeStyle='rgb('+COL[k]+')';g.lineWidth=Math.max(.35,s*.0105);rrect(cx-s*.46,cy-s*.46,s*.92,s*.92,s*.1);g.stroke()}
