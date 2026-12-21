@@ -108,7 +108,7 @@
   '.pl-open{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(116px + env(safe-area-inset-bottom));z-index:2147482000;border:1px solid rgba(128,128,128,.32);background:transparent;color:#80808a;cursor:pointer;font:400 12px/1 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding:11px 16px;border-radius:12px;white-space:nowrap}'+
   '@media (prefers-color-scheme:dark){.pl-open{color:#9a9aa4}}'+
   '.pl-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}.pl-ov.on{display:flex}'+
-  '.pl-lib{position:relative;z-index:2147482500;text-align:center;padding:26px 16px 0;font:400 13.5px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}'+
+  '.pl-lib{position:relative;z-index:2147482500;text-align:center;padding:26px 16px 0;font:400 12px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}'+
   '.pl-lib a{color:inherit;opacity:.78;text-decoration:underline;text-underline-offset:3px;padding:8px 6px}'+
   '#ending .pl-lib{padding:0}'+
   '@media print{.pl-wrap,.pl-open,.pl-ov,.pl-lib{display:none!important}}';
@@ -134,7 +134,7 @@
   }
   function libLink(){
     var d=document.createElement('div');d.className='pl-lib';
-    d.innerHTML='<a href="/societalstrategy/" data-pulse="library">ライブラリ →</a>';
+    d.innerHTML='<a href="/societalstrategy/" data-pulse="library">社会戦略コンテンツのライブラリ →</a>';
     return d;
   }
   function mount(){
@@ -162,7 +162,12 @@
         setInterval(chk,1000);chk();
       }
       var foot=document.querySelector('.qrs-foot');
-      els.forEach(function(x){if(foot&&foot.parentNode)foot.parentNode.insertBefore(x,foot);else document.body.appendChild(x)});
+      els.forEach(function(x){
+        if(x.className==='pl-lib'){ /* 共有ボタンの下に小さく置く */
+          x.style.paddingTop='0';x.style.paddingBottom='calc(28px + env(safe-area-inset-bottom))';
+          if(foot&&foot.parentNode){foot.style.paddingBottom='10px';foot.parentNode.insertBefore(x,foot.nextSibling)}else document.body.appendChild(x);
+        }else if(foot&&foot.parentNode)foot.parentNode.insertBefore(x,foot);else document.body.appendChild(x);
+      });
     }
   }
   if(document.readyState==='complete')setTimeout(mount,0);else addEventListener('load',function(){setTimeout(mount,0)});
