@@ -162,7 +162,7 @@ function litOf(srcC,k,size){/* 灯った字：輪郭はくっきり保つ。光�
   q.save();q.shadowColor='rgba('+COL[k]+',.55)';q.shadowBlur=size*.05;q.shadowOffsetX=S*2;q.drawImage(srcC,m-S*2,m);q.restore();
   q.drawImage(srcC,m,m);q.globalCompositeOperation='lighter';
   const w=document.createElement('canvas');w.width=w.height=size;const wq=w.getContext('2d');wq.drawImage(srcC,0,0);const im=wq.getImageData(0,0,size,size),d=im.data;
-  for(let i=0;i<d.length;i+=4){const a=Math.max(0,d[i+3]/255*1.6-.6);d[i]=d[i+1]=d[i+2]=255;d[i+3]=255*Math.pow(a,1.5)*.4}wq.putImageData(im,0,0);q.drawImage(w,m,m);return o}
+  for(let i=0;i<d.length;i+=4){const a=Math.max(0,d[i+3]/255*2.2-1.2);d[i]=d[i+1]=d[i+2]=255;d[i+3]=255*Math.pow(a,1.5)*.2}wq.putImageData(im,0,0);q.drawImage(w,m,m);return o}
 const KAN='快得誇保足触与結恩慈祭開栄役和戯学顕整悟溶創恍巡愛',EN='comfort gain achieve sustain satisfied touch give engage gratitude compassion gather develop flourish vocation harmony play learn emerge consistent enlighten dissolve generate ecstasy inherit love'.split(' ');
 const P=DATA.map((d,i)=>{const s=[...d].map(Number),m=s.reduce((a,b)=>a+b)/25;return {i,ba:s.map(x=>(x-1)/4),mean:m,rm:[0,1,2,3,4].map(k=>s.slice(k*5,k*5+5).reduce((a,b)=>a+b)/5),cm:[0,1,2,3,4].map(j=>[0,1,2,3,4].reduce((a,k)=>a+s[k*5+j],0)/5),lit:LIT[i]}});
 /* 壁の左上の一枚だけは作者本人の回答。ほかはすべて合成データ */
