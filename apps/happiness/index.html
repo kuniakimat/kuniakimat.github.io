@@ -136,7 +136,7 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 .band .hf-room{margin:0 0 24px}.band .hf-use{margin:24px 0 0}
 .ch .exp-num{color:#b5b2a8!important}.gh{font-size:16px;font-weight:500;color:#e9e6dc;margin:0 0 10px}.hf-use+.gh,.tc+.gh{margin-top:44px}.tc[hidden]{display:none}#ch-more .hf-use{margin:18px 0 0}#ch-share .shr{padding:0;border:0}#ch-share #share-section{margin:0}body{--pl-bg:transparent;--pl-fg:#a9a9a9;--pl-sub:#8f8f8f;--pl-bd:#333;--pl-in:#121212;--pl-ac:#2c2e36;--pl-acfg:#ddd;--pl-star:#4a4a4a;--pl-on:#c9a24a}
 body .pl-wrap{background:#0d0d0d;padding-top:28px}body .pl-card{font-size:12px;padding:14px 16px}body .pl-stars button{font-size:20px;min-width:34px;min-height:40px;text-align:center}body .pl-card textarea{min-height:52px;color:#ddd}body .pl-lib{color:#a9a9a9}
-#ch-next .nh em{min-width:62px}
+#ch-next .nh em{min-width:0;display:inline-block;margin-right:8px;padding:1px 7px;border-radius:4px;background:#f3f0e6;color:#14151a;font-size:12px}
 .q-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;max-width:600px;margin:0 auto;padding:14px 20px;font-size:14px}.q-bar .scr-segs{flex:1;display:flex;gap:5px}.q-bar .scr-seg{flex:1;height:4px;border-radius:2px}#q-page{color:#ddd;flex:none}
 #pg-q .wrap{padding-top:12px}.q-lead{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:23px;font-weight:700;line-height:1.55;color:#f3f0e6;margin:8px 0 26px;word-break:keep-all;overflow-wrap:anywhere}
 #pg-q .scale-btn[class*=" v"]{outline:2px solid #f3f0e6;outline-offset:-1px;font-weight:600}#pg-q .scale-btn.v1,#pg-q .scale-btn.v2,#pg-q .scale-btn.v3{color:#fff!important}
@@ -1371,39 +1371,43 @@ function buildTypeBlock(typeNum){
 }
 
 /* 今＝いちばん点の高いマス。もう足りているので助言は付けず、出発点として示すだけ。同点が多いので、本人が別の明るいマスに変えられる。
-   次の機会の一つめ＝まだ強くない（3点以下）マスのうち、今にいちばん近いもの。二つめ＝いちばん点の低いマス */
-var _now=null;
+   拡張＝近くて、まだ強くないマス。跳躍＝離れていて、暗いマス */
+var _now=null,_nowPicked=false;
+/* 最高点で、縦と横の平均も並ぶマスの数。1なら回答だけでコアが決まる */
+function _coreTies(){var p=_sup(),A=[];for(var k=0;k<5;k++)for(var j=0;j<5;j++)A.push(scores[k][j]*100+p(k,j));var m=Math.max.apply(null,A);return A.filter(function(v){return v>m-1e-9;}).length;}
 function _txt(c){return ALL_CELLS.filter(function(a){return a.ki===c.ki&&a.ji===c.ji;})[0].text;}
 function _hints(c){
   var pos=[0,2,3,4,1],p=_sup(),e=NEXT_EXPANSION[c.ki+'-'+c.ji]||{},A=[],low=true;
   function known(k,j){return e.next1&&e.next1.ki===k&&e.next1.ji===j?e.next1:e.next2&&e.next2.ki===k&&e.next2.ji===j?e.next2:null;}
   for(var k=0;k<5;k++)for(var j=0;j<5;j++)if(k!==c.ki||j!==c.ji)A.push({ki:k,ji:j,s:scores[k][j],d:Math.abs(pos[k]-pos[c.ki])+Math.abs(j-c.ji),up:(pos[k]-pos[c.ki])+(j-c.ji),x:known(k,j),q:p(k,j)});
-  var far=A.slice().sort(function(a,b){return a.s-b.s||a.q-b.q||a.d-b.d;})[0],U=A.filter(function(a){return a!==far&&a.s<=3;});
-  if(!U.length)U=A.filter(function(a){return a!==far;}).sort(function(a,b){return a.s-b.s;}).filter(function(a,i,z){return a.s===z[0].s;});
+  /* 跳躍＝今から離れた（2マス以上）中で、いちばん点の低いマス。拡張＝まだ強くない（3点以下）マスのうち、跳躍より近いもの */
+  var far=A.filter(function(a){return a.d>1;}).sort(function(a,b){return a.s-b.s||b.d-a.d||a.q-b.q;})[0],U=A.filter(function(a){return a!==far&&a.d<=far.d;}),W=U.filter(function(a){return a.s<=3;});
+  if(W.length)U=W;else{var lo=Math.min.apply(null,U.map(function(a){return a.s;}));U=U.filter(function(a){return a.s===lo;});}
   U.sort(function(a,b){return (b.x?1:0)-(a.x?1:0)||a.d-b.d||b.up-a.up||b.s-a.s;});
   return [U[0],far];
 }
-/* 強いマスから次の機会への橋渡しの文（NEXT_EXPANSION の50本）。まず今から、なければほかの強いマスから探す */
+/* 強いマスから弱いマスへの橋渡しの文（NEXT_EXPANSION の50本）。まず今から、なければほかの強いマスから探す */
 function _bridge(z,c,mx){
   var best=null;for(var key in NEXT_EXPANSION){var q=key.split('-'),k=+q[0],j=+q[1],e=NEXT_EXPANSION[key],s=scores[k][j];if(s<Math.min(4,mx)||s<=scores[z.ki][z.ji])continue;
     [e.next1,e.next2].forEach(function(x){if(x.ki!==z.ki||x.ji!==z.ji)return;var v=(k===c.ki&&j===c.ji?100:0)+s;if(!best||v>best.v)best={v:v,ki:k,ji:j,reason:x.reason,practice:x.practice};});}
   return best;
 }
 function buildNextHappiness(keep){
-  if(keep!==true)_now=coreCell();
+  if(keep!==true){_now=coreCell();_nowPicked=false;}
+  var ties=_coreTies(),sure=_nowPicked||ties===1,W=sure?'今のコア':'コア候補',WC=sure?'コア':'コア候補';
   var c=_now,h=_hints(c),lit=getLitCells(),mx=Math.max.apply(null,scores.map(function(r){return Math.max.apply(null,r);})),o=KL_ORDER,m='',cards='',B=[.05,.13,.28,.58,1];
   var p=lit===25?'<p class="hyp-para">すべての幸福を強く感じています。その中で、いちばん控えめな二つです。</p>':'';
   function same(a,k,j){return a.ki===k&&a.ji===j;}
-  for(var r=0;r<5;r++){m+='<b style="color:rgb('+PCOL[o[r]]+')">'+KL[o[r]]+'</b>';for(var j=0;j<5;j++){var k=o[r],s=scores[k][j],n=same(c,k,j)?'今':same(h[0],k,j)?'次の機会':same(h[1],k,j)?'次の機会':'',can=s>=4||s===mx,bg=PCOL[k].split(',').map(function(v){return Math.round(11+(v-11)*B[s-1]);}).join(','),
+  for(var r=0;r<5;r++){m+='<b style="color:rgb('+PCOL[o[r]]+')">'+KL[o[r]]+'</b>';for(var j=0;j<5;j++){var k=o[r],s=scores[k][j],n=same(c,k,j)?W:same(h[0],k,j)?'拡張':same(h[1],k,j)?'跳躍':'',can=s>=4||s===mx,bg=PCOL[k].split(',').map(function(v){return Math.round(11+(v-11)*B[s-1]);}).join(','),
     fg=s>=4?'#07080c':'rgba('+PCOL[k]+','+(n?.85:.42)+')',ch=CELL_K[k+'-'+j],tag=n?'<em>'+n+'</em>':'';
-    m+=can?'<button type="button" data-c="'+k+'-'+j+'" data-pulse="今を変える" class="'+(n?'mk':'')+'" aria-pressed="'+(n==='今')+'" aria-label="'+ch+(n?' '+n:'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</button>':'<span class="'+(n?'mk':'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</span>';}}
+    m+=can?'<button type="button" data-c="'+k+'-'+j+'" data-pulse="コアを選ぶ" class="'+(n?'mk':'')+'" aria-pressed="'+(n===W)+'" aria-label="'+ch+(n?' '+n:'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</button>':'<span class="'+(n?'mk':'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</span>';}}
   m+='<b></b>'+JL.map(function(x){return '<b class="tj">'+x+'</b>';}).join('');
-  [['',h[0],'今の「'+CELL_K[c.ki+'-'+c.ji]+'」に近い'],['',h[1],'地図の中で、いちばん暗い']].forEach(function(a){var k=a[1];
+  [['拡張',h[0],WC+'「'+CELL_K[c.ki+'-'+c.ji]+'」に近い'],['跳躍',h[1],WC+'「'+CELL_K[c.ki+'-'+c.ji]+'」から離れた、暗いマス']].forEach(function(a){var k=a[1];
     var g=_bridge(k,c,mx),ck=CELL_K[k.ki+'-'+k.ji];
-    cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><i class="mid">'+ck+'</i><b>'+CELL_NAMES[k.ki][k.ji]+'<small>'+a[2]+'</small></b></div><p>'+_txt(k)+'</p>'+(g?'<div class="ne"><strong>あなたの「'+CELL_K[g.ki+'-'+g.ji]+'」から「'+ck+'」へ</strong>'+g.reason+'</div>':'')+'<div class="ne"><strong>今週の小さな実験</strong>'+(g?g.practice:CORE_EXP[k.ki+'-'+k.ji])+'</div></div>';});
+    cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><i class="mid">'+ck+'</i><b>'+CELL_NAMES[k.ki][k.ji]+'<small><em>'+a[0]+'</em>'+a[2]+'</small></b></div><p>'+_txt(k)+'</p>'+(g?'<div class="ne"><strong>あなたの「'+CELL_K[g.ki+'-'+g.ji]+'」から「'+ck+'」へ</strong>'+g.reason+'</div>':'')+'<div class="ne"><strong>今週の小さな実験</strong>'+(g?g.practice:CORE_EXP[k.ki+'-'+k.ji])+'</div></div>';});
   var box=document.getElementById('next-happiness-block');
-  box.innerHTML=p+'<div class="nm" role="group" aria-label="地図の上での、今と次の機会の位置">'+m+'</div><p class="nc">明るいマスを押すと、「今」を変えられます</p>'+cards;
-  [].forEach.call(box.querySelectorAll('.nm button'),function(b){b.onclick=function(){var q=b.dataset.c.split('-');_now={ki:+q[0],ji:+q[1]};buildNextHappiness(true);var z=box.querySelector('[data-c="'+b.dataset.c+'"]');if(z)z.focus({preventScroll:true});};});
+  box.innerHTML=p+'<div class="nm" role="group" aria-label="地図の上での、コア・拡張・跳躍の位置">'+m+'</div><p class="nc">'+(sure?(_nowPicked?'あなたが選んだコアです。押せば選び直せます':'いちばん強く、縦と横の並びも強いマスです。押せば選び直せます'):ties===25?'どのマスも同じ強さです。いちばんしっくりくる字を押してください':'同じ強さのマスが'+ties+'つあります。いちばんしっくりくる字を押してください')+'</p>'+cards;
+  [].forEach.call(box.querySelectorAll('.nm button'),function(b){b.onclick=function(){var q=b.dataset.c.split('-');_now={ki:+q[0],ji:+q[1]};_nowPicked=true;buildNextHappiness(true);var z=box.querySelector('[data-c="'+b.dataset.c+'"]');if(z)z.focus({preventScroll:true});};});
 }
 function sendResults(typeNum){
   if(_demo||_restored)return; /* 見本と、端末から開き直した結果は送らない */
@@ -1523,7 +1527,7 @@ function showResults(){
     sendResults(typeNum);
   }
   HFRoom.draw();
-  try{var uj=document.getElementById('dyn-join');uj.hidden=isViewingOther||_demo;document.getElementById('tab-share').hidden=document.getElementById('map-card').hidden=isViewingOther;hfTab(0);var us=[];for(var uk=0;uk<5;uk++)for(var ui=0;ui<5;ui++)us.push(scores[uk][ui]);document.getElementById('dyn-ok').checked=localStorage.getItem('hm_wall_sig')===us.join('-');}catch(e){}
+  try{var uj=document.getElementById('dyn-join');uj.hidden=isViewingOther||_demo;document.getElementById('tab-share').hidden=document.getElementById('map-card').hidden=isViewingOther;document.getElementById('tabs').style.top=isViewingOther?'44px':'';hfTab(0);var us=[];for(var uk=0;uk<5;uk++)for(var ui=0;ui<5;ui++)us.push(scores[uk][ui]);document.getElementById('dyn-ok').checked=localStorage.getItem('hm_wall_sig')===us.join('-');}catch(e){}
 }
 
 function restart(){
