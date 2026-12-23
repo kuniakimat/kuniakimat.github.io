@@ -22,8 +22,8 @@ figure button{display:block;width:100%;padding:0;border:0;background:none;cursor
 canvas{display:block;width:100%;aspect-ratio:1}
 figcaption{font-size:13px;line-height:1.5;color:#b9b5aa;text-align:center;margin-top:10px;overflow-wrap:anywhere;letter-spacing:.06em}
 .noname #wall figcaption{display:none}
-#avg{max-width:380px;margin:72px auto 0}
-#avg figcaption{color:#e9e6dc;font-size:14px}
+#avg{max-width:470px;margin:88px auto 0}#avg .lg{margin:22px 0 0;text-align:center;font-size:13px;color:#b9b5aa}
+#avg figcaption{color:#f3f0e6;font-size:18px;margin:0 0 24px}
 #read{max-width:500px;margin:30px auto 0;font-size:14px;line-height:1.7}
 #read dl{margin:0}#read div{padding:12px 0;border-bottom:1px solid #2a2c36}
 #read dt{color:#b9b5aa;font-size:13px}#read dd{margin:4px 0 0;font-size:17px;color:#f3f0e6}
@@ -76,7 +76,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <div id="p-map" role="tabpanel" aria-labelledby="t-map">
 <div class="ctl"><label id="nl"><input type="checkbox" id="b-n" checked>名前を出す</label></div>
 <div id="wall"></div>
-<figure id="avg"><button type="button" data-pulse="平均の一枚"><canvas></canvas></button><figcaption>みんなの平均</figcaption></figure>
+<figure id="avg"><figcaption>みんなの平均</figcaption><div class="vg"><div class="ay" aria-hidden="true"><i>▲</i>関係相</div><div class="vy" id="avg-y" aria-hidden="true"></div><button type="button" data-pulse="平均の一枚"><canvas></canvas></button><div class="vx" id="avg-x" aria-hidden="true"></div><div class="ax" aria-hidden="true">時間相<i>▶</i></div></div><p class="lg">パネルが明るいほど、強く感じています</p></figure>
 <div id="read"><dl></dl></div>
 </div>
 <div id="p-art" role="tabpanel" aria-labelledby="t-art" hidden><canvas id="art" role="img" aria-label="みんなの幸福の地図でできた、動く筆文字の壁"></canvas><button type="button" id="art-f">全画面で見る</button></div>
@@ -254,7 +254,7 @@ let bv=null;const big=$('big');
 function open(s,n){$('big-n').textContent=n||'';hits($('big-h'),()=>s);big.showModal();document.documentElement.style.overflow='hidden';bv=view1($('big-c'),s,0,0);bv.t=END;bv.seen=true;fit(bv);kick()}
 big.addEventListener('close',()=>{document.documentElement.style.overflow='';const i=els.indexOf(bv);if(i>=0)els.splice(i,1);bv=null});
 big.addEventListener('click',e=>{if(e.target===big)big.close()});$('big-x').onclick=()=>big.close();
-{const lab=(p,a,b,c)=>{const s=document.createElement('span'),m=document.createElement('small');s.textContent=a;m.textContent=b;if(c)s.style.color=m.style.color='rgb('+c+')';s.append(m);p.append(s)};[3,2,1,4,0].forEach(k=>lab($('big-y'),KN[k],KW[k],COL[k]));JN.forEach((j,i)=>lab($('big-xl'),j,JW[i]))}
+{const lab=(p,a,b,c)=>{const s=document.createElement('span'),m=document.createElement('small');s.textContent=a;m.textContent=b;if(c)s.style.color=m.style.color='rgb('+c+')';s.append(m);p.append(s)};[3,2,1,4,0].forEach(k=>lab($('big-y'),KN[k],KW[k],COL[k]));JN.forEach((j,i)=>lab($('big-xl'),j,JW[i]));$('avg-y').innerHTML=$('big-y').innerHTML;$('avg-x').innerHTML=$('big-xl').innerHTML}
 /* チームアート：作品「The Plurality of Happiness」の壁と同じ筆文字と動きで、のせた人の地図だけを敷き詰める（人数より多いマスは、同じ人がくり返し登場する） */
 const ART=(function(){let g=null;const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},frac=x=>((x%1)+1)%1,fr=x=>{const v=Math.sin(x)*43758.5453;return v-Math.floor(v)},TR0=.08,TR1=.6,FD=.2,SPR={};
 function mk(n,size){const k=n/5|0,j=n%5,o=document.createElement('canvas');o.width=o.height=size;const q=o.getContext('2d');q.drawImage(sheet,j*200,(4-POS[k])*200,200,200,size*.04,size*.04,size*.92,size*.92);
