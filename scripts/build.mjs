@@ -126,7 +126,7 @@ ${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}<meta propert
 <main>
 ${body}
 </main>
-<footer class="site-footer"><a href="/">目次へ</a></footer>
+<footer class="site-footer"><a href="/">トップへ</a></footer>
 </div>
 <script src="/shared/links.js" defer></script>
 <script src="/shared/qr-share.js" defer></script>
@@ -209,7 +209,9 @@ const topBody =
   `<ul class="index-list">` +
   `<li><a href="/archive/">旧ブログ 2005–2026</a><div class="item-note">1,273本・724,131文字</div></li>` +
   `</ul></section>`;
-write('site/index.html', page({ title: '松村有晃 — 思想と実践', body: topBody }));
+// 自分用のリンク集。住所は公開面のどこにも載せない（検索避けつき・サイトマップにも載せない）
+const HUB_PATH = 'shisaku-7q4m';
+write(`site/${HUB_PATH}/index.html`, page({ title: '松村有晃 — 思想と実践', body: topBody, noindex: true }));
 // ---------- アプリと共通ファイルを配置 ----------
 // apps は 20MB 超あるので、毎回のローカルビルドでは複製しない。
 // ローカルの確認は dev サーバーが apps/ を直接配信する。CI では COPY_APPS=1 で複製する。
@@ -225,7 +227,7 @@ copyDir(p('shared'), p('site/shared'));
 // 新しいアプリを足しても、ここで自動的にボタンが付く。
 const QR_TAG = '<script src="/shared/qr-share.js" defer></script>';
 // 右上のボタンが他のUIと重なるアプリは、ここで位置を変える（top-left / none）。none は右上を出さず、最下部のボタンだけにする
-const QR_POS = { chugo: 'none' };
+const QR_POS = { chugo: 'none', profile: 'none' };
 // 絵本（1ページの中でめくる作り）は、全コマに出さず、表紙(#cover)と巻末(#ending)の下部だけに出す
 const QR_BOOK = ['kinomi'];
 const BOOK_SNIPPET = '<style>.qrs-foot{display:none!important}' +
@@ -294,6 +296,12 @@ function injectPulse(dir, app, rel) {
 }
 let pulseInjected = 0;
 for (const a of APP_NAMES) pulseInjected += injectPulse(p('site/' + a), a, '');
+
+// ---------- ドメイン直下 = 紹介ページ（原本は apps/profile/） ----------
+{
+  const built = p('site/profile/index.html');
+  write('site/index.html', fs.readFileSync(fs.existsSync(built) ? built : p('apps/profile/index.html'), 'utf8'));
+}
 
 // ---------- 旧住所（/apps/<name>/…、/-happiness-map/…）から新住所へ飛ばす ----------
 // 旧リンクが生き続けるようにする。クエリとハッシュは引き継ぐ。
