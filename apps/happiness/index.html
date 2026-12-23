@@ -120,7 +120,12 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 @media print{.tabs,.nxt{display:none}.ch[hidden]{display:block}}
 .pr{display:grid;grid-template-columns:34px minmax(0,1fr) 34% 32px;gap:0 10px;align-items:center;min-height:40px}.pr b{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:22px;text-align:center;color:rgb(var(--c));line-height:1}.pr span{font-size:12px;line-height:1.5;color:#c4c4c4}.pr i{height:10px;border-radius:3px;background:rgba(var(--c),.12);overflow:hidden}.pr u{display:block;height:100%;background:rgba(var(--c),.5);text-decoration:none}.pr em{font-style:normal;font-size:13px;text-align:right;color:#c4c4c4}.pr.dom b{font-size:30px}.pr.dom u{background:rgb(var(--c))}.pr.dom em{font-size:16px;font-weight:700;color:#fff}
 .pk{margin-top:18px;padding-top:20px;border-top:1px solid #333}.pk h3{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:20px;font-weight:700;margin:0 0 8px;color:#f3f0e6}.pk h4,.cd h4{font-size:14px;font-weight:500;color:#e9e6dc;margin:20px 0 4px}.pk .hyp-para,.cd .hyp-para{margin:0;font-size:14px;line-height:1.9}.cd{margin-top:14px}.cd .hyp-para+.hyp-para{margin-top:6px}.hyp-block .cb{margin-top:0}.hyp-end{margin:20px 0 0}
-.nm{display:block;width:min(100%,260px);height:auto;margin:4px auto 26px}
+.nm{display:grid;grid-template-columns:22px repeat(5,minmax(0,1fr));gap:28px 6px;max-width:400px;margin:44px auto 0;align-items:center}
+.nm>b{font:700 15px/1 'Shippori Mincho','Hiragino Mincho ProN',serif;text-align:center}.nm>.tj{color:#d6d3c9;margin-top:-16px}
+.nm button,.nm span{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;border:0;padding:0;border-radius:6px;font:700 clamp(22px,7vw,30px)/1 'Shippori Mincho','Hiragino Mincho ProN',serif}.nm button{cursor:pointer}
+.nm .mk{outline:2px solid #fff;outline-offset:1px}.nm em{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);background:#f3f0e6;color:#14151a;border-radius:5px;padding:3px 5px;font:600 clamp(9.5px,2.8vw,12px)/1.3 'Hiragino Sans','Noto Sans JP',sans-serif;white-space:nowrap}
+.nm em::after{content:'';position:absolute;left:50%;bottom:-3px;width:8px;height:8px;margin-left:-4px;background:#f3f0e6;transform:rotate(45deg)}.nm button:focus-visible{outline:3px solid #9cf;outline-offset:2px}
+.nc{font-size:12px;color:#b5b2a8;text-align:center;margin:16px 0 28px}
 .nx{background:#141414;border-radius:8px;padding:20px;margin:0 0 14px}.nh{display:flex;gap:12px;align-items:center}.nh em{flex:none;min-width:52px;font-style:normal;font-size:14px;font-weight:600;color:rgb(var(--c))}.nh i{flex:none;width:52px;height:52px;border-radius:6px;display:grid;place-items:center;font:700 28px/1 'Shippori Mincho','Hiragino Mincho ProN',serif}.nh .on{background:rgb(var(--c));color:#07080c}.nh .mid{background:rgba(var(--c),.3);color:rgb(var(--c));box-shadow:inset 0 0 0 2px rgb(var(--c))}.nh b{font-size:17px;font-weight:500;color:#f3f0e6;line-height:1.4}.nh small{display:block;font-size:12px;font-weight:400;color:#bdbdbd}.nx p{font-size:14px;line-height:1.85;color:#ccc;margin:14px 0 0}.ne{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #333;font-size:14px;line-height:1.8;color:#e9e6dc}.ne strong{display:block;font-size:12px;font-weight:500;color:rgb(var(--c))}.ch>h2{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:26px;font-weight:700;line-height:1.35;color:#f3f0e6;margin:0 0 20px}.ch>h2+.sec{margin-top:0}
 .ch .sec{font-size:16px!important;color:#e9e6dc!important;letter-spacing:.02em;margin-top:40px}.ch>h2+.sec,.core-box .sec{margin-top:0!important}
 .ch-l{font-size:14px;line-height:1.8;color:#ccc;margin:-8px 0 22px}
@@ -129,7 +134,15 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 .tc b{display:block;font-size:16px;font-weight:500;line-height:1.5}.tc small{display:block;font-size:13px;line-height:1.65;color:#bdbdbd;margin-top:3px}.tc:hover b{text-decoration:underline;text-underline-offset:5px}
 .shr{padding:22px 0;border-bottom:1px solid #3a3c45}.shr h3{font-size:16px;font-weight:500;color:#e9e6dc;margin:0 0 4px}.shr p{font-size:13px;line-height:1.75;color:#bdbdbd;margin:0 0 14px}.shr button{min-height:44px;font-size:13px;letter-spacing:.02em}
 .band .hf-room{margin:0 0 24px}.band .hf-use{margin:24px 0 0}
-.ch .exp-num{color:#b5b2a8!important}.gh{font-size:16px;font-weight:500;color:#e9e6dc;margin:0 0 10px}.hf-use+.gh,.tc+.gh{margin-top:44px}.tc[hidden]{display:none}#ch-more .hf-use{margin:18px 0 0}#ch-share .shr{padding:0;border:0}#ch-share #share-section{margin:0}.end-n{font-size:12px;line-height:1.9;color:#a5a5a5;margin:56px 0 0}
+.ch .exp-num{color:#b5b2a8!important}.gh{font-size:16px;font-weight:500;color:#e9e6dc;margin:0 0 10px}.hf-use+.gh,.tc+.gh{margin-top:44px}.tc[hidden]{display:none}#ch-more .hf-use{margin:18px 0 0}#ch-share .shr{padding:0;border:0}#ch-share #share-section{margin:0}body{--pl-bg:transparent;--pl-fg:#a9a9a9;--pl-sub:#8f8f8f;--pl-bd:#333;--pl-in:#121212;--pl-ac:#2c2e36;--pl-acfg:#ddd;--pl-star:#4a4a4a;--pl-on:#c9a24a}
+body .pl-wrap{background:#0d0d0d;padding-top:28px}body .pl-card{font-size:12px;padding:14px 16px}body .pl-stars button{font-size:20px;min-width:34px;min-height:40px;text-align:center}body .pl-card textarea{min-height:52px;color:#ddd}body .pl-lib{color:#a9a9a9}
+#ch-next .nh em{min-width:62px}
+.q-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;max-width:600px;margin:0 auto;padding:14px 20px;font-size:14px}.q-bar .scr-segs{flex:1;display:flex;gap:5px}.q-bar .scr-seg{flex:1;height:4px;border-radius:2px}#q-page{color:#ddd;flex:none}
+#pg-q .wrap{padding-top:12px}.q-lead{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:23px;font-weight:700;line-height:1.55;color:#f3f0e6;margin:8px 0 26px;word-break:keep-all;overflow-wrap:anywhere}
+#pg-q .scale-btn[class*=" v"]{outline:2px solid #f3f0e6;outline-offset:-1px;font-weight:600}#pg-q .scale-btn.v1,#pg-q .scale-btn.v2,#pg-q .scale-btn.v3{color:#fff!important}
+#pg-q .q-item{padding:22px 0}#pg-q .q-item-row{gap:14px;margin-bottom:14px}#pg-q .q-item-k{font-size:30px;min-width:34px}#pg-q .q-item-text{font-size:16px;line-height:1.7;color:#e8e8e8!important}
+#pg-q .scale-wrap{padding-left:0;gap:4px}#pg-q .scale-btn{min-width:0;min-height:54px;font-size:clamp(11px,3.2vw,13px);padding:6px 0;border-radius:5px;letter-spacing:0}#pg-q .q-warn{font-size:14px}
+.end-n{font-size:12px;line-height:1.9;color:#a5a5a5;margin:56px 0 0}
 .toc a:focus-visible,.tc:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 .vk{font-size:12px;color:#b5b2a8;margin:80px 0 0}#pg-res .vd{margin-top:4px}#pg-res .summary-block{margin-top:32px}
 .hf-map{margin:14px 0 0;font-size:13px}.hf-map a{color:#ddd;text-underline-offset:5px;display:inline-block;padding:10px 0}
@@ -613,10 +626,7 @@ a{color:inherit!important}
 </div>
 
 <div id="pg-q" class="scr">
-  <div style="position:sticky;top:0;background:#0d0d0d;z-index:50;border-bottom:1px solid #1e1e1e;padding:10px 20px;display:flex;align-items:center;gap:10px">
-    <span style="font-size:10px;letter-spacing:.16em;color:#aaa;text-transform:uppercase;flex-shrink:0">幸福の地図</span>
-    <span style="font-size:11px;color:#bdbdbd;font-weight:400">各体験から、どのくらい幸福を感じるかを選んでください</span>
-  </div>
+  <div class="q-bar"><div class="scr-segs" id="q-segs"></div><span id="q-page"></span></div>
   <div class="wrap">
     <div id="q-body"></div>
     <div class="q-warn" id="q-warn">未回答の項目があります。全項目を選択してから次へ進んでください。</div>
@@ -642,8 +652,6 @@ a{color:inherit!important}
     <div id="profile-block"></div>
     <span class="sec" id="sec-type">地形のタイプ</span>
     <div id="type-block"></div>
-    <span class="sec" id="sec-hyp">あなたの地形が示すもの</span>
-    <div id="hypothesis-block"></div>
     </section>
     <section class="ch" id="ch-next" role="tabpanel" aria-labelledby="tab-next">
       <h2>拡張へのヒント</h2>
@@ -657,7 +665,7 @@ a{color:inherit!important}
     <section class="ch" id="ch-share" role="tabpanel" aria-labelledby="tab-share">
       <h2>友だちにすすめる</h2>
       <div id="share-section" style="display:none">
-        <div class="shr"><label class="shc"><input type="checkbox" id="sh-mine"><span>自分の結果も見せる</span></label><p id="sh-note" role="status"></p><div class="shb-row"><button type="button" class="shb-main" id="copy-btn" onclick="_copy(_shareUrl(shKind()),'copy-btn')">リンクをコピー</button><button type="button" class="shb-sub" onclick="showShareQR(shKind())">QRを表示</button><button type="button" class="shb-sub share-native" style="display:none" onclick="sendShare(shKind())">送る</button></div></div>
+        <div class="shr"><label class="shc"><input type="checkbox" id="sh-mine"><span>自分の結果も見せる</span></label><p id="sh-note" role="status"></p><div class="shb-row"><button type="button" class="shb-main" id="copy-btn" onclick="_copy(_shareUrl(shKind()),'copy-btn')">リンクをコピー</button><button type="button" class="shb-sub" onclick="showShareQR(shKind())">QRを表示</button><button type="button" class="shb-sub share-native" style="display:none" onclick="sendShare(shKind())">LINEなどで送る</button></div></div>
       </div>
       </section>
     <section class="ch" id="ch-more" role="tabpanel" aria-labelledby="tab-more">
@@ -676,7 +684,7 @@ a{color:inherit!important}
       <div class="shqr-card"><p class="shqr-ttl" id="shqr-ttl"></p><div class="shqr-code" id="shqr-code"></div><p class="shqr-sub" id="shqr-sub"></p><div class="shb-row" style="justify-content:center"><button type="button" class="shb-main" id="shqr-copy">URLをコピー</button><button type="button" class="shb-sub" onclick="closeShareQR()">閉じる</button></div></div>
     </div>
     <p class="end-n">ご意見・ご感想：kuniakimat1&#64;gmail&#46;com<br>友人向けベータ版 v2026.04.16</p>
-    <div class="foot"><button class="btn-s" onclick="showScreen('pg-land');window.scrollTo(0,0)">← トップへ戻る</button><button class="btn-s" id="btn-restart" onclick="restart()">最初から</button></div>
+    <div class="foot"><button class="btn-s" id="btn-restart" onclick="restart();window.scrollTo(0,0)">← トップへ戻る</button></div>
   </div>
 </div>
 
@@ -1120,7 +1128,8 @@ function renderScreen(idx){
       +'<button class="scale-btn'+(s===5?' v5':'')+'" onclick="setScore('+cell.ki+','+cell.ji+',5)">とても強く<br>感じる</button>'
       +'</div></div>';
   }
-  document.getElementById('q-body').innerHTML='<div class="scr-header"><div class="scr-progress"><span class="scr-prog-label">Q'+(idx+1)+' / 5</span><div class="scr-segs">'+segs+'</div></div><span class="scr-q-num">問 '+(idx*5+1)+' 〜 '+(idx*5+5)+'　/ 25</span></div><div class="q-items">'+itemsHtml+'</div>';
+  document.getElementById('q-segs').innerHTML=segs;document.getElementById('q-page').textContent=(idx+1)+' / 5';
+  document.getElementById('q-body').innerHTML='<h2 class="q-lead">各体験から、<wbr>どのくらい幸福を<wbr>感じるかを選んでください</h2><div class="q-items">'+itemsHtml+'</div>';
   document.getElementById('btn-back').style.display='';
   document.getElementById('btn-back').onclick=idx>0?prevScreen:function(){HFSave.land();};
   document.getElementById('btn-back').textContent=idx>0?'← 戻る':'← トップへ';
@@ -1342,17 +1351,6 @@ function buildProfile(){
     +'<div class="pk"><h3>「'+JL[dj]+'」がいちばん強い人</h3><p class="hyp-para">'+jh.desc+J_FEAT[dj][0]+'</p>'+_sub('強み',J_FEAT[dj][1])+_sub('気をつけたいこと',jh.trade)+'</div></div>';
 }
 var PCOL=['255,246,120','255,138,138','120,245,195','30,170,240','255,188,128'];
-function _tile(lb,c,cls){var x='';for(var i=0;i<ALL_CELLS.length;i++)if(ALL_CELLS[i].ki===c.ki&&ALL_CELLS[i].ji===c.ji)x=ALL_CELLS[i].text;
-  return '<div class="cb"><i class="'+cls+'" style="--c:'+PCOL[c.ki]+'">'+CELL_K[c.ki+'-'+c.ji]+'</i><div><small>'+lb+'</small><b>'+CELL_NAMES[c.ki][c.ji]+'</b><p>'+x+'</p></div></div>';}
-function buildHypothesis(){
-  var c=coreCell(),b=blankCell(),lit=getLitCells();
-  var p=lit<=4?'幸福の地形は今、一点に深く集中しています。その鋭さは強みです。ただ、その一点だけを守り続けると、他のチャンネルは閉じたまま——地図は広がらない。':lit<=10?'地形は確かな核を持ちながら、少しずつ拡張されつつあります。重心を保ちながら、未踏の幸福へ静かに踏み出す途上です。':'幸福の地形は、すでに多面的に広がっています。次は、広さの中に深さを重ねる時期かもしれません。';
-  function d(x){return KD[KL[x.ki]]+'</p><p class="hyp-para">'+JD[JL[x.ji]];}
-  document.getElementById('hypothesis-block').innerHTML='<div class="hyp-block">'
-    +_tile('いちばん明るいマス',c,'on')+'<div class="cd"><p class="hyp-para">'+d(c)+'</p><p class="hyp-para">このマスが豊かだと、ほかの幸福への広がりも生まれやすくなります。</p></div></div>'
-    +'<div class="hyp-block">'+_tile('いちばん暗いマス',b,'off')+'<div class="cd"><p class="hyp-para">'+d(b)+'</p><p class="hyp-para">まだ踏み込んでいない、未踏の幸福です。</p>'+_sub('近づいてみるなら',CORE_EXP[b.ki+'-'+b.ji])+'</div></div>'
-    +'<p class="hyp-para hyp-end">'+p+'</p>';
-}
 var TPAT={1:'5555511111111111111111111',2:'1111155555111111111111111',3:'1111111111111115555511111',4:'5555511311113111131133333',5:'1131155555333331131111311',6:'5555335553335333353333533',7:'5555555555555555555555555'};
 function typePic(n){var o=[3,2,1,4,0],h='';for(var r=0;r<5;r++)for(var j=0;j<5;j++){var v=TPAT[n].charAt(o[r]*5+j);h+='<rect x="'+(j*20+1)+'" y="'+(r*20+1)+'" width="18" height="18" rx="2.5" fill="rgba('+PCOL[o[r]]+','+(v==='5'?1:v==='3'?.42:.12)+')"/>';}
   return '<svg class="tp" viewBox="0 0 100 100" role="img" aria-label="'+TYPES[n].name+'の典型的な灯り方">'+h+'</svg>';}
@@ -1372,14 +1370,40 @@ function buildTypeBlock(typeNum){
   html+='<div class="type-growth">'    +'<span class="type-growth-label">まだ開いていない幸福へ</span>'    +'<div class="type-growth-text">'+t.growth+'</div>'    +'<div class="type-growth-action">'+t.action+'</div>'    +'<div style="margin-top:16px;padding-top:16px;border-top:1px solid #222">'    +'<a href="javascript:void(0)" onclick="showTypeDetail('+typeNum+')" style="font-size:13px;color:#bbb;text-decoration:none;display:flex;align-items:center;justify-content:space-between;border:1px solid #2a2a2a;padding:10px 16px">全7タイプの説明を見る<span style="color:#aaa">→</span></a>'    +'</div>'    +'</div>';  document.getElementById('type-block').innerHTML=html;
 }
 
-function buildNextHappiness(){
-  var c=coreCell(),e=NEXT_EXPANSION[c.ki+'-'+c.ji];if(!e)return;
-  var L=[['今',c,'いまの幸福の中心です。',CORE_EXP[c.ki+'-'+c.ji]],['ヒント1',e.next1,e.next1.reason,e.next1.practice],['ヒント2',e.next2,e.next2.reason,e.next2.practice]],o=KL_ORDER,m='',cards='';
-  for(var r=0;r<5;r++)for(var j=0;j<5;j++){var n=-1;for(var q=0;q<3;q++)if(L[q][1].ki===o[r]&&L[q][1].ji===j)n=q;var x=j*40+1,y=r*40+1;
-    m+='<rect x="'+x+'" y="'+y+'" width="38" height="38" rx="4" fill="rgba('+PCOL[o[r]]+','+(n===0?1:n>0?.4:.1)+')"'+(n>0?' stroke="rgb('+PCOL[o[r]]+')" stroke-width="2"':'')+'/>';
-    if(n>=0)m+=n?'<text x="'+(x+19)+'" y="'+(y+15)+'" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">ヒント<tspan x="'+(x+19)+'" dy="16" font-size="16">'+n+'</tspan></text>':'<text x="'+(x+19)+'" y="'+(y+25)+'" text-anchor="middle" font-size="18" font-weight="600" fill="#07080c">今</text>';}
-  L.forEach(function(a,n){var k=a[1];cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><em>'+a[0]+'</em><i class="'+(n?'mid':'on')+'">'+CELL_K[k.ki+'-'+k.ji]+'</i><b>'+CELL_NAMES[k.ki][k.ji]+'<small>'+KL[k.ki]+' × '+JL[k.ji]+'</small></b></div><p>'+a[2]+'</p><div class="ne"><strong>今週の小さな実験</strong>'+a[3]+'</div></div>';});
-  document.getElementById('next-happiness-block').innerHTML='<svg class="nm" viewBox="0 0 200 200" role="img" aria-label="地図の上での、今とヒントの位置">'+m+'</svg>'+cards;
+/* 今＝いちばん点の高いマス。もう足りているので助言は付けず、出発点として示すだけ。同点が多いので、本人が別の明るいマスに変えられる。
+   次の機会の一つめ＝まだ強くない（3点以下）マスのうち、今にいちばん近いもの。二つめ＝いちばん点の低いマス */
+var _now=null;
+function _txt(c){return ALL_CELLS.filter(function(a){return a.ki===c.ki&&a.ji===c.ji;})[0].text;}
+function _hints(c){
+  var pos=[0,2,3,4,1],p=_sup(),e=NEXT_EXPANSION[c.ki+'-'+c.ji]||{},A=[],low=true;
+  function known(k,j){return e.next1&&e.next1.ki===k&&e.next1.ji===j?e.next1:e.next2&&e.next2.ki===k&&e.next2.ji===j?e.next2:null;}
+  for(var k=0;k<5;k++)for(var j=0;j<5;j++)if(k!==c.ki||j!==c.ji)A.push({ki:k,ji:j,s:scores[k][j],d:Math.abs(pos[k]-pos[c.ki])+Math.abs(j-c.ji),up:(pos[k]-pos[c.ki])+(j-c.ji),x:known(k,j),q:p(k,j)});
+  var far=A.slice().sort(function(a,b){return a.s-b.s||a.q-b.q||a.d-b.d;})[0],U=A.filter(function(a){return a!==far&&a.s<=3;});
+  if(!U.length)U=A.filter(function(a){return a!==far;}).sort(function(a,b){return a.s-b.s;}).filter(function(a,i,z){return a.s===z[0].s;});
+  U.sort(function(a,b){return (b.x?1:0)-(a.x?1:0)||a.d-b.d||b.up-a.up||b.s-a.s;});
+  return [U[0],far];
+}
+/* 強いマスから次の機会への橋渡しの文（NEXT_EXPANSION の50本）。まず今から、なければほかの強いマスから探す */
+function _bridge(z,c,mx){
+  var best=null;for(var key in NEXT_EXPANSION){var q=key.split('-'),k=+q[0],j=+q[1],e=NEXT_EXPANSION[key],s=scores[k][j];if(s<Math.min(4,mx)||s<=scores[z.ki][z.ji])continue;
+    [e.next1,e.next2].forEach(function(x){if(x.ki!==z.ki||x.ji!==z.ji)return;var v=(k===c.ki&&j===c.ji?100:0)+s;if(!best||v>best.v)best={v:v,ki:k,ji:j,reason:x.reason,practice:x.practice};});}
+  return best;
+}
+function buildNextHappiness(keep){
+  if(keep!==true)_now=coreCell();
+  var c=_now,h=_hints(c),lit=getLitCells(),mx=Math.max.apply(null,scores.map(function(r){return Math.max.apply(null,r);})),o=KL_ORDER,m='',cards='',B=[.05,.13,.28,.58,1];
+  var p=lit===25?'<p class="hyp-para">すべての幸福を強く感じています。その中で、いちばん控えめな二つです。</p>':'';
+  function same(a,k,j){return a.ki===k&&a.ji===j;}
+  for(var r=0;r<5;r++){m+='<b style="color:rgb('+PCOL[o[r]]+')">'+KL[o[r]]+'</b>';for(var j=0;j<5;j++){var k=o[r],s=scores[k][j],n=same(c,k,j)?'今':same(h[0],k,j)?'次の機会':same(h[1],k,j)?'次の機会':'',can=s>=4||s===mx,bg=PCOL[k].split(',').map(function(v){return Math.round(11+(v-11)*B[s-1]);}).join(','),
+    fg=s>=4?'#07080c':'rgba('+PCOL[k]+','+(n?.85:.42)+')',ch=CELL_K[k+'-'+j],tag=n?'<em>'+n+'</em>':'';
+    m+=can?'<button type="button" data-c="'+k+'-'+j+'" data-pulse="今を変える" class="'+(n?'mk':'')+'" aria-pressed="'+(n==='今')+'" aria-label="'+ch+(n?' '+n:'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</button>':'<span class="'+(n?'mk':'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</span>';}}
+  m+='<b></b>'+JL.map(function(x){return '<b class="tj">'+x+'</b>';}).join('');
+  [['',h[0],'今の「'+CELL_K[c.ki+'-'+c.ji]+'」に近い'],['',h[1],'地図の中で、いちばん暗い']].forEach(function(a){var k=a[1];
+    var g=_bridge(k,c,mx),ck=CELL_K[k.ki+'-'+k.ji];
+    cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><i class="mid">'+ck+'</i><b>'+CELL_NAMES[k.ki][k.ji]+'<small>'+a[2]+'</small></b></div><p>'+_txt(k)+'</p>'+(g?'<div class="ne"><strong>あなたの「'+CELL_K[g.ki+'-'+g.ji]+'」から「'+ck+'」へ</strong>'+g.reason+'</div>':'')+'<div class="ne"><strong>今週の小さな実験</strong>'+(g?g.practice:CORE_EXP[k.ki+'-'+k.ji])+'</div></div>';});
+  var box=document.getElementById('next-happiness-block');
+  box.innerHTML=p+'<div class="nm" role="group" aria-label="地図の上での、今と次の機会の位置">'+m+'</div><p class="nc">明るいマスを押すと、「今」を変えられます</p>'+cards;
+  [].forEach.call(box.querySelectorAll('.nm button'),function(b){b.onclick=function(){var q=b.dataset.c.split('-');_now={ki:+q[0],ji:+q[1]};buildNextHappiness(true);var z=box.querySelector('[data-c="'+b.dataset.c+'"]');if(z)z.focus({preventScroll:true});};});
 }
 function sendResults(typeNum){
   if(_demo||_restored)return; /* 見本と、端末から開き直した結果は送らない */
@@ -1466,12 +1490,10 @@ function showResults(){
   }
 
   document.getElementById('sec-weight').textContent='幸福の重心';
-  document.getElementById('sec-hyp').textContent='いちばん明るいマスと、暗いマス';
   document.getElementById('sec-type').textContent='地形のタイプ';
   buildMatrix();
   buildSummary();
   buildProfile(name);
-  buildHypothesis();
   var typeNum=determineType();
   buildTypeBlock(typeNum);
   buildNextHappiness();
