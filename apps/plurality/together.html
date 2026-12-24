@@ -29,7 +29,6 @@ figcaption{font-size:13px;line-height:1.5;color:#b9b5aa;text-align:center;margin
 #read dt{color:#b9b5aa;font-size:13px}#read dd{margin:4px 0 0;font-size:17px;color:#f3f0e6}
 #read dd button{min-width:44px;min-height:44px;background:none;border:0;padding:0;color:#f3f0e6;font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;font-size:22px;text-align:left;cursor:pointer}#read dd button[aria-expanded=true]{text-decoration:underline;text-underline-offset:6px}
 
-#nm-l{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;width:max-content;margin:-8px auto 14px;font-size:14px;color:#cfcbbf;cursor:pointer}#nm-l[hidden],.arton #nm-l{display:none}#nm-l input{width:20px;height:20px;accent-color:#e9e6dc;margin:0}
 .ctl{max-width:460px;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;gap:6px}.ctl[hidden]{display:none}.ctl .vt{width:100%}.ctl label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:#cfcbbf;cursor:pointer}.ctl input{width:20px;height:20px;accent-color:#cfcbbf}
 button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 /* 25マスの見え方 */
@@ -86,7 +85,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <h1 id="ttl"></h1>
 <main id="main" hidden>
 <div class="tt" id="tt" role="tablist" aria-label="見せ方"><button type="button" role="tab" id="t-map" aria-controls="p-map">みんなの地図</button><button type="button" role="tab" id="t-art" aria-controls="p-art">チームウォール</button><button type="button" role="tab" id="t-tee" aria-controls="p-tee">Tシャツ<small>試作版</small></button></div>
-<label id="nm-l" hidden><input type="checkbox" id="nm-b">名前を出す</label>
 <div id="p-map" role="tabpanel" aria-labelledby="t-map">
 <div id="wall"></div>
 <figure id="avg"><figcaption>みんなの平均</figcaption><div class="vg"><div class="ay" aria-hidden="true"><i>▲</i>関係相</div><div class="vy" id="avg-y" aria-hidden="true"></div><button type="button" data-pulse="平均の一枚"><canvas></canvas></button><div class="vx" id="avg-x" aria-hidden="true"></div><div class="ax" aria-hidden="true">時間相<i>▶</i></div></div><p class="lg">パネルが明るいほど、強く感じています</p></figure>
@@ -117,7 +115,7 @@ const un=s=>{try{return new TextDecoder().decode(Uint8Array.from(atob(s.replace(
 function unScore(c){if(!/^[0-9a-z]{12}$/.test(c))return null;let n=0n;for(const x of c)n=n*36n+BigInt(parseInt(x,36));const o=[];for(let i=0;i<25;i++){o.unshift(Number(n%5n)+1);n/=5n}return n===0n?o:null}
 function parse(){const m=/[#&]g=1\.([A-Za-z0-9_-]*)((?:\.[A-Za-z0-9_-]+)+)/.exec(location.hash);if(!m)return null;
   const p=m[2].slice(1).split('.').slice(0,60).map(x=>({s:unScore(x.slice(0,12)),n:un(x.slice(12)).slice(0,20)})).filter(x=>x.s);return p.length?{t:un(m[1]).slice(0,40),p:p}:null}
-/* 主催者の鍵：管理画面の「見る画面をひらく」から開いたときだけ #…&k= で届く。すぐURLから消し、このタブの中だけに置く（シェアするリンクには入らない） */
+/* 主催者の鍵：管理画面の「名前つきでひらく」から開いたときだけ #…&k= で届く。すぐURLから消し、このタブの中だけに置く（シェアするリンクには入らない） */
 function hostKey(){let k='';const m=/&k=([a-z2-9]{24})(?![a-z0-9])/.exec(location.hash);if(/&k=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&k=[^&]*/g,''))}catch(e){}
   if(!ROOM)return '';try{if(m)sessionStorage.setItem('hf-host-'+ROOM,m[1]);k=sessionStorage.getItem('hf-host-'+ROOM)||''}catch(e){k=m?m[1]:''}return k}
 const NX=/[#&]n=1(?![0-9])/.test(location.hash),HP=NX?'/happiness-next/':'/happiness/',$=id=>document.getElementById(id),EP='https://script.google.com/macros/s/AKfycbwTM1VhCrarem24tT2ertwo4ViNMbhhlPqiuo6CQv0D-3RGaFLG3xApMaoYn5OJu8-cMg/exec',RM_=/[#&]r=([a-z2-9]{6})(?![a-z0-9])/.exec(location.hash),ROOM=RM_?RM_[1]:'',HK=hostKey(),D=ROOM?{t:'',p:[]}:parse();
@@ -248,13 +246,13 @@ const T0=0,io='IntersectionObserver'in window?new IntersectionObserver(es=>{es.f
    本人が入れた名前は、公開スクリプトが返さず、管理画面だけが鍵つきで読む。o は #g= の古いリンクに入っている名前（画面には出さない） */
 const ANON=true;let nth=0;
 function alias(p){p.o=p.n||'';if(ANON){let k=nth++,t='';do{t=String.fromCharCode(97+k%26)+t;k=Math.floor(k/26)-1}while(k>=0);p.n=t+'さん'}p.al=p.n;return p}
-/* 主催者の画面だけ：本名の表示を切り替える。初めは記号。名前は鍵つきで読み、読めるまでは記号のまま */
+/* 主催者の画面だけ：本名を出す（管理画面の「名前つきでひらく」）。名前は鍵つきで読み、読めるまでは記号のまま */
 let real=false,asked='';const RN=new Map();
 function label(p){const n=real&&RN.get(p.i)||p.al;if(p.n===n)return false;p.n=n;const c=p.f&&p.f.querySelector('.nm');if(c)c.textContent=n;if(p.f)p.f.querySelector('button').setAttribute('aria-label',n+'を大きく見る');return true}
 function relabel(){let ch=false;D.p.forEach(p=>{if(label(p))ch=true});if(ch){refresh(false);TEE.run()}}
 async function readNames(){if(!HK||!real)return;const ids=D.p.map(p=>p.i+p.s.join('')).join();if(ids===asked)return;asked=ids;try{const d=await(await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({a:'names',r:ROOM,k:HK})})).json();
-  if(!d.ok){if(d.e==='busy')asked='';else{real=false;$('nm-b').checked=false;$('nm-l').hidden=true}relabel();return}RN.clear();d.m.forEach(m=>{if(m.n)RN.set(m.i,m.n)});relabel()}catch(e){asked=''}}
-if(HK){$('nm-l').hidden=false;try{real=sessionStorage.getItem('hf-real-'+ROOM)==='1'}catch(e){}$('nm-b').checked=real;$('nm-b').onchange=()=>{real=$('nm-b').checked;try{sessionStorage.setItem('hf-real-'+ROOM,real?'1':'')}catch(e){}relabel();readNames()}}
+  if(!d.ok){if(d.e==='busy')asked='';else{real=false}relabel();return}RN.clear();d.m.forEach(m=>{if(m.n)RN.set(m.i,m.n)});relabel()}catch(e){asked=''}}
+if(HK)real=true;
 /* 並べる */
 let N=0,avg=[],avgV=null;const wall=$('wall');$('main').hidden=false;
 function setTitle(x){document.title=x||'ハッピーウォール';$('ttl').textContent=x}
