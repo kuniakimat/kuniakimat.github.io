@@ -1054,7 +1054,7 @@ var HFSave=(function(){
     document.getElementById('start-btn').disabled=true;showScreen('pg-q');renderScreen(Math.min(p.cur||0,4));}
   function progress(){if(_demo||!quizPages.length)return;put('hf-next-progress',{s:flat(),order:quizPages.map(function(q){return q.map(function(c){return c.ki*5+c.ji;});}),cur:curScreen,name:userName,at:Date.now()});}
   function result(){if(_demo||isViewingOther)return;
-    if(!_restored){var s=flat(),l=list(),k=s.join()+'|'+userName;
+    if(!_restored&&!fromLink()){var s=flat(),l=list(),k=s.join()+'|'+userName;
       l=l.filter(function(r){return r.s.join()+'|'+(r.name||'')!==k;});l.unshift({s:s,name:userName,at:Date.now(),x:Object.assign({},ext)});put('hf-next-results',l.slice(0,20));
       try{localStorage.removeItem('hf-next-progress');}catch(e){}}
     mark(true);}
@@ -1508,8 +1508,10 @@ function buildNextHappiness(keep){
   box.innerHTML=p+'<div class="nm" role="group" aria-label="地図の上での、コア・拡張・跳躍の位置">'+m+'</div><p class="nc">'+(sure?(_nowPicked?'あなたが選んだコアです。押せば選び直せます':'いちばん強く、縦と横の並びも強いマスです。押せば選び直せます'):ties===25?'どのマスも同じ強さです。いちばんしっくりくる字を押してください':'同じ強さのマスが'+ties+'つあります。いちばんしっくりくる字を押してください')+'</p>'+cards;
   [].forEach.call(box.querySelectorAll('.nm button'),function(b){b.onclick=function(){var q=b.dataset.c.split('-');_now={ki:+q[0],ji:+q[1]};_nowPicked=true;buildNextHappiness(true);var z=box.querySelector('[data-c="'+b.dataset.c+'"]');if(z)z.focus({preventScroll:true});};});
 }
+/* シェア用リンク（?s=）に入っている点数と同じか。本人が自分のリンクをひらいたときに、もう一度送ったり記録したりしない */
+function fromLink(){var q=getURLParam('s');if(!q)return false;var a=[];for(var i=0;i<25;i++)a.push(scores[i/5|0][i%5]);return q===a.join(',');}
 function sendResults(typeNum){
-  if(_demo||_restored)return; /* 見本と、端末から開き直した結果は送らない */
+  if(_demo||_restored||fromLink())return; /* 見本と、端末から開き直した結果は送らない */
   try{
     var core=coreCell();
     var s=[];
