@@ -61,18 +61,25 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 @media(min-width:1100px){.page{position:relative}#in{position:absolute;top:26px;right:28px;margin:0;font-size:13px;gap:14px;flex-direction:row-reverse;flex-wrap:nowrap;text-align:right}#in-q{width:134px;padding:9px;flex:none}#in b{font-size:17px}#in a{padding:4px 0}#main{padding-top:20px}}
 [hidden]{display:none!important}
 #enter{max-width:420px;margin:40px auto 0;font-size:15px;line-height:1.8}#enter h1{font-size:26px;font-weight:600;margin:0 0 10px}#enter p{color:#cfcbbf;margin:0 0 22px}#enter label{display:block;font-size:14px}#enter input{width:100%;box-sizing:border-box;min-height:52px;margin:4px 0 8px;padding:0 14px;background:#15171f;border:1px solid #6a6a6a;border-radius:6px;color:#fff;font:20px ui-monospace,Menlo,monospace;letter-spacing:.16em}#enter #en-m{font-size:13px;margin:0 0 18px}#enter button{display:block;width:100%;min-height:52px;margin:0 0 10px;background:none;border:1px solid #6a6a6a;border-radius:6px;color:#e9e6dc;font:inherit;cursor:pointer}#enter button.m{background:#e9e6dc;color:#111;font-weight:500}
-.tt{display:flex;gap:4px;max-width:340px;margin:0 auto 22px;border-bottom:1px solid #4a4c55}.tt button{flex:1;min-height:48px;border:1px solid #34363f;border-bottom:0;border-radius:10px 10px 0 0;background:#0e1017;color:#bdb9ae;font:inherit;font-size:14px;cursor:pointer}.tt button[aria-selected=true]{background:#e9e6dc;color:#111;border-color:#e9e6dc;font-weight:500}
+.tt{display:flex;gap:4px;max-width:460px;margin:0 auto 22px;border-bottom:1px solid #4a4c55}.tt button{flex:1;min-height:48px;border:1px solid #34363f;border-bottom:0;border-radius:10px 10px 0 0;background:#0e1017;color:#bdb9ae;font:inherit;font-size:14px;line-height:1.35;padding:4px 2px;cursor:pointer}.tt small{display:block;font-size:11px}.tt button[aria-selected=true]{background:#e9e6dc;color:#111;border-color:#e9e6dc;font-weight:500}
 #p-art{text-align:center}#art{display:block;width:100vw;height:min(100vw,78vh);height:min(100vw,78dvh);margin:44px calc(50% - 50vw) 44px}#art-f{min-height:48px;padding:0 24px;background:none;border:1px solid #6a6a6a;border-radius:6px;color:#e9e6dc;font:inherit;font-size:14px;cursor:pointer}
 #full{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#07080d}#full canvas{display:block;width:100%;height:100%}#full button{position:absolute;top:env(safe-area-inset-top);right:env(safe-area-inset-right);width:44px;height:44px;border:0;background:none;color:#d8d4c8;opacity:.5;font:300 15px/1 sans-serif;cursor:pointer;transition:opacity .6s}#full.idle{cursor:none}#full.idle button:not(:focus-visible){opacity:0}
 @media(min-width:1100px){#art{margin-top:70px}}
 .page{overflow-x:clip}
+/* Tシャツ（試作版） */
+#p-tee{background:#1f2023;margin:0 calc(50% - 50vw);padding:26px 14px 36px}#tee{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 6px;margin:0 auto}#tee button{display:block;padding:0;border:0;background:none;color:#b9b5aa;font:inherit;cursor:pointer;position:relative}#tee canvas{aspect-ratio:184/268}
+#tee .nm,#tee small{display:block;font-size:13px;line-height:1.45;overflow-wrap:anywhere}#tee .nm{color:#e9e6dc}#tee small{font-size:12px;letter-spacing:0;white-space:nowrap}.noname #tee .nm{display:none}
+#tee em{display:none}#tee .me em{display:table;margin:0 auto 5px;padding:1px 9px;border-radius:9px;background:#f3f0e6;color:#14151a;font-size:12px;font-style:normal;line-height:1.6}#tee .hasme:not(.me) em{display:block;visibility:hidden;margin-bottom:5px;line-height:1.6;font-size:12px;padding:1px 0}
+.te{display:flex;justify-content:space-between;margin:0 auto 14px;font-size:13px;color:#b9b5aa}.te+#tee+.te{margin:22px auto 0}
+#tee-k{display:flex;width:220px;margin:0 auto 22px;border:1px solid #6a6a6a;border-radius:6px;overflow:hidden}#tee-k button{flex:1;min-height:44px;border:0;background:none;color:#ddd;font:inherit;font-size:14px;cursor:pointer}#tee-k button[aria-pressed=true]{background:#e9e6dc;color:#111;font-weight:500}
+@media(max-width:599px){#tee .nm{font-size:12px}#tee small{font-size:11px}}
 </style>
 </head>
 <body>
 <div class="page">
 <h1 id="ttl"></h1>
 <main id="main" hidden>
-<div class="tt" id="tt" role="tablist" aria-label="見せ方"><button type="button" role="tab" id="t-map" aria-controls="p-map">みんなの地図</button><button type="button" role="tab" id="t-art" aria-controls="p-art">チームアート</button></div>
+<div class="tt" id="tt" role="tablist" aria-label="見せ方"><button type="button" role="tab" id="t-map" aria-controls="p-map">みんなの地図</button><button type="button" role="tab" id="t-art" aria-controls="p-art">チームアート</button><button type="button" role="tab" id="t-tee" aria-controls="p-tee">Tシャツ<small>試作版</small></button></div>
 <div id="p-map" role="tabpanel" aria-labelledby="t-map">
 <div class="ctl"><label id="nl"><input type="checkbox" id="b-n" checked>名前を出す</label></div>
 <div id="wall"></div>
@@ -80,6 +87,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <div id="read"><dl></dl></div>
 </div>
 <div id="p-art" role="tabpanel" aria-labelledby="t-art" hidden><canvas id="art" role="img" aria-label="みんなの幸福の地図でできた、動く筆文字の壁"></canvas><button type="button" id="art-f">全画面で見る</button></div>
+<div id="p-tee" role="tabpanel" aria-labelledby="t-tee" hidden><div id="tee-k" role="group" aria-label="Tシャツの柄"><button type="button" data-k="band">五色の縞</button><button type="button" data-k="map">25マス</button></div><div class="te"><span></span><span></span></div><div id="tee"></div><div class="te"><span></span><span></span></div></div>
 </main>
 <section id="enter" hidden><h1>ハッピーウォール</h1><p>友だちや仲間の幸福の地図を、一枚に並べて見られます。</p><label for="en-c">コード（6文字）</label><input type="text" id="en-c" maxlength="12" autocapitalize="none" autocomplete="off" spellcheck="false"><p id="en-m" role="status">主催者から届いたコードを入れてください。</p><button type="button" class="m" id="en-d">診断して参加する</button><button type="button" id="en-w">みんなの結果を見る</button></section>
 <p id="none" hidden>このハッピーウォールを開けませんでした。リンクをもう一度確かめてください。</p>
@@ -252,7 +260,7 @@ function refresh(replay){N=D.p.length;document.querySelector('#read dl').textCon
     const one=show.filter(i=>lit(i)===1);if(N>2&&one.length)put('一人だけが強く感じる',one,1);
     if(N===2)[0,1].forEach(q=>{const x=show.filter(i=>D.p[q].s[i]>=4&&D.p[1-q].s[i]<4);if(x.length)put((names&&D.p[q].n||(q?'右の人':'左の人'))+'だけが強く感じる',x,1)});
     const no=show.filter(i=>lit(i)===0);if(no.length)put('誰も強くは感じていない',no,1);}
-  els.forEach(fit);kick();$('tt').hidden=!N;ART.run()}
+  els.forEach(fit);kick();$('tt').hidden=!N;ART.run();TEE.run()}
 /* 大きく見る */
 let bv=null;const big=$('big');
 function open(s,n,y){$('big-n').textContent='';const q=document.createElement('span');q.className='nm';q.textContent=n||'';$('big-n').append(q);if(y){const m=document.createElement('small');m.textContent=y;$('big-n').append(m)}hits($('big-h'),()=>s);big.showModal();document.documentElement.style.overflow='hidden';bv=view1($('big-c'),s,0,0);bv.t=END;bv.seen=true;fit(bv);kick()}
@@ -289,10 +297,35 @@ function loop(now){raf=0;const dt=Math.min(.1,(now-last)/1000);last=now;if(docum
 function run(){if(!raf&&A.some(a=>a.on)){last=performance.now();raf=requestAnimationFrame(loop)}}
 addEventListener('resize',()=>{A.forEach(a=>{if(a.on)fit(a)});run()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
 return {make,show(a,f){a.on=f;if(f){fit(a);run()}},run}})();
+/* Tシャツ（試作版、2026-12-24）：一人の結果を五色の縞か25マスの柄のTシャツにして、人に着せて並べる。
+   縞＝関係相（上から 理・共・他・合・自）、明るさ＝相の平均点（人との差が見えるように、差を広げてある）。
+   並びは、上の列ほど明るさ・下の列ほど落ち着き、左ほど調和（25マスの強弱がそろう）・右ほど際立ち */
+const TEE=(function(){const BODY=new Path2D('M82 82C70 86 56 89 47 95C36 102 31 118 20 160C19 164 21 166 24 167L47 173C50 174 52 172 53 169L59 142C60 170 58 205 57 238C57 242 59 243 62 243.5C87 247 113 247 138 243.5C141 243 143 242 143 238C142 205 140 170 141 142L147 169C148 172 150 174 153 173L176 167C179 166 181 164 180 160C169 118 164 102 153 95C144 89 130 86 118 82C112 92 88 92 82 82Z');
+const LV=[.07,.17,.4,.7,1],mean=a=>a.reduce((x,y)=>x+y,0)/a.length,CL=[14,14,16];
+const lev=v=>{v=Math.max(1,Math.min(5,v))-1;const i=Math.min(3,Math.floor(v));return LV[i]+(LV[i+1]-LV[i])*(v-i)};
+function draw(c,s,w){const d=Math.min(3,window.devicePixelRatio||1),k=w*d/184,x=c.getContext('2d');c.width=Math.round(w*d);c.height=Math.round(268*k);x.setTransform(k,0,0,k,-8*k,-6*k);
+  const lg=x.createLinearGradient(0,240,0,272);lg.addColorStop(0,'#34353a');lg.addColorStop(1,'rgba(52,53,58,0)');x.fillStyle=lg;x.fillRect(59,236,82,38);
+  x.fillStyle='#64615d';x.fill(new Path2D('M25 160C20 190 17 212 17 234C16 246 19 254 25 254C31 254 34 246 34 236C38 212 44 190 47 166ZM175 160C180 190 183 212 183 234C184 246 181 254 175 254C169 254 166 246 166 236C162 212 156 190 153 166Z'));x.beginPath();x.ellipse(100,40,23,28,0,0,7);x.fill();x.fillRect(89,58,22,34);
+  x.fillStyle='rgba(0,0,0,.13)';x.fill(new Path2D('M89 63Q100 72 111 63V74Q100 80 89 71Z'));
+  x.save();x.clip(BODY);if(K==='map')[3,2,1,4,0].forEach((q,r)=>{for(let j=0;j<5;j++){const m=s[q*5+j],t=lev(m+(m-3.55)*.6),a=j?57+17.2*j:0,b=j<4?57+17.2*(j+1):200;x.fillStyle='rgb('+CL.map((v,i)=>Math.round(v+(COL[q][i]-v)*t))+')';x.fillRect(a,82+32.8*r,b-a+.4,33.2)}});else [3,2,1,4,0].forEach((q,r)=>{const m=mean(s.slice(q*5,q*5+5)),t=lev(m+(m-3.55)*1.3);x.fillStyle='rgb('+CL.map((v,i)=>Math.round(v+(COL[q][i]-v)*t))+')';x.fillRect(0,82+32.8*r,200,33.2)});
+  x.fillStyle='rgba(0,0,0,.10)';x.fill(new Path2D('M141 142C138 165 131 178 126 246H146V142ZM59 142C61 158 66 166 73 174C66 172 61 168 58 164Z'));x.strokeStyle='rgba(0,0,0,.20)';x.lineWidth=1.1;x.stroke(new Path2D('M59 142C57 126 57 112 62 100M141 142C143 126 143 112 138 100M22 160L51 168M178 160L149 168M58 237Q100 244 142 237'));x.restore();
+  x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1;x.stroke(BODY);x.strokeStyle='rgb(39,39,41)';x.lineWidth=4.5;x.stroke(new Path2D('M83.5 83.5C89 95 111 95 116.5 83.5'))}
+/* 自分の一着：この端末でのせた結果か、この端末に残っている結果と、点数も名前も同じ人 */
+function mine(){const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},L=[],j=ROOM&&(get('hf-joined')||{})[ROOM];if(j&&j.s)L.push([String(j.s).replace(/[^1-5]/g,''),j.n||'']);else{const l=get('hf-results');if(Array.isArray(l))l.forEach(q=>{if(q&&Array.isArray(q.s))L.push([q.s.join(''),q.name||''])})}
+  for(const [v,n] of L){const e=D.p.filter(p=>p.s.join('')===v);const h=e.find(p=>(p.n||'')===n)||(e.length===1?e[0]:null);if(h)return h}return null}
+let on=false,W0=0,K='band';try{if(localStorage.getItem('hf-tee')==='map')K='map'}catch(e){}
+const ks=[...document.querySelectorAll('#tee-k button')],mark=()=>ks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));ks.forEach(b=>b.onclick=()=>{K=b.dataset.k;mark();try{localStorage.setItem('hf-tee',K)}catch(e){}run()});mark();
+function run(){if(!on)return;const P=D.p,n=P.length,box=$('tee');box.textContent='';if(!n)return;const w=Math.min(1080,innerWidth-28);let c=Math.min(n,innerWidth<600?(n===3?3:n<=4?2:n<=9?3:4):Math.max(3,Math.min(8,Math.round(Math.sqrt(n*1.6)))));if(c>3&&n>c&&n%c===1)c--;const z=Math.min(c<=3?190:150,Math.floor((w-6*(c-1))/c));
+  const tw=c*z+6*(c-1),sd=s=>{const m=mean(s);return mean(s.map(v=>(v-m)**2))},a=[...P].sort((x,y)=>mean(y.s)-mean(x.s)),o=[],me=mine();for(let i=0;i<n;i+=c)o.push(...a.slice(i,i+c).sort((x,y)=>sd(x.s)-sd(y.s)));
+  box.style.width=tw+1+'px';const e=document.querySelectorAll('#p-tee .te'),two=n>c;e.forEach(q=>{q.style.width=tw+'px';q.hidden=n<4});e[1].hidden=n<4||!two;const T=two?['明るさ・調和','明るさ・際立ち','落ち着き・調和','落ち着き・際立ち']:['調和','際立ち','',''];[...e[0].children,...e[1].children].forEach((q,i)=>q.textContent=T[i]);
+  o.forEach((p,i)=>{const b=document.createElement('button'),k=document.createElement('canvas'),m=document.createElement('em'),t=document.createElement('small'),y=TYPES[typeOf(p.s)];b.type='button';b.style.width=z+'px';b.dataset.pulse='Tシャツの一人';m.textContent='あなた';t.textContent=y;const row=Math.floor(i/c);if(me&&Math.floor(o.indexOf(me)/c)===row)b.className=p===me?'hasme me':'hasme';
+    b.setAttribute('aria-label',(p===me?'あなた ':'')+(p.n||'')+' '+y+'。地図を大きく見る');b.append(m,k);if(p.n){const q=document.createElement('span');q.className='nm';q.textContent=p.n;b.append(q)}b.append(t);b.onclick=()=>open(p.s,p.n,y);box.append(b);draw(k,p.s,z)})}
+addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;run()}});
+return {show(f){on=f;W0=innerWidth;run()},run}})();
 /* 切り替え */
 let tab='map';const a1=ART.make($('art')),full=$('full'),a2=ART.make(full.querySelector('canvas'));
-function setTab(x,q){tab=x;['map','art'].forEach(y=>{const s=y===x,b=$('t-'+y);b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;$('p-'+y).hidden=!s});document.body.classList.toggle('arton',x==='art');if(q)try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&v=art/,'')+(x==='art'?'&v=art':''))}catch(e){}ART.show(a1,x==='art');if(x==='map')size()}
-['map','art'].forEach((x,i)=>{const b=$('t-'+x);b.onclick=()=>setTab(x,1);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=i?'map':'art';setTab(o,1);$('t-'+o).focus()}}});
+function setTab(x,q){tab=x;['map','art','tee'].forEach(y=>{const s=y===x,b=$('t-'+y);b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;$('p-'+y).hidden=!s});document.body.classList.toggle('arton',x==='art');if(q)try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&v=(art|tee)/,'')+(x==='map'?'':'&v='+x))}catch(e){}ART.show(a1,x==='art');TEE.show(x==='tee');if(x==='map')size()}
+['map','art','tee'].forEach((x,i,A)=>{const b=$('t-'+x);b.onclick=()=>setTab(x,1);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=A[(i+(e.key==='ArrowRight'?1:2))%3];setTab(o,1);$('t-'+o).focus()}}});
 $('art-f').onclick=()=>{full.showModal();document.documentElement.style.overflow='hidden';ART.show(a1,false);ART.show(a2,true);try{const p=full.requestFullscreen&&full.requestFullscreen();if(p)p.catch(()=>{})}catch(e){}};
 let idT=0;const wake=()=>{full.classList.remove('idle');clearTimeout(idT);idT=setTimeout(()=>full.classList.add('idle'),2500)};['pointermove','pointerdown','keydown'].forEach(e=>full.addEventListener(e,wake));$('art-f').addEventListener('click',()=>{wake();full.querySelector('button').blur()});
 full.querySelector('button').onclick=()=>full.close();full.addEventListener('close',()=>{document.documentElement.style.overflow='';ART.show(a2,false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});ART.show(a1,tab==='art')});
@@ -314,7 +347,7 @@ async function pull(){let ok_=false;
     if(first)setNames(true);if(ch||first){refresh(!first);last_=Date.now()}$('wait').hidden=N>0||shut;first=false}catch(e){fails++;if(first&&fails>2){$('wait').hidden=false;$('wait').textContent='つながりにくくなっています。そのままお待ちください。'}}}
   const idle=Date.now()-last_;setTimeout(pull,!ok_?Math.min(30000,4000*(fails+1)):idle>72e5?60000:idle>12e5?20000:6000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){kick();last_=Math.max(last_,Date.now()-12e5+6e4)}});
-addEventListener('resize',size);addEventListener('hashchange',()=>location.reload());sheet.src=SRC;setTab(/[&]v=art/.test(location.hash)?'art':'map');
+addEventListener('resize',size);addEventListener('hashchange',()=>location.reload());sheet.src=SRC;setTab((/&v=(art|tee)/.exec(location.hash)||[0,'map'])[1]);
 if(ROOM){document.querySelector('.go').hidden=true;refresh(false);pull()}else{setTitle(D.t);setNames(names);D.p.forEach((p,i)=>add(p,Math.min(2.4,i*.18)));refresh(false)}
 })();
 </script>
