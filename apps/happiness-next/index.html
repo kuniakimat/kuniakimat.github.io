@@ -634,7 +634,7 @@ a{color:inherit!important}
 <div id="prog" style="width:0%"></div>
 
 <div id="pg-land" class="scr on">
-  <canvas id="lw" role="img" aria-label="幸福の地図。縦は関係相（自分、一体、関係、社会、原理）、横は時間相（刹那、前進、達成、循環、永続）の25マス"></canvas>
+  <canvas id="lw" role="img" aria-label="25の字のタイルが、一つずつ灯っては消える"></canvas>
   <div class="wrap lw-t">
     <h1 class="land-title">あなたの幸福は<br>どこにある？</h1>
     <p class="land-lead">幸福は一種類ではない。39の問いを通じて、あなただけの幸福の地形を描き出します。</p>
@@ -671,7 +671,7 @@ a{color:inherit!important}
 <div id="pg-res" class="scr">
   <div class="wrap">
     <h2 class="res-h" id="res-h" style="margin-bottom:0">あなたの幸福地図</h2>
-    <div class="mx"><p>縦軸は、何との関わりに幸福を感じるか。<br>横軸は、どのような時間のあり方に幸福を感じるか。</p><p>左下には自分自身の今この瞬間の幸福があり、右上には時を超えて変わらない原理に触れる幸福があります。右上ほど優れている、という意味ではありません。</p><p>明るいマスほど、<span id="mx-w">あなた</span>が強く幸福を感じる領域です。</p></div>
+    <div class="mx"><p>縦軸は、何との関わりに幸福を感じるか。<br>横軸は、どのような時間のあり方に幸福を感じるか。</p><p>左下には自分自身の今この瞬間の幸福があり、右上には時を超えて変わらない原理に触れる幸福があります。</p><p>明るいマスほど、<span id="mx-w">あなた</span>が強く幸福を感じる領域です。</p></div>
     <div class="vg"><div class="ay"><b>世界の原理</b>関係相<b>自分自身</b></div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax"><b>今この瞬間</b>時間相<b>時を超えて</b></div></div>
     <div class="hf-room" id="room-top" hidden></div>
     <div id="summary-block" style="margin-top:20px"></div>
@@ -1735,31 +1735,28 @@ function hfTab(n,go){var v=_tabs.filter(function(b){return !b.hidden;}),c=_tabs[
   if(go){var e=document.getElementById("tabs"),y=e.parentNode.querySelector(".ch:not([hidden])").getBoundingClientRect().top+scrollY-e.offsetHeight;if(scrollY>y)scrollTo(0,y);if(go===2)c.focus({preventScroll:true});}}
 _tabs.forEach(function(b,i){b.onclick=function(){hfTab(i,1);};b.onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;var v=_tabs.filter(function(q){return !q.hidden;});hfTab(_tabs.indexOf(v[(v.indexOf(b)+d+v.length)%v.length]),2);};});hfTab(0);</script>
 <script>
-/* 入口の絵：二つの軸と25の字だけの、白黒の地図。タイルが一つずつ白く灯っては消える。
-   色と完成した形は結果まで見せない。灯る順は散らばらせ、どちらかの向きが優れて見えないようにする。並び順は本体と同じ */
+/* 入口の絵：25の字だけの、白黒の地図。タイルが一つずつ白く灯っては消える。
+   軸・色・完成した形は、結果まで見せない（軸の説明は結果ページで行う）。灯る順は散らばらせ、どちらかの向きが優れて見えないようにする。並び順は本体と同じ */
 (function(){
 const c=document.getElementById('lw');if(!c||!window.HFSRC||!c.getContext)return;
-const g=c.getContext('2d'),POS=[0,2,3,4,1],KN='自他共理合',KW=['自分','関係','社会','原理','一体'],JN='瞬進頂回久',JW=['刹那','前進','達成','循環','永続'],BG=13,W3=[244,242,236],RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,WH=[],BK=[],STEP=.62,ON=9;
+const g=c.getContext('2d'),POS=[0,2,3,4,1],BG=13,W3=[244,242,236],RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,WH=[],BK=[],STEP=.62,ON=9;
 let W=0,q=null,t0=0,ok=false,on=false,raf=0;
 const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function rr(x,y,w,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+w,r);g.arcTo(x+w,y+w,x,y+w,r);g.arcTo(x,y+w,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 /* いつも8つほどが灯る。直前の13個とは重ならず、同じ段が続かない */
 const SEQ=(()=>{let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,a=[];while(a.length<75){const n=Math.floor(rnd()*25);if(a.slice(-13).includes(n)||a.length&&Math.floor(a[a.length-1]/5)===Math.floor(n/5))continue;a.push(n)}return a.map(n=>[n,[5,4.4,5,3.9,4.7][Math.floor(rnd()*5)]])})();
-function size(){const w=c.clientWidth;if(!w)return;const wide=innerWidth>=900,T=Math.min(wide?480:430,w)-(wide?0:40),lx=62,S=T-lx,top=wide?20:34,d=Math.min(3,window.devicePixelRatio||1),h=Math.round(top+S+58+(wide?20:44));W=w;q={S:S,lx:lx,x:(w-T)/2+lx,y:top,h:h};c.width=Math.round(w*d);c.height=Math.round(h*d);c.style.height=h+'px';g.setTransform(d,0,0,d,0,0)}
+function size(){const w=c.clientWidth;if(!w)return;const wide=innerWidth>=900,S=Math.min(wide?460:430,w)-(wide?0:40),top=wide?20:40,d=Math.min(3,window.devicePixelRatio||1),h=Math.round(S+top*2);W=w;q={S:S,x:(w-S)/2,y:top,h:h};c.width=Math.round(w*d);c.height=Math.round(h*d);c.style.height=h+'px';g.setTransform(d,0,0,d,0,0)}
 function draw(el){const s=q.S/5,val=new Array(25).fill(0);g.globalAlpha=1;g.fillStyle='rgb(13,13,13)';g.fillRect(0,0,W,q.h);
   if(RM)[3,6,12,15,19,22].forEach(n=>{val[n]=1});else{const e=el-1.2,i=Math.floor(e/STEP);for(let k=Math.max(0,i-ON-3);k<=i;k++){const z=SEQ[k%SEQ.length],u=e-k*STEP,x=z[1]/5*sm(u/.55)*(1-sm((u-ON*STEP)/1.5));if(x>val[z[0]])val[z[0]]=x}}
   const a=RM?1:sm(el);
   for(let n=0;n<25;n++){const k=n/5|0,j=n%5,x=val[n],cx=q.x+(j+.5)*s,cy=q.y+(4-POS[k]+.5)*s,w=s*.92,d=s*.76,L=.055+.92*Math.pow(x,1.6),b=sm((x-.5)/.25);
     g.globalAlpha=a;g.fillStyle='rgb('+W3.map(v=>Math.round(BG+(v-BG)*L))+')';rr(cx-w/2,cy-w/2,w,s*.085);g.fill();
     if(b<1){g.globalAlpha=a*.42*(1-b);g.drawImage(WH[n],cx-d/2,cy-d/2,d,d)}if(b>0){g.globalAlpha=a*b;g.drawImage(BK[n],cx-d/2,cy-d/2,d,d)}}
-  g.globalAlpha=a;g.textAlign='center';g.textBaseline='middle';const F="700 20px 'Shippori Mincho','Hiragino Mincho ProN',serif",f="12px 'Noto Sans JP','Hiragino Sans',sans-serif",tx=(s,x,y,b)=>{g.fillStyle=b?'#eeece6':'#b9b6ae';g.font=b?F:f;g.fillText(s,x,y)};
-  for(let k=0;k<5;k++){const y=q.y+(4-POS[k]+.5)*s,x=q.x-23;tx(KN[k],x,y-8,1);tx(KW[k],x,y+13)}
-  for(let j=0;j<5;j++){const x=q.x+(j+.5)*s,y=q.y+q.S;tx(JN[j],x,y+19,1);tx(JW[j],x,y+41)}
-  '関係相'.split('').forEach((v,i)=>tx(v,q.x-q.lx+7,q.y+q.S/2+(i-1)*16));tx('時間相',q.x+q.S/2,q.y+q.S+64);g.globalAlpha=1}
+  g.globalAlpha=1}
 function loop(now){raf=0;if(!ok||!on||document.hidden)return;if(!q)size();if(!q)return;draw((now-t0)/1000);if(!RM)raf=requestAnimationFrame(loop)}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;q=null;if(c.clientWidth){size();kick()}});
-document.addEventListener('visibilitychange',kick);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+document.addEventListener('visibilitychange',kick);
 const see=v=>{on=v;if(v){if(!q||c.clientWidth!==W)size();kick()}};
 size();if('IntersectionObserver'in window)new IntersectionObserver(e=>see(e[e.length-1].isIntersecting)).observe(c);else see(true);
 const im=new Image();im.onload=()=>{for(let n=0;n<25;n++){const k=n/5|0,j=n%5;[[WH,'#f4f2ec'],[BK,'#07080c']].forEach(a=>{const o=document.createElement('canvas');o.width=o.height=200;const x=o.getContext('2d');x.drawImage(im,j*200,(4-POS[k])*200,200,200,0,0,200,200);x.globalCompositeOperation='source-in';x.fillStyle=a[1];x.fillRect(0,0,200,200);a[0][n]=o})}ok=true;t0=performance.now();kick()};im.src=window.HFSRC;
