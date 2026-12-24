@@ -240,6 +240,10 @@ function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}
 function loop(now){raf=0;const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;let more=false;for(const v of els){if(v.done||!v.seen||!v.vis)continue;if(ok){if(mode==='c'&&v.t<END)v.t+=dt;if(mode==='d')v.u+=dt}paint(v);if(!v.done)more=true}if(more)raf=requestAnimationFrame(loop)}
 function ready(){els.forEach(v=>v.done=false);kick()}
 const T0=0,io='IntersectionObserver'in window?new IntersectionObserver(es=>{es.forEach(e=>{const v=els.find(x=>x.cv===e.target);if(!v)return;v.vis=e.isIntersecting;if(v.vis){v.seen=true;kick()}})},{threshold:.15}):null;
+/* 名前は当面、aさん・bさん…で出す（2026-12-24）。のせた順に付ける。本名に戻すときは ANON を false に。
+   o＝本人が入れた名前（自分の一枚を見つけるためだけに使い、画面には出さない） */
+const ANON=true;let nth=0;
+function alias(p){p.o=p.n||'';if(ANON){let k=nth++,t='';do{t=String.fromCharCode(97+k%26)+t;k=Math.floor(k/26)-1}while(k>=0);p.n=t+'さん'}return p}
 /* 並べる */
 let N=0,avg=[],avgV=null;const wall=$('wall');$('main').hidden=false;
 function setTitle(x){document.title=x||'ハッピーウォール';$('ttl').textContent=x}
@@ -347,7 +351,7 @@ function draw(c,s,w){const d=Math.min(3,window.devicePixelRatio||1),k=w*d/184,x=
   x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1;x.stroke(BODY);x.strokeStyle='rgb(39,39,41)';x.lineWidth=4.5;x.stroke(new Path2D('M83.5 83.5C89 95 111 95 116.5 83.5'))}
 /* 自分の一着：この端末でのせた結果か、この端末に残っている結果と、点数も名前も同じ人 */
 function mine(){const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},L=[],j=ROOM&&(get('hf-joined')||{})[ROOM];if(j&&j.s)L.push([String(j.s).replace(/[^1-5]/g,''),j.n||'']);else{const l=get('hf-results');if(Array.isArray(l))l.forEach(q=>{if(q&&Array.isArray(q.s))L.push([q.s.join(''),q.name||''])})}
-  for(const [v,n] of L){const e=D.p.filter(p=>p.s.join('')===v);const h=e.find(p=>(p.n||'')===n)||(e.length===1?e[0]:null);if(h)return h}return null}
+  for(const [v,n] of L){const e=D.p.filter(p=>p.s.join('')===v);const h=e.find(p=>p.o===n)||(e.length===1?e[0]:null);if(h)return h}return null}
 let on=false,W0=0,K='band';try{if(localStorage.getItem('hf-tee')==='map')K='map'}catch(e){}
 const ks=[...document.querySelectorAll('#tee-k button')],mark=()=>ks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));ks.forEach(b=>b.onclick=()=>{K=b.dataset.k;mark();try{localStorage.setItem('hf-tee',K)}catch(e){}run()});mark();
 function run(){if(!on)return;const P=D.p,n=P.length,box=$('tee');box.textContent='';if(!n)return;const w=Math.min(1080,innerWidth-28);let c=Math.min(n,innerWidth<600?(n===3?3:n<=4?2:n<=9?3:4):Math.max(3,Math.min(8,Math.round(Math.sqrt(n*1.6)))));if(c>3&&n>c&&n%c===1)c--;const z=Math.min(c<=3?190:150,Math.floor((w-6*(c-1))/c));
@@ -368,7 +372,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 
 /* シェア：いま見ているタブのまま、この画面を開くQRとリンク。共通の共有ボタンは # から後ろを落とすので、このページでは自前で出す */
 const shd=$('shd'),shu=f=>location.origin+location.pathname+'?from='+f+location.hash;
-$('sh').onclick=()=>{const q=$('shq');$('sht').textContent=document.title;$('shn').textContent=D.p.some(p=>p.n)?'リンクを開いた人は、のせた人の名前と結果を見られます。':'リンクを開いた人は、のせた人の結果を見られます。';$('shu').hidden=true;$('shc').textContent='リンクをコピー';$('shs').hidden=!navigator.share;q.textContent='';shd.showModal();
+$('sh').onclick=()=>{const q=$('shq');$('sht').textContent=document.title;$('shn').textContent=!ANON&&D.p.some(p=>p.n)?'リンクを開いた人は、のせた人の名前と結果を見られます。':'リンクを開いた人は、のせた人の結果を見られます。';$('shu').hidden=true;$('shc').textContent='リンクをコピー';$('shs').hidden=!navigator.share;q.textContent='';shd.showModal();
   let k=0;(function go(){if(typeof window.__qrsLib==='function'){try{const c=window.__qrsLib(0,'M');c.addData(shu('qr'));c.make();q.innerHTML=c.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){}}else if(shd.open&&k++<40)setTimeout(go,250)})()};
 $('shx').onclick=()=>shd.close();shd.addEventListener('click',e=>{if(e.target===shd)shd.close()});
 $('shs').onclick=()=>{navigator.share({title:document.title,url:shu('share')}).catch(()=>{})};
@@ -385,12 +389,12 @@ async function pull(){let ok_=false;
     ok_=true;fails=0;if(first){setTitle(d.t);if(!d.x)qr()}if(!!d.x!==shut){shut=!!d.x;$('in').hidden=shut}
     const now=new Map(d.m.map(m=>[m.i,m])),key=m=>m.s+'|'+m.n;let ch=false;
     D.p=D.p.filter(p=>{const m=now.get(p.i);if(m&&key(m)===p.key)return true;drop(p);ch=true;return false});
-    const have=new Set(D.p.map(p=>p.i));let q=0;d.m.forEach(m=>{if(have.has(m.i))return;const p={i:m.i,key:key(m),s:[...m.s].map(Number),n:m.n};D.p.push(p);if(p.n&&first)names=true;add(p,first?Math.min(2.4,q++*.18):0);ch=true});
+    const have=new Set(D.p.map(p=>p.i));let q=0;d.m.forEach(m=>{if(have.has(m.i))return;const p=alias({i:m.i,key:key(m),s:[...m.s].map(Number),n:m.n});D.p.push(p);if(p.n&&first)names=true;add(p,first?Math.min(2.4,q++*.18):0);ch=true});
     if(first)setNames(true);if(ch||first){refresh(!first);last_=Date.now()}$('wait').hidden=N>0||shut;first=false}catch(e){fails++;if(first&&fails>2){$('wait').hidden=false;$('wait').textContent='つながりにくくなっています。そのままお待ちください。'}}}
   const idle=Date.now()-last_;setTimeout(pull,!ok_?Math.min(30000,4000*(fails+1)):idle>72e5?60000:idle>12e5?20000:6000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){kick();last_=Math.max(last_,Date.now()-12e5+6e4)}});
 addEventListener('resize',size);addEventListener('hashchange',()=>location.reload());sheet.src=SRC;setTab((/&v=(art|tee)/.exec(location.hash)||[0,'map'])[1]);
-if(ROOM){document.querySelector('.go').hidden=true;refresh(false);pull()}else{setTitle(D.t);setNames(names);D.p.forEach((p,i)=>add(p,Math.min(2.4,i*.18)));refresh(false)}
+if(ROOM){document.querySelector('.go').hidden=true;refresh(false);pull()}else{setTitle(D.t);D.p.forEach(alias);setNames(names||ANON);D.p.forEach((p,i)=>add(p,Math.min(2.4,i*.18)));refresh(false)}
 })();
 </script>
 </body>
