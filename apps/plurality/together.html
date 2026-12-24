@@ -86,7 +86,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <main id="main" hidden>
 <div class="tt" id="tt" role="tablist" aria-label="見せ方"><button type="button" role="tab" id="t-map" aria-controls="p-map">みんなの地図</button><button type="button" role="tab" id="t-art" aria-controls="p-art">チームウォール</button><button type="button" role="tab" id="t-tee" aria-controls="p-tee">Tシャツ<small>試作版</small></button></div>
 <div id="p-map" role="tabpanel" aria-labelledby="t-map">
-<div class="ctl"><label id="nl"><input type="checkbox" id="b-n" checked>名前を出す</label></div>
 <div id="wall"></div>
 <figure id="avg"><figcaption>みんなの平均</figcaption><div class="vg"><div class="ay" aria-hidden="true"><i>▲</i>関係相</div><div class="vy" id="avg-y" aria-hidden="true"></div><button type="button" data-pulse="平均の一枚"><canvas></canvas></button><div class="vx" id="avg-x" aria-hidden="true"></div><div class="ax" aria-hidden="true">時間相<i>▶</i></div></div><p class="lg">パネルが明るいほど、強く感じています</p></figure>
 <div id="read"><dl></dl></div>
@@ -260,7 +259,7 @@ function watch(v){if(io)io.observe(v.cv);else v.seen=true}
 {const b=$('avg').querySelector('button');b.setAttribute('aria-label','みんなの平均を大きく見る');avgV=view1(b.firstChild,Array(25).fill(1),3,0);watch(avgV);b.onclick=()=>open(avg,'みんなの平均')}
 /* 読みとり */
 const put=(a,b,chips)=>{const d=document.createElement('div'),t=document.createElement('dt'),x=document.createElement('dd');t.textContent=a;if(chips)b.forEach(i=>{const c=document.createElement('button');c.type='button';c.dataset.pulse='字の意味';c.textContent=KAN[i];tip($('read'),c,i);x.append(c)});else x.textContent=b;d.append(t,x);document.querySelector('#read dl').append(d)};
-function refresh(replay){N=D.p.length;document.querySelector('#read dl').textContent='';$('avg').hidden=$('read').hidden=N<2;document.querySelector('.ctl').hidden=!N;$('nl').hidden=!D.p.some(p=>p.n);cols();
+function refresh(replay){N=D.p.length;document.querySelector('#read dl').textContent='';$('avg').hidden=$('read').hidden=N<2;cols();
   if(N>1){avg=D.p[0].s.map((_,i)=>D.p.reduce((a,p)=>a+p.s[i],0)/N);const d=avg.map(x=>Math.max(1,Math.min(5,Math.round(x)))).join('');avgV.s=avg;if(avgV.d!==d&&replay)avgV.t=END;avgV.d=d;avgV.done=false;
     const show=[3,2,1,4,0].flatMap(k=>[0,1,2,3,4].map(j=>k*5+j)),lit=i=>D.p.filter(p=>p.s[i]>=4).length,top=a=>{const m=Math.max(...a);return a.map((v,i)=>[v,i]).filter(x=>m-x[0]<1e-9).map(x=>x[1])};
     const ka=[0,1,2,3,4].map(k=>avg.slice(k*5,k*5+5).reduce((a,b)=>a+b)/5),ja=[0,1,2,3,4].map(j=>[0,1,2,3,4].reduce((a,k)=>a+avg[k*5+j],0)/5);
@@ -377,8 +376,7 @@ $('sh').onclick=()=>{const q=$('shq');$('sht').textContent=document.title;$('shn
 $('shx').onclick=()=>shd.close();shd.addEventListener('click',e=>{if(e.target===shd)shd.close()});
 $('shs').onclick=()=>{navigator.share({title:document.title,url:shu('share')}).catch(()=>{})};
 $('shc').onclick=async()=>{try{await navigator.clipboard.writeText(shu('copy'));$('shc').textContent='コピーしました'}catch(e){$('shu').textContent=shu('copy');$('shu').hidden=false}};
-function setNames(f){names=f;document.body.classList.toggle('noname',!f);$('b-n').checked=f}
-$('b-n').onchange=()=>{setNames($('b-n').checked);refresh(false)};
+function setNames(f){names=f;document.body.classList.toggle('noname',!f)}
 function size(){cols();els.forEach(fit);kick()}
 /* 部屋：加わる入口（QR）と、数秒おきの見直し */
 function qr(){const u='https://kuniakimat.com/happiness/?room='+ROOM;$('in').hidden=false;$('in-a').href=u;$('in-c').textContent=ROOM;let k=0;(function go(){if(typeof window.__qrsLib==='function'){const q=window.__qrsLib(0,'M');q.addData(u);q.make();$('in-q').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}else if(k++<40)setTimeout(go,250)})()}
