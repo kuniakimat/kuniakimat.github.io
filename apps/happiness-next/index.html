@@ -606,6 +606,9 @@ a{color:inherit!important}
 .fb-list{font-size:13px;color:#ccc;line-height:1.8;margin-top:10px}.fb-list li{margin:6px 0 6px 1.2em}.fb-list b{color:#d9b382;font-weight:500}.fb-list span{white-space:pre-wrap;overflow-wrap:anywhere}
 #pg-q .n11{gap:3px}#pg-q .n11 .scale-btn{min-height:46px;font-size:14px;padding:0}#pg-q .n7 .scale-btn{font-size:clamp(10px,2.9vw,12px)}.fbx{padding-left:0}#pg-q .ends{font-size:13px}.cand{font-size:12px}.fbt{font-size:14px;min-height:44px}.fbs,.tst{font-size:13px}.fb-page>p{font-size:14px}
 #more-t,#more-k,#more-j{margin-top:14px}#more-t .pt-d,#more-k .pt-d,#more-j .pt-d{border-bottom:0}#more-k .pt-d>div,#more-j .pt-d>div,#more-t .pt-d>div{padding-bottom:12px}#more-t+.tr-t{margin-top:0}
+.tr-h .lg5{font-size:clamp(24px,7.2vw,34px);white-space:nowrap}@media(max-width:480px){.tr-h{grid-template-columns:126px minmax(0,1fr);gap:16px}}.nr{display:flex;align-items:center;gap:8px;margin:2px 0 12px}.nr i{width:36px;height:36px;border-radius:5px;display:grid;place-items:center;font:700 20px/1 'Shippori Mincho','Hiragino Mincho ProN',serif;background:rgba(var(--k),.22);color:rgb(var(--k))}.nr s{width:18px;height:1px;background:#8a8a92;position:relative}.nr s:after{content:'';position:absolute;right:0;top:-3px;width:6px;height:6px;border:solid #8a8a92;border-width:1px 1px 0 0;transform:rotate(45deg)}.na{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px 6px;margin:0}.na dt{font-size:13px;line-height:1.95;color:rgb(var(--c))}.na dd{margin:0}
+.lg{display:block;margin:0 0 .9em;font-size:14px;line-height:1.9;font-weight:400;letter-spacing:0;text-align:left;word-break:normal;color:#d9d6cc;font-family:'Hiragino Sans','Noto Sans JP',sans-serif}
+.tr-g{font-size:14px;font-weight:600;color:#e9e6dc;margin:20px 0 4px}.wv{display:block;width:100%;height:112px;margin:6px 0 0;border-bottom:1px solid #55534e}.wv-l{display:flex;justify-content:space-between;margin:8px 0 10px;font-size:14px;color:#e9e6dc}.wv-l small{display:block;font-size:12px;color:#b9b6ae}.wv-l span:last-child{text-align:right}
 .ta{border-top:1px solid #2a2a2a}.ta:first-child{border-top:0}.ta summary{display:grid;grid-template-columns:64px 1fr 14px;gap:14px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}.ta summary::-webkit-details-marker{display:none}.pt-d .ta>summary:after{content:'＋';color:#bdbdbd;font-size:14px}.pt-d .ta[open]>summary:after{content:'−'}.ta .tm{width:64px;height:64px;display:block}.ta summary span{font-size:13px;color:#cfccc4;line-height:1.6}.ta summary b{display:block;font-size:16px;color:#eee}.ta em{font-style:normal;font-size:12px;font-weight:500;margin-left:10px;padding:2px 8px;background:#e9e6dc;color:#111}.ta>div{padding:0 0 18px}
 </style>
 <style id="share-css">
@@ -864,31 +867,31 @@ var K_EN={0:'self',1:'relation',2:'society',3:'principle',4:'flow'};
 var J_EN=['passing','progress','peak','perpetual','permanent'];
 
 var ALL_CELLS=[
-  {ki:0,ji:0,kanji:'快',text:'好きなものを手に入れたり味わったりして、心や体が満たされる感覚'},
-  {ki:0,ji:1,kanji:'得',text:'できることや持てるものが、前より増えているという手応え'},
-  {ki:0,ji:2,kanji:'誇',text:'自分が本当にやりたいことを、これまでで一番のところまでやりきること'},
-  {ki:0,ji:3,kanji:'保',text:'いつもの自分の暮らしを、自分のペースでくり返していくこと'},
-  {ki:0,ji:4,kanji:'足',text:'自分と自分の暮らしが、このままで十分だという充足'},
-  {ki:1,ji:0,kanji:'触',text:'誰かとふと触れ合って、通じ合う感覚'},
-  {ki:1,ji:1,kanji:'与',text:'自分の関わりで、相手が前より良くなっているという手応え'},
-  {ki:1,ji:2,kanji:'結',text:'誰かと、これまでで一番深い結びつきにたどり着くこと'},
-  {ki:1,ji:3,kanji:'恩',text:'大切な人と、挨拶や食事や節目の行事をくり返し重ねていくこと'},
-  {ki:1,ji:4,kanji:'慈',text:'大切な人との、変わらないつながり'},
-  {ki:2,ji:0,kanji:'祭',text:'仲間や観客と同じ場で分かち合う、盛り上がり'},
-  {ki:2,ji:1,kanji:'開',text:'自分のチームや組織が、前より良くなっているという手応え'},
-  {ki:2,ji:2,kanji:'栄',text:'みんなで取り組んだことが、これまでで一番の成果になること'},
-  {ki:2,ji:3,kanji:'役',text:'受け継いだ持ち場を果たし、次の人へ渡していくくり返し'},
-  {ki:2,ji:4,kanji:'和',text:'自分が属する場が、変わらずそこにあり続けること'},
-  {ki:3,ji:0,kanji:'戯',text:'面白い問いや見事な仕組み、運の絡む勝負に触れる、わくわく'},
-  {ki:3,ji:1,kanji:'学',text:'ものごとの仕組みが、前より見えるようになっているという手応え'},
-  {ki:3,ji:2,kanji:'顕',text:'追い求めてきた問いが、これまでで一番はっきり解けること'},
-  {ki:3,ji:3,kanji:'整',text:'自分が正しいと考えるやり方を、何度でも同じようにくり返していくこと'},
-  {ki:3,ji:4,kanji:'悟',text:'自然や数学の法則のような、いつの時代も変わらないものがあること'},
-  {ki:4,ji:0,kanji:'溶',text:'何かに没入して、自分という境界が消えていく感覚'},
-  {ki:4,ji:1,kanji:'創',text:'自分と何かが一体になって、新しいものが生まれていく感覚'},
-  {ki:4,ji:2,kanji:'恍',text:'これ以上ない一体感による高揚。恍惚の頂点に達すること'},
-  {ki:4,ji:3,kanji:'巡',text:'季節や昼夜のように、くり返しめぐる大きなサイクルに身をゆだねて、一体になること'},
-  {ki:4,ji:4,kanji:'愛',text:'自分と誰か、自分と世界が、深いところで変わらず一つであるという感覚'}
+  {ki:0,ji:0,kanji:'快',text:'好きなものを味わい、心や体が心地よく満たされるひととき'},
+  {ki:0,ji:1,kanji:'得',text:'自分にできることや持っているものが増えていく手応え'},
+  {ki:0,ji:2,kanji:'誇',text:'自分なりに目指してきたことをやり切り、一つの高みにたどり着くこと'},
+  {ki:0,ji:3,kanji:'保',text:'好きな日課や習慣を、自分のペースで繰り返し楽しめること'},
+  {ki:0,ji:4,kanji:'足',text:'自分自身や自分の暮らしを、これで十分だと思っていられること'},
+  {ki:1,ji:0,kanji:'触',text:'ふとした会話や眼差しで、誰かと心が通じ合う瞬間'},
+  {ki:1,ji:1,kanji:'与',text:'自分が関わることで、誰かが元気になったり、成長したりしていくこと'},
+  {ki:1,ji:2,kanji:'結',text:'大切な誰かとの関係が、一つの節目を迎え、深い結びつきに至ること'},
+  {ki:1,ji:3,kanji:'恩',text:'挨拶や食事、気遣いを繰り返し重ねる中に、ありがたさを感じること'},
+  {ki:1,ji:4,kanji:'慈',text:'離れていても、年月が過ぎても、大切な人への思いやつながりが続いていること'},
+  {ki:2,ji:0,kanji:'祭',text:'仲間と同じ場に集い、盛り上がりや喜びを分かち合うひととき'},
+  {ki:2,ji:1,kanji:'開',text:'自分が一員であるチームや地域が、良くなっていくこと'},
+  {ki:2,ji:2,kanji:'栄',text:'みんなで積み重ねてきたことが、一つの成果として実を結ぶこと'},
+  {ki:2,ji:3,kanji:'役',text:'仲間の中に自分の持ち場があり、日々や節目ごとにその役割を果たせること'},
+  {ki:2,ji:4,kanji:'和',text:'人が入れ替わり、時が経っても、自分が属する場や共同体があり続けること'},
+  {ki:3,ji:0,kanji:'戯',text:'思いがけないつながりや見事な仕組み、偶然の妙に触れ、心が躍る瞬間'},
+  {ki:3,ji:1,kanji:'学',text:'以前は分からなかったものごとの仕組みが、見えるようになっていくこと'},
+  {ki:3,ji:2,kanji:'顕',text:'追い求めてきた問いが解け、理解が一つの高みに達すること'},
+  {ki:3,ji:3,kanji:'整',text:'ものごとの筋道や原則に沿って、営みを何度も整えていけること'},
+  {ki:3,ji:4,kanji:'悟',text:'時代や場所が変わっても通じる、変わらない法則や原理があると感じること'},
+  {ki:4,ji:0,kanji:'溶',text:'何かに夢中になり、自分とその対象との境目がふっと消える瞬間'},
+  {ki:4,ji:1,kanji:'創',text:'何かと一体になって取り組む中で、新しいものが生まれていく感覚'},
+  {ki:4,ji:2,kanji:'恍',text:'何かとの一体感が頂点に達し、言葉にできないほどの高揚に包まれること'},
+  {ki:4,ji:3,kanji:'巡',text:'季節や自然のリズムが巡るたびに、自分もその循環の一部だと感じること'},
+  {ki:4,ji:4,kanji:'愛',text:'自分と誰か、自分と世界が、時が経っても根底で一つであるという感覚'}
 ];
 
 var TYPES={
@@ -931,7 +934,7 @@ var NEXT_EXPANSION={
   '0-0':{next1:{ki:1,ji:0,reason:'自分の快楽を誰かと共有する瞬間、幸福の次元が個から関係へと広がります。一人の体験が二人の体験に変わるとき、幸福の厚みが変わります。',practice:'好きな食事や音楽を、ただ隣にいるために誰か一人と体験してみる。'},next2:{ki:0,ji:1,reason:'今この感覚の喜びを、成長の喜びへ。好きなことをもっとうまくなりたいという欲求が、次の幸福の扉です。',practice:'好きな感覚体験を「うまくなること」を意識して続けてみる（料理・音楽・身体）。'}},
   '0-1':{next1:{ki:0,ji:2,reason:'成長の先には達成がある。前進を続けた自分が、一つの完結を迎えるとき。「できた」という瞬間の重みが、次の幸福の層になります。',practice:'今取り組んでいることに、一つだけ「完成」の基準を設けて、それをやりきる。'},next2:{ki:1,ji:1,reason:'自分の成長を誰かに渡す。与えることで、成長が社会とつながります。',practice:'自分が学んだことや気づいたことを、誰か一人に届けてみる。'}},
   '0-2':{next1:{ki:2,ji:2,reason:'個人の達成から、集団の達成へ。自分がやりきった感覚が、仲間と共に成し遂げた感覚へ広がるとき、幸福の器が大きくなります。',practice:'チームや仲間と共に、何かを一つ完成させる機会を意識して作る。'},next2:{ki:3,ji:2,reason:'達成の喜びの向こうに、知的な発見がある。なぜ自分はそれを成し遂げられたのかを深く問うとき。',practice:'やりきったことを振り返り、そこにある原理や学びを言語化してみる。'}},
-  '0-3':{next1:{ki:1,ji:3,reason:'自分のリズムを保ちながら、関係の安定へ。日常の中に誰かへの感謝が育つとき、繰り返しの幸福に新しい層が加わります。',practice:'毎日のルーティンに、誰かへの感謝や小さなやりとりを一つ組み込む。'},next2:{ki:3,ji:3,reason:'自分のペースの裏に、思想の一貫性がある。大切にしてきた信念を言葉にするとき。',practice:'自分が大切にしてきたことを、一つ文章で書いてみる。誰かに見せなくてよい。'}},
+  '0-3':{next1:{ki:1,ji:3,reason:'自分のリズムを保ちながら、関係の安定へ。日常の中に誰かへの感謝が育つとき、繰り返しの幸福に新しい層が加わります。',practice:'毎日のルーティンに、誰かへの感謝や小さなやりとりを一つ組み込む。'},next2:{ki:3,ji:3,reason:'自分のペースの裏に、思想の一貫性がある。大切にしてきた信念を言葉にするとき。',practice:'毎日の手順を一つ選び、筋道に沿って整え直してみる。'}},
   '0-4':{next1:{ki:2,ji:4,reason:'自分の充足から、社会の調和へ。静かな足るを知る感覚が、社会の場においても開かれるとき。',practice:'自分が「十分だ」と感じる感覚を、誰かと静かに話してみる。'},next2:{ki:1,ji:4,reason:'個の充足から、他者への慈しみへ。満たされた自分から、他者への愛おしさが自然と生まれる体験へ。',practice:'自分の平静な時間の中で、大切な人のことをゆっくり思う時間を持つ。'}},
   '1-0':{next1:{ki:0,ji:0,reason:'他者との接触の感動が、自分自身の感覚へ戻ってくる。外への感度が、内の鮮明さを増してくれます。',practice:'誰かと出会った後に、自分が感じたことを一人で静かに味わう時間を持つ。'},next2:{ki:2,ji:0,reason:'二人の接触から、集団の熱気へ。偶発の出会いが、場の盛り上がりへと広がっていく体験へ。',practice:'いつもより大きな集まりやイベントに参加してみる。'}},
   '1-1':{next1:{ki:2,ji:1,reason:'個人への貢献から、コミュニティの発展へ。誰かを助ける力が、集団を動かす力へと広がるとき。',practice:'一対一の関わりから、グループやチームへの貢献を一つ試みる。'},next2:{ki:4,ji:1,reason:'与えることに没入すると、自他の境界が溶けていく。創造と贈与が一体になる体験へ。',practice:'何かを作りながら、誰かのことを想って作ってみる。'}},
@@ -946,7 +949,7 @@ var NEXT_EXPANSION={
   '3-0':{next1:{ki:0,ji:0,reason:'知的好奇心の弾けるような瞬間から、感覚の喜びへ。遊び心が、身体の快楽へも開かれます。',practice:'面白いと感じたことの後に、そのままカフェや散歩でただ楽しむ時間を続ける。'},next2:{ki:4,ji:0,reason:'好奇心が溢れる瞬間から、没入する瞬間へ。「面白い」が「溶け込む」に変わる体験へ。',practice:'気になったことに、答えを出さずにただ没頭してみる。'}},
   '3-1':{next1:{ki:0,ji:1,reason:'知識の成長から、自己の成長へ。学ぶことが、自分自身の変化と一体になっていく体験へ。',practice:'学んだことが自分の判断や行動にどう現れているかを、一週間観察してみる。'},next2:{ki:2,ji:1,reason:'個人の学びから、コミュニティの発展へ。知識が社会の力になる瞬間を体験してみる。',practice:'学んだことを場を作って誰かと共有してみる。'}},
   '3-2':{next1:{ki:0,ji:2,reason:'知的発見の喜びから、個人の達成感へ。論理の完成が、自分という存在の誇りへ繋がるとき。',practice:'自分の知的発見を、一つ作品・論考・文章として完成させる。'},next2:{ki:2,ji:2,reason:'知的ブレークスルーから、社会的な実りへ。発見を、誰かの役に立てる形に変換する体験へ。',practice:'自分の発見を実社会・実業務・実生活に応用する場を一つ作る。'}},
-  '3-3':{next1:{ki:2,ji:3,reason:'思想の一貫した実践から、役割の誠実な継続へ。原理が、社会での義務と重なっていく体験へ。',practice:'自分が大切にしている原則と、社会での役割が共鳴する部分を言語化してみる。'},next2:{ki:0,ji:3,reason:'哲学の一貫性から、自己のリズムの安定へ。思想が、生活のペースと一致していく体験へ。',practice:'今の生活習慣の中で、自分の思想を最も体現しているものを一つ見つける。'}},
+  '3-3':{next1:{ki:2,ji:3,reason:'思想の一貫した実践から、役割の誠実な継続へ。原理が、社会での義務と重なっていく体験へ。',practice:'自分が大切にしている原則と、社会での役割が共鳴する部分を言語化してみる。'},next2:{ki:0,ji:3,reason:'哲学の一貫性から、自己のリズムの安定へ。思想が、生活のペースと一致していく体験へ。',practice:'整えてきたことの中から、好きな日課にしたいものを一つ選び、自分のペースで楽しんでみる。'}},
   '3-4':{next1:{ki:0,ji:4,reason:'真理への畏敬から、個の静かな充足へ。宇宙の秩序を感じることが、自己の完足へ戻ってくる体験へ。',practice:'自然の中で、宇宙の大きさを感じながら、自分の小ささを静かに楽しむ時間を持つ。'},next2:{ki:4,ji:4,reason:'真理への畏敬から、全との一体感・愛へ。知的な悟りが、感情的な愛として溶けていく体験へ。',practice:'深く理解したことを、ただそこにある美しさとして感じる時間を作る。'}},
   '4-0':{next1:{ki:0,ji:0,reason:'境界が消える瞬間から、感覚の鮮明さへ。自分が消えた後に、感覚がより鮮明に戻ってくる体験へ。',practice:'没入体験の後に、自分の感覚をゆっくりと確認する時間を持つ。'},next2:{ki:2,ji:0,reason:'個の溶解から、集団エネルギーへの溶解へ。一人の没入が、みんなの熱気への参加へ広がります。',practice:'没入を一人で体験した後、同じことを複数の人と体験してみる。'}},
   '4-1':{next1:{ki:1,ji:1,reason:'自他が溶けた創造から、誰かへの贈与へ。創ったものが、関係を生む体験へ。',practice:'作ったものを特定の誰かに届けてみる。反応を受け取ることも、創造の一部として。'},next2:{ki:3,ji:1,reason:'創造の前進から、知の前進へ。何かを生み出す中で、その原理を探求してみる体験へ。',practice:'今作っていることの「なぜ」を、一度立ち止まって問い直してみる。'}},
@@ -957,30 +960,30 @@ var NEXT_EXPANSION={
 
 var CORE_EXP={
   '0-0':'今週、あなたが最も「気持ちいい」と感じる感覚体験を一つ選び、それだけに集中する30分を作る。邪魔を排して、ただそれだけを味わう。',
-  '0-1':'今週、昨日よりほんの少し上手くなった瞬間を一つ見つけ、それを記録する。成長の手応えを、意識的に受け取る。',
+  '0-1':'今週、前よりできるようになったことを一つ見つけ、それを記録する。増えていく手応えを、意識的に受け取る。',
   '0-2':'今取り組んでいることに「完成の基準」を一つ設け、それをやりきる。達成の瞬間を、流さずに受け取る。',
-  '0-3':'今週、自分のリズムが最も整っている時間帯を一つ特定し、その時間を何かに集中して使う。',
+  '0-3':'好きな日課を一つ選び、今週は自分のペースで何度か楽しむ。',
   '0-4':'静かな時間を15分作り、「今、自分はすでに十分だ」という感覚をただ感じる。何もしなくてよい。',
-  '1-0':'今週、新しい人と出会う機会を一つ意識して作るか、既存の知人に声をかけてみる。',
+  '1-0':'今週、いつもの会話を一つ選び、相手の目を見て、ゆっくり話してみる。',
   '1-1':'自分が持っているものを一つ誰かに渡してみる——知識・時間・体験。渡す喜びをただ味わう。',
-  '1-2':'長い時間をかけた関係に感謝の言葉を一つ伝える。「ずっとありがとう」という言葉を。',
+  '1-2':'大切な誰かと迎えた節目を一つ思い出し、その人に感謝の言葉を伝える。',
   '1-3':'毎日やりとりしている誰かとの日常を、今週は意識的に丁寧に行う。',
-  '1-4':'大切な人への愛おしさを、今週一度だけ言葉にして伝えてみる。',
+  '1-4':'離れている大切な人を一人思い浮かべ、短い便りを送ってみる。',
   '2-0':'今週、集まりやイベントに一つ参加してみる。熱気の中に身を置く。',
   '2-1':'自分が属するコミュニティや組織の「前進」に、一つ貢献できることをやってみる。',
-  '2-2':'自分が関わって実現した何かを振り返り、それが生んだ社会的な意味を言語化する。',
-  '2-3':'今週、自分の役割の中で最も大切にしたいことを一つ選び、それを特に丁寧に行う。',
-  '2-4':'自分が属する社会や場の「調和」に、一つ貢献できることを見つけてやってみる。',
-  '3-0':'今週、答えを出すことなく、ただ面白いと感じた問いに15分触れる。',
-  '3-1':'学んでいることの中で最も面白い一点を、誰かに話してみる。',
+  '2-2':'みんなで積み重ねてきたことを一つ選び、実を結んだことを仲間と祝う。',
+  '2-3':'仲間の中の自分の持ち場を一つ選び、今週は特に丁寧に果たす。',
+  '2-4':'自分が属する場で長く続いてきたことを一つ見つけ、次につなぐ手伝いをしてみる。',
+  '3-0':'今週、見事だと思う仕組みや、思いがけないつながりを一つ見つけて、面白がってみる。',
+  '3-1':'料理や道具など、身近なものの仕組みを一つ調べてみる。',
   '3-2':'長年追い求めた問いに対する自分なりの答えを、一つ文章で書いてみる。',
-  '3-3':'自分の思想・哲学を一文で表現する実験をしてみる。',
+  '3-3':'身のまわりの手順を一つ選び、筋道に沿って整え直してみる。',
   '3-4':'自然や宇宙の中で、言葉にならない畏敬を感じる場所に、ただ行ってみる。',
   '4-0':'今週、何かに完全に没入できる環境を意識的に作る。邪魔を排して、ただそこに入る。',
   '4-1':'今作っているものを、今週一つ完成させる。どんな小さなものでもよい。',
   '4-2':'最高の没入体験を意識的に求める機会を一つ設計する。',
   '4-3':'季節の巡りや自然のリズムに、意識的に触れる時間を作る。',
-  '4-4':'自分が「愛」と呼べるものに、今週一度だけ意識的に時間を捧げる。'
+  '4-4':'根底でつながっていると感じる人やものに、今週一度、時間を捧げる。'
 };
 
 var K_SHORT_DESC=['感覚・欲求・内面のペース','生きた関係・縁・つながり','組織・コミュニティ・役割','知識・原理・真理・宇宙の秩序','没入・一体感・境界の溶解'];
@@ -1131,14 +1134,14 @@ var HFRoom=(function(){
 })();
 
 
-var TV=6,G_Q=[{"id": "g0", "t": "現在、あなたはどの程度幸せですか。", "n": 11, "lo": "0 とても不幸", "hi": "10 とても幸せ"}, {"id": "g1", "t": "これまでの人生を全体として見て、どの程度よい人生だと思いますか。", "n": 11, "lo": "0 まったくよくない", "hi": "10 とてもよい"}, {"id": "g2", "t": "同年代の平均的な人と比べて、あなたはどのくらい幸せだと思いますか。", "o": ["かなり<br>不幸", "不幸", "やや<br>不幸", "同じ<br>くらい", "やや<br>幸せ", "幸せ", "かなり<br>幸せ"]}, {"id": "g3", "t": "これまでの人生を全体として見て、不安や心配、苦しさをどの程度感じてきましたか。", "n": 11, "lo": "0 まったく感じない", "hi": "10 とても強く感じる", "cand": 1}],P_Q=[{"id": "k0", "kanji": "自", "t": "自分自身の感覚や暮らし、やりたいことが満たされること"}, {"id": "k1", "kanji": "他", "t": "顔の浮かぶ誰かと通じ合うこと"}, {"id": "k2", "kanji": "共", "t": "自分のチームや組織、地域の一員であること"}, {"id": "k3", "kanji": "理", "t": "ものごとの仕組みや法則、筋道に触れること"}, {"id": "k4", "kanji": "合", "t": "自分と何かの境目がなくなり、一体になること"}, {"id": "j0", "kanji": "瞬", "t": "いま、この場で起きていることの味わい"}, {"id": "j1", "kanji": "進", "t": "前より増えている、進んでいる、できるようになっているという手応え"}, {"id": "j2", "kanji": "頂", "t": "これまでで一番の高みに届くこと"}, {"id": "j3", "kanji": "回", "t": "日々、年ごと、世代ごとにめぐる、同じ営みのくり返し"}, {"id": "j4", "kanji": "久", "t": "いつまでも変わらずに在り続けるもの"}];
+var TV=7,G_Q=[{"id": "g0", "t": "現在、あなたはどの程度幸せですか。", "n": 11, "lo": "0 とても不幸", "hi": "10 とても幸せ"}, {"id": "g1", "t": "これまでの人生を全体として見て、どの程度よい人生だと思いますか。", "n": 11, "lo": "0 まったくよくない", "hi": "10 とてもよい"}, {"id": "g2", "t": "同年代の平均的な人と比べて、あなたはどのくらい幸せだと思いますか。", "o": ["かなり<br>不幸", "不幸", "やや<br>不幸", "同じ<br>くらい", "やや<br>幸せ", "幸せ", "かなり<br>幸せ"]}, {"id": "g3", "t": "これまでの人生を全体として見て、不安や心配、苦しさをどの程度感じてきましたか。", "n": 11, "lo": "0 まったく感じない", "hi": "10 とても強く感じる", "cand": 1}],P_Q=[{"id": "k0", "kanji": "自", "t": "自分自身の心や体、暮らし、やりたいことが満たされること"}, {"id": "k1", "kanji": "他", "t": "顔の浮かぶ誰かと心を通わせ、つながること"}, {"id": "k2", "kanji": "共", "t": "自分が属するチームや共同体の一員として、その営みに関わること"}, {"id": "k3", "kanji": "理", "t": "世界に働く仕組みや法則、ものごとの筋道に触れること"}, {"id": "k4", "kanji": "合", "t": "自分と何かとの境目が薄れ、一つになったように感じること"}, {"id": "j0", "kanji": "瞬", "t": "今この瞬間に起きていることを味わうこと"}, {"id": "j1", "kanji": "進", "t": "前よりも進んでいる、変わっている、広がっていると感じること"}, {"id": "j2", "kanji": "頂", "t": "何かが結実し、一つの頂点を迎えること"}, {"id": "j3", "kanji": "回", "t": "好きな営みや大切な節目が、繰り返し巡ってくること"}, {"id": "j4", "kanji": "久", "t": "時が経っても、大切なものが変わらずにあり続けること"}];
 var LAB5=['まったく<br>感じない','あまり<br>感じない','ある程度<br>感じる','かなり<br>感じる','とても強く<br>感じる'];
 var ext={},pages=[],demo=false,runId='';
 function cid(c){return 'c'+('0'+(c.ki*5+c.ji)).slice(-2);}
 var LS='hf-next-v6';
 function lget(k){try{return JSON.parse(localStorage.getItem(LS+k)||'null');}catch(e){return null;}}
 function lset(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}}
-function keep(){if(!demo)lset('-run',{runId:runId,scores:scores,ext:ext,order:quizPages.map(function(p){return p.map(function(c){return c.ki*5+c.ji;});}),cur:curScreen,name:userName});}
+function keep(){if(!demo)lset('-run',{tv:TV,runId:runId,scores:scores,ext:ext,order:quizPages.map(function(p){return p.map(function(c){return c.ki*5+c.ji;});}),cur:curScreen,name:userName});}
 function mkPages(){pages=[{t:'p',q:P_Q.slice(0,5)},{t:'p',q:P_Q.slice(5)}].concat(quizPages.map(function(p){return {t:'c',q:p};}),[{t:'g',q:G_Q}]);}
 window.addEventListener('DOMContentLoaded',function(){HFRoom.boot();});
 function startQuiz(){
@@ -1148,7 +1151,7 @@ function startQuiz(){
   ext={};initScores();buildQuizPages();mkPages();showScreen('pg-q');renderScreen(0);
 }
 function resumeQuiz(){
-  var r=lget('-run');if(!r)return;demo=_demo=false;runId=r.runId;scores=r.scores;ext=r.ext||{};userName=r.name||'';
+  var r=lget('-run');if(!r||r.tv!==TV)return;demo=_demo=false;runId=r.runId;scores=r.scores;ext=r.ext||{};userName=r.name||'';
   quizPages=r.order.map(function(p){return p.map(function(n){return ALL_CELLS[n];});});mkPages();showScreen('pg-q');renderScreen(Math.min(r.cur||0,pages.length-1));
 }
 function b5(id,s,fn){var h='';for(var i=1;i<=5;i++)h+='<button type="button" class="scale-btn'+(s===i?' v'+i:'')+'" onclick="'+fn+','+i+')">'+LAB5[i-1]+'</button>';return '<div class="scale-wrap" id="sw-'+id+'">'+h+'</div>';}
@@ -1157,7 +1160,7 @@ function renderScreen(idx){
   window.scrollTo(0,0);keep();
   document.getElementById('prog').style.width=(idx/N*100)+'%';
   document.getElementById('q-warn').style.display='none';
-  var lead=pg.t==='g'?'あてはまるものを<wbr>選んでください':(pg.t==='p'?'それぞれから、':'各体験から、')+'<wbr>どのくらい幸福を<wbr>感じるかを選んでください';
+  var lead=pg.t==='g'?'あてはまるものを<wbr>選んでください':(idx===0||(pg.t==='c'&&pages[idx-1].t!=='c')?'<span class="lg">これまでの人生の中から、そんな場面を思い浮かべてみてください。まだ経験したことがなくても、そんな場面を想像してみてください。</span>':'')+'あなたはそこに、<wbr>どのくらい幸福を<wbr>感じるでしょうか';
   var segs='',i;for(i=0;i<N;i++)segs+='<div class="scr-seg'+(i<=idx?' on':'')+'"></div>';
   var from=0,tot=0;for(i=0;i<N;i++){if(i<idx)from+=pages[i].q.length;tot+=pages[i].q.length;}
   var h='';
@@ -1182,7 +1185,7 @@ function renderScreen(idx){
   document.getElementById('btn-done').style.display=idx===N-1?'':'none';
 }
 function toLand(){HFSave.land();landState();}
-function landState(){var r=lget('-run');document.getElementById('t-resume').hidden=!r;}
+function landState(){var r=lget('-run');document.getElementById('t-resume').hidden=!(r&&r.tv===TV);}
 function setExt(id,val){
   ext[id]=val;var b=document.getElementById('sw-'+id).querySelectorAll('.scale-btn'),five=id.charAt(0)!=='g',base=id==='g2'?1:0;
   for(var i=0;i<b.length;i++)b[i].className='scale-btn'+(five?(i+1===val?' v'+val:''):(i+base===val?' on':''));
@@ -1293,7 +1296,7 @@ function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r)
     else{scene(o.s,o.d,0,0,s,Math.max(0,o.t),o.pid);more=o.t<END}
     g.globalAlpha=1;g.globalCompositeOperation='source-over';return more}
   const VIEWS=[['m','白黒'],['c','カラー'],['t','文字'],['d','動く文字']],KW=['自分','関係','社会','原理','一体'],JW=['刹那','前進','達成','循環','永続'],ANS=['まったく感じない','あまり感じない','ある程度感じる','かなり感じる','とても強く感じる'];
-  const CTXT=["好きな食事、音楽、香り——今この瞬間の感覚が鮮明に満ちているとき", "昨日できなかったことが今日できる。自分の能力が確かに伸びていると実感するとき", "自分が本当にやりたいことをやりきった。その達成感と誇りの瞬間", "自分のペースとリズムで、安定して生きていられるとき", "これで十分だ、という静かな充足。欲しいものはすでにここにある", "誰かとの偶然の出会い、目が合う瞬間——関係の生きた始まり", "自分の言葉や行動が、誰かの力になっていると感じるとき", "長い時間をかけた関係が深く実った瞬間。信頼が完成した感覚", "大切な人との変わらない日常のやりとり。繰り返すことで積み上がる絆", "特定の誰かを超えた、人というものへの深い愛おしさ", "祭り、試合、集会——集団の熱気の中で自分も燃えているとき", "自分が属する組織やコミュニティが前に進んでいると感じるとき", "自分が関わった社会的な取り組みが、実を結んだとき", "自分の役割をきちんと果たせている。義務を誠実に続けていられるとき", "社会の中に自分の居場所がある。長く続く秩序と調和の中にいる感覚", "面白い問いに突然出会ったとき。知的好奇心が弾けるような瞬間", "知識が積み上がり、世界の見え方が変わっていく実感があるとき", "長年追い求めた答えが突然つながった瞬間。知的発見の喜び", "自分の思想や哲学を、一貫して実践し続けていられるとき", "宇宙や生命の秩序の大きさに静かに圧倒されるとき。真理への畏敬", "何かに完全に没入して、自分という境界が消えていくとき", "自分と何かが一体になって、新しいものが生まれていく感覚", "これ以上ない高揚と一体感。恍惚の頂点に達した瞬間", "季節、伝統、祈り——繰り返される大きなリズムの中に溶け込むとき", "自分と誰か、自分と世界が、深く永続的につながっているという感覚"];
+  const CTXT=["好きなものを味わい、心や体が心地よく満たされるひととき", "自分にできることや持っているものが増えていく手応え", "自分なりに目指してきたことをやり切り、一つの高みにたどり着くこと", "好きな日課や習慣を、自分のペースで繰り返し楽しめること", "自分自身や自分の暮らしを、これで十分だと思っていられること", "ふとした会話や眼差しで、誰かと心が通じ合う瞬間", "自分が関わることで、誰かが元気になったり、成長したりしていくこと", "大切な誰かとの関係が、一つの節目を迎え、深い結びつきに至ること", "挨拶や食事、気遣いを繰り返し重ねる中に、ありがたさを感じること", "離れていても、年月が過ぎても、大切な人への思いやつながりが続いていること", "仲間と同じ場に集い、盛り上がりや喜びを分かち合うひととき", "自分が一員であるチームや地域が、良くなっていくこと", "みんなで積み重ねてきたことが、一つの成果として実を結ぶこと", "仲間の中に自分の持ち場があり、日々や節目ごとにその役割を果たせること", "人が入れ替わり、時が経っても、自分が属する場や共同体があり続けること", "思いがけないつながりや見事な仕組み、偶然の妙に触れ、心が躍る瞬間", "以前は分からなかったものごとの仕組みが、見えるようになっていくこと", "追い求めてきた問いが解け、理解が一つの高みに達すること", "ものごとの筋道や原則に沿って、営みを何度も整えていけること", "時代や場所が変わっても通じる、変わらない法則や原理があると感じること", "何かに夢中になり、自分とその対象との境目がふっと消える瞬間", "何かと一体になって取り組む中で、新しいものが生まれていく感覚", "何かとの一体感が頂点に達し、言葉にできないほどの高揚に包まれること", "季節や自然のリズムが巡るたびに、自分もその循環の一部だと感じること", "自分と誰か、自分と世界が、時が経っても根底で一つであるという感覚"];
   function tabs(box,get,set){VIEWS.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v[1];b.onclick=()=>{set(v[0]);sync()};box.append(b)});const sync=()=>[...box.children].forEach((b,i)=>{if(i<4)b.setAttribute('aria-pressed',VIEWS[i][0]===get())});sync();return sync}
   function tile(d,x0,y0,s,t,pid){const relay=O.link=='relay',cellM=view=='wall'&&O.wall=='none'?'none':O.cell;CUR=s<40?SPS:SP;
   for(let k=0;k<5;k++){const row=4-POS[k],cy=y0+(row+.5)*s,hk=((-POS[k]*.07)%1+1)%1; /* 行は下（自）から上（理）へ順に始まる。左下から右上へ */
@@ -1402,7 +1405,7 @@ var PSH={"日本": [[46, 9, 16, 10, 12, 25], [16, 16, 30, 20, 10, 25]], "米国"
 /* 新しいタイプ（試作 2026-12-24 第2版）：広がり × いちばん強い関係相 × いちばん強い時間相。s＝25値（自他共理合×瞬進頂回久、1〜5点）
    dk・dj＝十の相を直接たずねた1問ずつの答え（あれば）。先頭が同点のときだけ使う。それでも同点なら二つまで並べ、三つ以上なら「そろい」 */
 var PT=(function(){
-var BR=[['芽福',0,0,'これから強く灯る場所が、いちばん多く残っている地図です。'],['鋭福',1,5,'幸福を強く感じる場所がはっきりしぼられた、焦点の鋭い地図です。'],['中福',6,12,'幸福を強く感じる場所がいくつかあり、そこから広がりはじめています。'],['広福',13,20,'幸福を強く感じる場所が、地図の半分以上に広がっています。'],['全福',21,25,'地図のほとんど全体で、幸福を強く感じています。']],
+var BR=[['芽福',0,0,'これから強く灯る場所が、いちばん多く残っている地図です。'],['鋭福',1,5,'幸福を強く感じる場所がはっきりしぼられた、焦点の鋭い地図です。'],['伸福',6,12,'幸福を強く感じる場所がいくつかあり、そこから広がりはじめています。'],['広福',13,20,'幸福を強く感じる場所が、地図の半分以上に広がっています。'],['全福',21,25,'地図のほとんど全体で、幸福を強く感じています。']],
 KN='自他共理合',JN='瞬進頂回久',KW=['自分','関係','社会','原理','一体'],JW=['刹那','前進','達成','循環','永続'];
 function top(a,d){var m=Math.max.apply(null,a),L=[0,1,2,3,4].filter(function(i){return a[i]>m-1e-9});if(L.length>1&&d){var q=Math.max.apply(null,L.map(function(i){return d[i]}));L=L.filter(function(i){return d[i]===q})}return L}
 function of(s,dk,dj){var R=[0,1,2,3,4],ka=R.map(function(k){return R.reduce(function(a,j){return a+s[k*5+j]},0)/5}),ja=R.map(function(j){return R.reduce(function(a,k){return a+s[k*5+j]},0)/5}),n=s.filter(function(v){return v>=4}).length,b=n<1?0:n<6?1:n<13?2:n<21?3:4,K=top(ka,dk),J=top(ja,dj);return {n:n,b:b,k:K.length<3?K:[],j:J.length<3?J:[],ka:ka,ja:ja}}
@@ -1433,14 +1436,24 @@ return {T:T,M:M,X:X,duo:duo,of:of,by:by,svg:svg,rows:rows,near:function(t){retur
 function _xt(p){var a=[];for(var i=0;i<5;i++){var v=ext[p+i];if(!v)return null;a.push(v);}return a;}
 function _ty(){return PT.of([].concat.apply([],scores),_xt('k'),_xt('j'));}
 function _big(a,W,S,c){return a.length?a.map(function(i){return '<span class="pt-c"'+(c?' style="color:rgb('+PCOL[i]+')"':'')+'>'+S[i]+'<small>'+W[i]+'</small></span>'}).join(''):'<span class="pt-c pt-e">そろい</span>';}
+/* 近くと遠くの分布：左下のすみからの段数（0〜8）ごとに、幸福の強さをなめらかにつないだ波。高さは本人の平均からの差で描く */
+function _wave(side){
+  var pos=[0,2,3,4,1],sum=0,k,j;for(k=0;k<5;k++)for(j=0;j<5;j++)sum+=scores[k][j];var m=sum/25;
+  function at(x){var a=0,b=0;for(var k=0;k<5;k++)for(var j=0;j<5;j++){var d=pos[k]+j-x,g=Math.exp(-d*d/1.28);a+=g*scores[k][j];b+=g;}return a/b-m;}
+  function avg(p,q){var a=0,n=0;for(var k=0;k<5;k++)for(var j=0;j<5;j++){var d=pos[k]+j;if(d>=p&&d<=q){a+=scores[k][j];n++;}}return a/n;}
+  var P='',N=64;for(var i=0;i<=N;i++){var v=Math.tanh(at(i/N*8)/1.2);P+=(i?'L':'M')+(i/N*320).toFixed(1)+' '+(57-v*52).toFixed(1);}
+  var lo=avg(0,2),mid=avg(3,5),hi=avg(6,8),e=(lo+hi)/2;
+  return {text:side===0?'自分や身近な人の、いまに近いところへ灯りが寄っています。':side===2?'社会や原理の、長く続くところへ灯りが寄っています。':mid-e>=.5?'近くと遠くのあいだに、灯りが集まっています。':e-mid>=.5?'近くと遠くの両方に灯りがあり、あいだは静かです。':'近くから遠くまで、同じくらい灯りがあります。',
+    svg:'<svg class="wv" viewBox="0 0 320 112" preserveAspectRatio="none" aria-hidden="true"><path d="'+P+'L320 112L0 112Z" fill="#3b3a37"/><path d="'+P+'" fill="none" stroke="#f3f0e6" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'};
+}
 function buildProfile(){
   var q=_ty(),ka=q.ka,ja=q.ja,K='',J='',one=q.k.length===1&&q.j.length===1;
   function row(l,x,v,d,c){return '<div class="pr'+(d?' dom':'')+'" style="--c:'+c+'"><b>'+l+'</b><span>'+x+'</span><i><u style="width:'+Math.round((v-1)/4*100)+'%"></u></i><em>'+v.toFixed(1)+'</em></div>';}
   KL_ORDER.forEach(function(k){K+=row(KL[k],K_SHORT_DESC[k],ka[k],q.k.indexOf(k)>=0,PCOL[k]);});for(var j=0;j<5;j++)J+=row(JL[j],J_SHORT_DESC[j],ja[j],q.j.indexOf(j)>=0,'233,230,220');
   var ks=q.k.map(function(k){return K_SHORT_DESC[k]}).join('、'),js=q.j.map(function(j){return J_SHORT_DESC[j]}).join('、');
-  var tr=TR.of([].concat.apply([],scores)),tx=TR.X[tr.t];
-  document.getElementById('profile-block').innerHTML='<div class="type-block"><div class="tr-h"><div>'+TR.svg(TR.M[tr.t])+'</div><div><h3>'+tx[0]+'</h3><span>'+(TR.by(tr)?'<b>'+TR.by(tr)+'</b><br>':'')+tx[1]+'</span></div></div><p class="pt-l">'+tx[2]+tx[3]+'</p>'+TR.duo(tx)+'<div id="more-t"></div>'
-    +'<h4 class="tr-t">近くと遠く</h4><div class="nf"><span>近く</span><i><u style="left:'+Math.max(4,Math.min(96,50+tr.tilt*125))+'%"></u></i><span>遠く</span></div><p class="pt-l">'+['自分や身近な人の、いまに近いところへ灯りが寄っています。','近いところと遠いところに、同じくらい灯りがあります。','社会や原理の、長く続くところへ灯りが寄っています。'][TR.near(tr.tilt)]+'</p>'
+  var tr=TR.of([].concat.apply([],scores)),tx=TR.X[tr.t],w=_wave(TR.near(tr.tilt));
+  document.getElementById('profile-block').innerHTML='<div class="type-block"><div class="tr-h"><div>'+TR.svg(TR.M[tr.t])+'</div><div><h3'+(tx[0].length>4?' class="lg5"':'')+'>'+tx[0]+'</h3><span>'+(TR.by(tr)?'<b>'+TR.by(tr)+'</b><br>':'')+tx[1]+'</span></div></div><p class="pt-l">'+tx[2]+tx[3]+'</p>'+TR.duo(tx)+'<h4 class="tr-g">「'+tx[0]+'」をひろげるなら</h4><p class="pt-l">'+tx[5]+'</p><div id="more-t"></div>'
+    +'<h4 class="tr-t">近くと遠く</h4>'+w.svg+'<div class="wv-l" aria-hidden="true"><span>近く<small>自分・いま</small></span><span>遠く<small>原理・永続</small></span></div><p class="pt-l">'+w.text+'</p>'
     +'<h4 class="tr-t">広がり</h4><p class="nt-m">'+PT.BR.map(function(b,i){return '<span'+(i===q.b?' class="on" aria-current="true"':'')+'>'+b[0]+'</span>'}).join('')+'</p><p class="pt-l">'+(q.n?'25マスのうち'+q.n+'マスで、幸福を強く感じています。':'')+PT.BR[q.b][3]+'</p>'
     +'<h4 class="tr-t">いちばん強い相</h4><p class="pt-l"><strong>'+PT.name(q)+'</strong>。'+(ks?ks+'に根ざし、':'五つの関係相が、ほぼ同じ強さで、')+(js?js+'で灯ります。':'どの時間相でも同じように灯ります。')+'</p></div>'
     +'<div class="profile-block"><span class="profile-block-title">関係相 — どこに根ざすか</span>'+K+'<div id="more-k"></div></div><div class="profile-block"><span class="profile-block-title">時間相 — いつ開くか</span>'+J+'<div id="more-j"></div></div>';
@@ -1452,10 +1465,10 @@ function typePic(n){var o=[3,2,1,4,0],h='';for(var r=0;r<5;r++)for(var j=0;j<5;j
 function _acc(h,x){return x?'<details class="pt-d"><summary>'+h+'</summary><div>'+x+'</div></details>':'';}
 function buildTypeBlock(typeNum){
   /* 上の三つの欄（地形・関係相・時間相）それぞれの中に「さらに詳しく」を置く。別の枠にまとめない */
-  var q=_ty(),me=TR.of([].concat.apply([],scores)).t,tx=TR.X[me];
-  function more(id,x){document.getElementById(id).innerHTML=_acc('さらに詳しく',x);}
+  var q=_ty(),me=TR.of([].concat.apply([],scores)).t;
+  function more(id,x,h){document.getElementById(id).innerHTML=_acc(h||'さらに詳しく',x);}
   /* 11の地形は自分の結果のあとの参考。答える前に見せると答えが引っぱられるため、入口には出さない */
-  more('more-t',_sub('「'+tx[0]+'」をひろげるなら',tx[5])+'<h4>11の地形</h4>'+TR.X.map(function(x,i){return '<details class="ta"><summary>'+TR.svg(TR.M[i])+'<span><b>'+x[0]+(i===me?'<em>'+(isViewingOther?'この人':'あなた')+'</em>':'')+'</b>'+x[1]+'</span></summary><div><p class="hyp-para">'+x[2]+x[3]+'</p>'+TR.duo(x)+'</div></details>';}).join(''));
+  more('more-t',TR.X.map(function(x,i){return '<details class="ta"><summary>'+TR.svg(TR.M[i])+'<span><b>'+x[0]+(i===me?'<em>'+(isViewingOther?'この人':'あなた')+'</em>':'')+'</b>'+x[1]+'</span></summary><div><p class="hyp-para">'+x[2]+x[3]+'</p>'+TR.duo(x)+'</div></details>';}).join(''),'他の地形も見る');
   more('more-k',q.k.map(function(k){var y=K_HYP[k];return _sub('「'+KL[k]+'」に根ざす人',y.background)+_sub('強み',y.strength)+_sub('気をつけたいこと',y.cost)+_sub('ひろげるなら',y.next)+_sub('思想',PT.KP[k][0])+_sub('キャラクター',PT.KP[k][1]);}).join(''));
   more('more-j',q.j.map(function(j){var y=J_HYP[j];return _sub('「'+JL[j]+'」で灯る人',y.desc+J_FEAT[j][0])+_sub('強み',J_FEAT[j][1])+_sub('気をつけたいこと',y.trade)+_sub('思想',PT.JP[j][0])+_sub('キャラクター',PT.JP[j][1]);}).join(''));
   return;
@@ -1490,10 +1503,32 @@ function _hints(c){
   U.sort(function(a,b){return (b.x?1:0)-(a.x?1:0)||a.d-b.d||b.up-a.up||b.s-a.s;});
   return [U[0],far];
 }
-/* 強いマスから弱いマスへの橋渡しの文（NEXT_EXPANSION の50本）。まず今から、なければほかの強いマスから探す */
+/* 拡張の出発点は、同じ列（時間相）か同じ行（関係相）にある強いマス。跳躍の出発点は、いつもコア */
+var CW=[['好きなものを味わって満たされる','できることや持っているものが増えていく','目指してきたことをやり切る','好きな日課をくり返し楽しむ','自分の暮らしを、これで十分だと思っていられる'],['ふとした会話で心が通じ合う','誰かが元気になり、成長していく','大切な誰かと深く結びつく','挨拶や食事を重ねる','離れていても大切な人とつながっている'],['仲間と喜びを分かち合う','チームや地域が良くなっていく','みんなの積み重ねが実を結ぶ','仲間の中に自分の持ち場がある','自分の属する場があり続ける'],['見事な仕組みや偶然の妙に心が躍る','ものごとの仕組みが見えてくる','追い求めてきた問いが解ける','筋道に沿って営みを整えていく','変わらない法則や原理に触れる'],['夢中になって境目が消える','一体になって新しいものを生み出す','一体感が頂点に達する','季節や自然の循環の一部になる','自分と世界が、根底で一つだと感じる']],
+  CJ=['その場に価値が宿るところ。','変化そのものに価値が宿るところ。','実を結ぶことに価値が宿るところ。','くり返し訪れることに価値が宿るところ。','変わらないことに価値が宿るところ。'],
+  CK=['自分自身の充足であるところ。','大切な誰かとのあいだにあるところ。','自分が属する場のなかにあるところ。','個人を超えた仕組みや原理に触れるところ。','境目が消えて、一つになるところ。'],
+  JIN=['その場で','変わっていくなかで','実を結ぶところで','くり返し訪れるなかで','変わらずあり続けるなかで'],
+  KIN=['自分自身のなかで','大切な誰かとのあいだで','自分が属する場のなかで','仕組みや原理に触れて','何かと一つになって'],
+  JWAY=['先のことを置いて、いまこの場だけを味わってみる。','前と変わったところを、一つ見つけてみる。','一つに決めて、最後までやり切ってみる。','日を決めて、くり返し楽しんでみる。','ずっと変わらずにあるものに、目を向けてみる。'],
+  KWAY=['自分ひとりの暮らしのなかで、味わってみる。','大切な人を一人決めて、その人とのあいだで試してみる。','自分のいる場に持ちこんで、みんなと分かち合ってみる。','なぜそうなるのかと、仕組みや法則をたどってみる。','うまくやろうとする力を抜いて、まるごと浸ってみる。'];
+/* 拡張＝同じところ→違うところ→そこで。跳躍＝違うところ→越え方（二つの軸がどちらも違うときは、あいだのマスを足場にして一つずつ越える） */
+function _advice(a,z,jump){
+  var ch=function(k,j){return CELL_K[k+'-'+j];},q=function(k,j){return '「'+ch(k,j)+'」';},A=q(a.ki,a.ji),Z=q(z.ki,z.ji),row=a.ki===z.ki,col=a.ji===z.ji,R=[],way,P=[[a.ki,a.ji]];
+  if(!jump&&(row||col)){R.push(['同じ',row?CK[z.ki]:CJ[z.ji]]);R.push(['違い',A+'は'+(row?JIN[a.ji]:KIN[a.ki])+'、'+Z+'は'+(row?JIN[z.ji]:KIN[z.ki])+'灯ります。']);R.push(['そこで',row?JWAY[z.ji]:KWAY[z.ki]]);}
+  else{
+    R.push(['違い',A+'は、'+CW[a.ki][a.ji]+'幸福。'+Z+'は、'+CW[z.ki][z.ji]+'幸福。'+(row?'時間のあり方':col?'関わる相手':'関わる相手も、時間のあり方も')+(row||col?'が、大きく変わります。':'変わります。')]);
+    if(row||col)way=row?JWAY[z.ji]:KWAY[z.ki];
+    else{var u=scores[z.ki][a.ji]>scores[a.ki][z.ji],m=u?[z.ki,a.ji]:[a.ki,z.ji];P.push(m);way='あいだにある'+q(m[0],m[1])+'を足場に。<br>まず、'+(u?KWAY[z.ki]:JWAY[z.ji])+'<br>次に、'+(u?JWAY[z.ji]:KWAY[z.ki]);}
+    R.push(['越え方',way]);
+  }
+  P.push([z.ki,z.ji]);
+  return '<div class="ne"><div class="nr" role="img" aria-label="'+P.map(function(p){return ch(p[0],p[1]);}).join('から')+'へ">'+P.map(function(p){return '<i style="--k:'+PCOL[p[0]]+'">'+ch(p[0],p[1])+'</i>';}).join('<s></s>')+'</div><dl class="na">'+R.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>';}).join('')+'</dl></div>';
+}
 function _bridge(z,c,mx){
-  var best=null;for(var key in NEXT_EXPANSION){var q=key.split('-'),k=+q[0],j=+q[1],e=NEXT_EXPANSION[key],s=scores[k][j];if(s<Math.min(4,mx)||s<=scores[z.ki][z.ji])continue;
-    [e.next1,e.next2].forEach(function(x){if(x.ki!==z.ki||x.ji!==z.ji)return;var v=(k===c.ki&&j===c.ji?100:0)+s;if(!best||v>best.v)best={v:v,ki:k,ji:j,reason:x.reason,practice:x.practice};});}
+  var pos=[0,2,3,4,1],best=null;
+  for(var k=0;k<5;k++)for(var j=0;j<5;j++){var s=scores[k][j];if((k===z.ki)===(j===z.ji)||s<Math.min(4,mx)||s<=scores[z.ki][z.ji])continue;
+    var e=NEXT_EXPANSION[k+'-'+j],x=[e.next1,e.next2].filter(function(n){return n.ki===z.ki&&n.ji===z.ji;})[0],v=(k===c.ki&&j===c.ji?100:0)+(x?10:0)+s-(Math.abs(pos[k]-pos[z.ki])+Math.abs(j-z.ji))*.5;
+    if(!best||v>best.v)best={v:v,ki:k,ji:j,practice:x&&x.practice};}
   return best;
 }
 function buildNextHappiness(keep){
@@ -1507,8 +1542,8 @@ function buildNextHappiness(keep){
     m+=can?'<button type="button" data-c="'+k+'-'+j+'" data-pulse="コアを選ぶ" class="'+(n?'mk':'')+'" aria-pressed="'+(n===W)+'" aria-label="'+ch+(n?' '+n:'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</button>':'<span class="'+(n?'mk':'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</span>';}}
   m+='<b></b>'+JL.map(function(x){return '<b class="tj">'+x+'</b>';}).join('');
   [['拡張',h[0],WC+'「'+CELL_K[c.ki+'-'+c.ji]+'」に近い'],['跳躍',h[1],WC+'「'+CELL_K[c.ki+'-'+c.ji]+'」から離れた、暗いマス']].forEach(function(a){var k=a[1];
-    var g=_bridge(k,c,mx),ck=CELL_K[k.ki+'-'+k.ji];
-    cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><i class="mid">'+ck+'</i><b>'+CELL_NAMES[k.ki][k.ji]+'<small><em>'+a[0]+'</em>'+a[2]+'</small></b></div><p>'+_txt(k)+'</p>'+(g?'<div class="ne"><strong>あなたの「'+CELL_K[g.ki+'-'+g.ji]+'」から「'+ck+'」へ</strong>'+g.reason+'</div>':'')+'<div class="ne"><strong>今週の小さな実験</strong>'+(g?g.practice:CORE_EXP[k.ki+'-'+k.ji])+'</div></div>';});
+    var jump=a[0]==='跳躍',g=jump?c:_bridge(k,c,mx)||c,ck=CELL_K[k.ki+'-'+k.ji];
+    cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><i class="mid">'+ck+'</i><b>'+CELL_NAMES[k.ki][k.ji]+'<small><em>'+a[0]+'</em>'+a[2]+'</small></b></div><p>'+_txt(k)+'</p>'+_advice(g,k,jump)+'<div class="ne"><strong>今週の小さな実験</strong>'+(!jump&&g.practice||CORE_EXP[k.ki+'-'+k.ji])+'</div></div>';});
   var box=document.getElementById('next-happiness-block');
   box.innerHTML=p+'<div class="nm" role="group" aria-label="地図の上での、コア・拡張・跳躍の位置">'+m+'</div><p class="nc">'+(sure?(_nowPicked?'あなたが選んだコアです。押せば選び直せます':'いちばん強く、縦と横の並びも強いマスです。押せば選び直せます'):ties===25?'どのマスも同じ強さです。いちばんしっくりくる字を押してください':'同じ強さのマスが'+ties+'つあります。いちばんしっくりくる字を押してください')+'</p>'+cards;
   [].forEach.call(box.querySelectorAll('.nm button'),function(b){b.onclick=function(){var q=b.dataset.c.split('-');_now={ki:+q[0],ji:+q[1]};_nowPicked=true;buildNextHappiness(true);var z=box.querySelector('[data-c="'+b.dataset.c+'"]');if(z)z.focus({preventScroll:true});};});
@@ -1523,7 +1558,7 @@ function sendResults(typeNum){
     for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)s.push(scores[ki][ji]);
     var sig=s.join("-");
     /* 追加設問：k＝関係相5、j＝時間相5（各1〜5）、g＝現在0〜10・人生0〜10・相対1〜7・不安0〜10（無回答は x） */
-    var g=function(p,n){var o=[];for(var i=0;i<n;i++)o.push(ext[p+i]===undefined?"x":ext[p+i]);return o;},xs=" N6 k"+g("k",5).join("")+" j"+g("j",5).join("")+" g"+g("g",4).join(",");
+    var g=function(p,n){var o=[];for(var i=0;i<n;i++)o.push(ext[p+i]===undefined?"x":ext[p+i]);return o;},xs=" N6 q"+TV+" k"+g("k",5).join("")+" j"+g("j",5).join("")+" g"+g("g",4).join(",");
     try{
       // 本人の端末（?me=1 を一度開いた端末）の結果は送らない
       if(localStorage.getItem('pulse_me')==='1'||localStorage.getItem('pulse_off')==='1')return;
