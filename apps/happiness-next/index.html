@@ -97,6 +97,8 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 .vg{display:grid;grid-template-columns:16px 42px minmax(0,1fr);gap:6px;margin:16px 0 0}
 .ay,.ax{display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Hiragino Sans','Noto Sans JP',sans-serif;font-size:12px;letter-spacing:.14em;color:#d6d3c9;white-space:nowrap}.ay{writing-mode:vertical-rl}.ax{grid-column:3;margin-top:4px}
 .ay::before,.ax::after{content:'';flex:1;background:#6e6c66}.ay::after,.ax::before{content:'';flex:1;background:#6e6c66}.ay::before,.ay::after{width:1px}.ax::before,.ax::after{height:1px}
+.ay b,.ax b{font-weight:500;letter-spacing:.04em;color:#f3f0e6}.ay b:first-child,.ax b:first-child{order:-1}.ay b:last-child,.ax b:last-child{order:1}
+.mx{margin:18px 0 0;font-size:clamp(14px,1.8vw,15px);line-height:1.85;color:#d6d3c9;text-wrap:pretty}.mx p{margin:0 0 10px}
 .ay i,.ax i{font-style:normal;font-size:9px;line-height:1;margin:-8px;color:#a5a29a}.ay i{order:-1}.ax i{order:3}
 .vy{display:grid;grid-template-rows:repeat(5,1fr)}.vx{grid-column:3;display:grid;grid-template-columns:repeat(5,1fr)}
 .vy span,.vx span{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:17px;line-height:1.25;color:#e6e3da}.vy small,.vx small{font-family:'Hiragino Sans','Noto Sans JP',sans-serif;font-size:11px;color:#b5b2a8;white-space:nowrap}
@@ -108,7 +110,7 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 .pp b{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:22px;line-height:1.2;margin-right:8px}.pp small{display:block;margin-top:6px;font-size:13px;font-weight:600;color:#14151a}
 .vd{min-height:84px;font-size:14px;line-height:1.75;color:#ddd;margin:14px 0 0}.vd b{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:20px;font-weight:700;margin-right:8px;color:#fff}.vd small{font-size:12px;color:#b5b2a8}
 .vt button:focus-visible,.vh button:focus-visible{outline:2px solid #9cf;outline-offset:-2px}
-#pg-res .vg{margin:64px 0 0}.duo{display:grid;grid-template-columns:2.4em 1fr;gap:8px 10px;margin:12px 0 0;font-size:14px;line-height:1.75;color:#cfcbc0}.duo dt{color:#a9a59b}.duo dd{margin:0}.duo b{color:#f3f0e6;font-weight:600}
+#pg-res .vg{margin:40px 0 56px}.duo{display:grid;grid-template-columns:2.4em 1fr;gap:8px 10px;margin:12px 0 0;font-size:14px;line-height:1.75;color:#cfcbc0}.duo dt{color:#a9a59b}.duo dd{margin:0}.duo b{color:#f3f0e6;font-weight:600}
 .tm{display:block;width:100%;height:auto;border-radius:6px}.tm text{font:600 9.5px "Hiragino Mincho ProN","Noto Serif JP",serif;text-anchor:middle}
 .nf{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;margin:6px 0 4px}.nf i{position:relative;height:4px;border-radius:2px;background:#44444c}.nf i:before{content:"";position:absolute;left:50%;top:-4px;width:1px;height:12px;background:#8a8a92}.nf u{position:absolute;top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#f3f0e6}.tr-h{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin:4px 0 18px}.tr-h h3{font:700 clamp(30px,8.4vw,38px)/1.3 'Shippori Mincho','Hiragino Mincho ProN',serif;color:#f3f0e6;margin:0}.tr-h span{font-size:14px;color:#cfcbc0}.tr-t{font-size:14px;font-weight:600;color:#e9e6dc;margin:26px 0 8px;padding-top:20px;border-top:1px solid #333}.nf{color:#cfcbc0}.nf+.pt-l{margin-top:12px}.pt-h{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 18px;font-family:'Shippori Mincho','Hiragino Mincho ProN',serif}.pt-h>i{font-style:normal;font-size:22px;color:#a9a59b}.pt-c{font-size:58px;font-weight:700;line-height:1.1;text-align:center;color:#f3f0e6}.pt-c small{display:block;font:500 13px/1.6 sans-serif;color:#cfcbc0;margin-top:4px}.pt-e{font-size:28px}.pt-l{font-size:15px;line-height:1.9;color:#cfcbc0;margin:0 0 18px}.pt-l strong{color:#f3f0e6;font-weight:600}
 .nt-m{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 12px}.nt-m span{text-align:center;padding:5px 0;border:1px solid #44444a;border-radius:6px;font-size:14px;color:#a9a59b}.nt-m .on{background:#f3f0e6;color:#14151a;border-color:#f3f0e6;font-weight:600}
@@ -669,8 +671,8 @@ a{color:inherit!important}
 <div id="pg-res" class="scr">
   <div class="wrap">
     <h2 class="res-h" id="res-h" style="margin-bottom:0">あなたの幸福地図</h2>
-    <div class="vg"><div class="ay"><i aria-hidden="true">▲</i>関係相</div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax">時間相<i aria-hidden="true">▶</i></div></div>
-    <p class="vk">パネルが明るいほど、強く感じています</p>
+    <div class="mx"><p>縦軸は、何との関わりに幸福を感じるか。<br>横軸は、どのような時間のあり方に幸福を感じるか。</p><p>左下には自分自身の今この瞬間の幸福があり、右上には時を超えて変わらない原理に触れる幸福があります。右上ほど優れている、という意味ではありません。</p><p>明るいマスほど、<span id="mx-w">あなた</span>が強く幸福を感じる領域です。</p></div>
+    <div class="vg"><div class="ay"><b>世界の原理</b>関係相<b>自分自身</b></div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax"><b>今この瞬間</b>時間相<b>時を超えて</b></div></div>
     <div class="hf-room" id="room-top" hidden></div>
     <div id="summary-block" style="margin-top:20px"></div>
     <div class="tabs" id="tabs" role="tablist" aria-label="結果の内容"><button type="button" role="tab" id="tab-read" aria-controls="ch-read">読み解く</button><button type="button" role="tab" id="tab-next" aria-controls="ch-next">拡張へのヒント</button><button type="button" role="tab" id="tab-share" aria-controls="ch-share">共有する</button><button type="button" role="tab" id="tab-more" aria-controls="ch-more">もっと知る</button></div>
@@ -1594,9 +1596,9 @@ function showResults(){
   // 他者閲覧モード：タイトルを変える
   if(isViewingOther){
     var dispName=userName?userName+'さん':'この人';
-    document.getElementById('res-h').textContent=dispName+'の幸福地図';
+    document.getElementById('res-h').textContent=dispName+'の幸福地図';document.getElementById('mx-w').textContent=dispName;
   }else{
-    document.getElementById('res-h').textContent=(userName?userName+'さん':'あなた')+'の幸福地図';
+    document.getElementById('res-h').textContent=(userName?userName+'さん':'あなた')+'の幸福地図';document.getElementById('mx-w').textContent='あなた';
   }
 
   document.getElementById('sec-weight').textContent='地形のタイプ';
