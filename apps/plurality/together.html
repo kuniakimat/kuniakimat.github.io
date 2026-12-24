@@ -365,8 +365,8 @@ function draw(c,s,w){const d=Math.min(3,window.devicePixelRatio||1),k=w*d/184,x=
 /* 自分の一着：この端末でのせた結果か、この端末に残っている結果と、点数も名前も同じ人 */
 function mine(){const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},L=[],j=ROOM&&(get('hf-joined')||{})[ROOM];if(j&&j.i){const h=D.p.find(p=>p.i===j.i);if(h)return h}if(j&&j.s)L.push([String(j.s).replace(/[^1-5]/g,''),j.n||'']);else{const l=get('hf-results');if(Array.isArray(l))l.forEach(q=>{if(q&&Array.isArray(q.s))L.push([q.s.join(''),q.name||''])})}
   for(const [v,n] of L){const e=D.p.filter(p=>p.s.join('')===v);const h=e.find(p=>p.o===n)||(e.length===1?e[0]:null);if(h)return h}return null}
-let on=false,W0=0,K='band';try{if(localStorage.getItem('hf-tee')==='map')K='map'}catch(e){}
-const ks=[...document.querySelectorAll('#tee-k button')],mark=()=>ks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));ks.forEach(b=>b.onclick=()=>{K=b.dataset.k;mark();try{localStorage.setItem('hf-tee',K)}catch(e){}run()});mark();
+let on=false,W0=0,K='band'; /* いつもボーダー（五色の縞）で開く。前に選んだ柄は覚えない */
+const ks=[...document.querySelectorAll('#tee-k button')],mark=()=>ks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));ks.forEach(b=>b.onclick=()=>{K=b.dataset.k;mark();run()});mark();
 function run(){if(!on)return;const P=D.p,n=P.length,box=$('tee');box.textContent='';if(!n)return;const w=Math.min(1080,innerWidth-28);let c=Math.min(n,innerWidth<600?(n===3?3:n<=4?2:n<=9?3:4):Math.max(3,Math.min(8,Math.round(Math.sqrt(n*1.6)))));if(c>3&&n>c&&n%c===1)c--;const z=Math.min(c<=3?190:150,Math.floor((w-6*(c-1))/c));
   const tw=c*z+6*(c-1),sd=s=>{const m=mean(s);return mean(s.map(v=>(v-m)**2))},a=[...P].sort((x,y)=>mean(y.s)-mean(x.s)),o=[],me=mine();for(let i=0;i<n;i+=c)o.push(...a.slice(i,i+c).sort((x,y)=>sd(x.s)-sd(y.s)));
   box.style.width=tw+1+'px';const e=document.querySelectorAll('#p-tee .te'),two=n>c;e.forEach(q=>{q.style.width=tw+'px';q.hidden=n<4});e[1].hidden=n<4||!two;const T=two?['明るさ・調和','明るさ・際立ち','落ち着き・調和','落ち着き・際立ち']:['調和','際立ち','',''];[...e[0].children,...e[1].children].forEach((q,i)=>q.textContent=T[i]);
