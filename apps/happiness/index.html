@@ -1083,7 +1083,7 @@ var HFRoom=(function(){
       box.appendChild(x);box.appendChild(st);return;}
     if(closed){box.appendChild(el('div',{},'新しい参加は終わりました。'));box.appendChild(el('a',{className:'btn',href:wall()},'みんなの結果を見る →'));return;}
     var n=el('input',{type:'text',maxLength:12,value:(userName||'').slice(0,12),placeholder:'のせる名前（なくてもOK）'});n.setAttribute('aria-label','のせる名前');box.appendChild(n);
-    var go=el('button',{type:'button',className:'btn'},'結果をのせる'),s2=el('p',{},'参加している人たちに、この結果が見えます。名前は「aさん」のような記号で出て、入れた名前は主催者だけが見られます。あとで取り消せます。');s2.setAttribute('role','status');
+    var go=el('button',{type:'button',className:'btn'},'結果をのせる'),s2=el('p',{},'参加している人たちに、この結果が見えます。名前は「aさん」のような記号で出ます。入れた名前は主催者が見られ、主催者の画面に映すこともあります。あとで取り消せます。');s2.setAttribute('role','status');
     go.onclick=function(){send(n.value,go,s2);};box.appendChild(go);box.appendChild(s2);
   }
   function send(name,btn,st){
