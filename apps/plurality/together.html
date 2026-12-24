@@ -99,7 +99,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <p id="none" hidden>このハッピーウォールを開けませんでした。リンクをもう一度確かめてください。</p>
 <p id="wait" hidden>まだ誰ものせていません</p>
 <section id="in" hidden><div id="in-q"></div><div class="it"><p>スマホで読んで25問に答えると、<br>自分の結果をのせられます。</p><p>コード <b id="in-c"></b></p><a id="in-a">この端末で診断する</a></div></section>
-<p class="go"><a href="/happiness/">自分の幸福の地図をつくる</a></p>
+<p class="go"><a href="/happiness/" id="go-h">自分の幸福の地図をつくる</a></p>
 </div>
 <dialog id="shd" aria-labelledby="sht"><h2 id="sht"></h2><div id="shq"></div><p id="shn"></p><p id="shu" hidden></p><div class="shb"><button type="button" class="m" id="shs">送る</button><button type="button" id="shc">リンクをコピー</button><button type="button" id="shx">とじる</button></div></dialog>
 <dialog id="full" aria-label="チームウォール"><canvas></canvas><button type="button" aria-label="とじる">×</button></dialog>
@@ -120,11 +120,11 @@ function parse(){const m=/[#&]g=1\.([A-Za-z0-9_-]*)((?:\.[A-Za-z0-9_-]+)+)/.exec
 /* 主催者の鍵：管理画面の「見る画面をひらく」から開いたときだけ #…&k= で届く。すぐURLから消し、このタブの中だけに置く（シェアするリンクには入らない） */
 function hostKey(){let k='';const m=/&k=([a-z2-9]{24})(?![a-z0-9])/.exec(location.hash);if(/&k=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&k=[^&]*/g,''))}catch(e){}
   if(!ROOM)return '';try{if(m)sessionStorage.setItem('hf-host-'+ROOM,m[1]);k=sessionStorage.getItem('hf-host-'+ROOM)||''}catch(e){k=m?m[1]:''}return k}
-const $=id=>document.getElementById(id),EP='https://script.google.com/macros/s/AKfycbwTM1VhCrarem24tT2ertwo4ViNMbhhlPqiuo6CQv0D-3RGaFLG3xApMaoYn5OJu8-cMg/exec',RM_=/[#&]r=([a-z2-9]{6})(?![a-z0-9])/.exec(location.hash),ROOM=RM_?RM_[1]:'',HK=hostKey(),D=ROOM?{t:'',p:[]}:parse();
+const NX=/[#&]n=1(?![0-9])/.test(location.hash),HP=NX?'/happiness-next/':'/happiness/',$=id=>document.getElementById(id),EP='https://script.google.com/macros/s/AKfycbwTM1VhCrarem24tT2ertwo4ViNMbhhlPqiuo6CQv0D-3RGaFLG3xApMaoYn5OJu8-cMg/exec',RM_=/[#&]r=([a-z2-9]{6})(?![a-z0-9])/.exec(location.hash),ROOM=RM_?RM_[1]:'',HK=hostKey(),D=ROOM?{t:'',p:[]}:parse();
 if(!D){if(location.hash.length>2){$('none').hidden=false;return}
   $('enter').hidden=false;document.querySelector('.go').hidden=true;const go=f=>{const c=$('en-c').value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,''),m=$('en-m');if(!/^[a-z2-9]{6}$/.test(c)){m.textContent='コードは英数字6文字です。';$('en-c').focus();return}m.textContent='確かめています…';
     fetch(EP+'?r='+c).then(x=>x.json()).then(d=>{if(!d.ok){m.textContent='このコードのハッピーウォールは見つかりませんでした。';return}f(c)}).catch(()=>{m.textContent='つながりませんでした。もう一度押してください。'})};
-  $('en-d').onclick=()=>go(c=>{location.href='/happiness/?room='+c});$('en-w').onclick=()=>go(c=>{location.hash='r='+c;location.reload()});return}
+  $('en-d').onclick=()=>go(c=>{location.href=HP+'?room='+c});$('en-w').onclick=()=>go(c=>{location.hash='r='+c+(NX?'&n=1':'');location.reload()});return}
   const COL=[[255,246,120],[255,138,138],[120,245,195],[30,170,240],[255,188,128]],POS=[0,2,3,4,1],ROWS='理共他合自',COLS='瞬進頂回久';
   const O={link:'relay',prog:'trail',grow:'grow',peak:'cycle',baton:'on',orbit:'guide',cell:'tint',wall:'same',size:'five',speed:'mid'},view='one';
   const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},cl=x=>Math.max(0,Math.min(1,x));
@@ -261,11 +261,15 @@ function setTitle(x){document.title=x||'ハッピーウォール';$('ttl').textC
 function cols(){if(!N)return;const w=Math.min(1280,innerWidth-36),c=innerWidth<600?Math.min(2,N):Math.min(N,Math.max(2,Math.min(8,Math.round(Math.sqrt(N*w/Math.max(420,innerHeight-120))))));
   const z=Math.min(c===1?380:N<=6?320:240,Math.floor((w-26*(c-1))/c));wall.style.maxWidth=(z*c+26*(c-1)+1)+'px';[...wall.children].forEach(f=>f.style.width=z+'px')}
 /* 地形のタイプ。診断ページの determineType と同じ分け方（並びは 自他共理合 × 瞬進頂回久） */
+/* Next（第6版の設問）で集めた壁：#…&n=1。診断ページ /happiness-next/ の TR.of と同じ決め方で地形名を出す */
+const TER=["線香花火", "宇宙", "庭", "雷", "一人旅", "広場", "尾根", "渚", "群島", "平原", "高原"],TT=[[0.4889, 0.3845, 0.1578, -0.0397, -0.1442, 0.3845, 0.296, 0.1042, -0.063, -0.1515, 0.1578, 0.1042, -0.0121, -0.1135, -0.1672, -0.0397, -0.063, -0.1135, -0.1576, -0.1809, -0.1442, -0.1515, -0.1672, -0.1809, -0.1882], [-0.1882, -0.1809, -0.1672, -0.1515, -0.1442, -0.1809, -0.1576, -0.1135, -0.063, -0.0397, -0.1672, -0.1135, -0.0121, 0.1042, 0.1578, -0.1515, -0.063, 0.1042, 0.296, 0.3845, -0.1442, -0.0397, 0.1578, 0.3845, 0.4889], [-0.1442, -0.0397, 0.1578, 0.3845, 0.4889, -0.1515, -0.063, 0.1042, 0.296, 0.3845, -0.1672, -0.1135, -0.0121, 0.1042, 0.1578, -0.1809, -0.1576, -0.1135, -0.063, -0.0397, -0.1882, -0.1809, -0.1672, -0.1515, -0.1442], [-0.1442, -0.1515, -0.1672, -0.1809, -0.1882, -0.0397, -0.063, -0.1135, -0.1576, -0.1809, 0.1578, 0.1042, -0.0121, -0.1135, -0.1672, 0.3845, 0.296, 0.1042, -0.063, -0.1515, 0.4889, 0.3845, 0.1578, -0.0397, -0.1442], [0.2349, 0.2349, 0.2349, 0.2349, 0.2349, -0.0532, -0.0532, -0.0532, -0.0532, -0.0532, -0.2083, -0.2083, -0.2083, -0.2083, -0.2083, -0.2083, -0.2083, -0.2083, -0.2083, -0.2083, 0.2349, 0.2349, 0.2349, 0.2349, 0.2349], [-0.2083, -0.2083, -0.2083, -0.2083, -0.2083, -0.0532, -0.0532, -0.0532, -0.0532, -0.0532, 0.2349, 0.2349, 0.2349, 0.2349, 0.2349, 0.2349, 0.2349, 0.2349, 0.2349, 0.2349, -0.2083, -0.2083, -0.2083, -0.2083, -0.2083], [-0.13, 0.2414, 0.2414, -0.13, -0.2228, -0.13, 0.2414, 0.2414, -0.13, -0.2228, -0.13, 0.2414, 0.2414, -0.13, -0.2228, -0.13, 0.2414, 0.2414, -0.13, -0.2228, -0.13, 0.2414, 0.2414, -0.13, -0.2228], [0.1709, -0.1307, -0.3317, 0.1206, 0.1709, 0.1709, -0.1307, -0.3317, 0.1206, 0.1709, 0.1709, -0.1307, -0.3317, 0.1206, 0.1709, 0.1709, -0.1307, -0.3317, 0.1206, 0.1709, 0.1709, -0.1307, -0.3317, 0.1206, 0.1709]];
+function terOf(s){const a=[0,4,1,2,3].flatMap(k=>s.slice(k*5,k*5+5).map(Number)),m=a.reduce((x,y)=>x+y,0)/25,v=a.map(x=>x-m),n=Math.sqrt(v.reduce((x,y)=>x+y*y,0));if(n/5<.4)return TER[m>=4?10:9];const q=TT.map(t=>t.reduce((x,y,i)=>x+y*v[i],0)/n),b=q.indexOf(Math.max(...q));return q[b]>=.35?TER[b]:TER[8]+(q[b]>=.15?'・'+TER[b]+'寄り':'')}
+const tyName=s=>NX?terOf(s):TYPES[typeOf(s)];
 const TYPES=['','自己没入型','関係安定型','深淵探求型','自己拡張型','関係拡張型','多面開花型','全福型'];
 function typeOf(s){const R=[0,1,2,3,4],ka=R.map(k=>R.reduce((a,j)=>a+s[k*5+j],0)/5),ja=R.map(j=>R.reduce((a,k)=>a+s[k*5+j],0)/5),lit=s.filter(v=>v>=4).length,K=ka.filter(v=>v>=3.8).length,J=ja.filter(v=>v>=3.8).length,d=ka.indexOf(Math.max(...ka)),w=K+J;
   if(lit>=16||(lit>=12&&K>=4&&J>=4))return 7;if((K>=3&&J>=3)||(lit>=10&&w>=5))return 6;if((d===1||d===2)&&lit>=5&&w>=3)return 5;if((d===0||d===4)&&lit>=4&&w>=3)return 4;if(d===3)return 3;return d===1||d===2?2:1}
 function add(p,delay){const f=document.createElement('figure'),b=document.createElement('button'),c=document.createElement('canvas'),t=document.createElement('figcaption');
-  b.type='button';b.dataset.pulse='一枚を大きく';b.setAttribute('aria-label',(p.n||'一枚')+'を大きく見る');b.append(c);if(p.n){const n=document.createElement('span');n.className='nm';n.textContent=p.n;t.append(n)}const ty=document.createElement('small');ty.textContent=TYPES[typeOf(p.s)];t.append(ty);f.append(b,t);wall.append(f);p.f=f;p.v=view1(c,p.s,wall.children.length*7,delay);b.onclick=()=>open(p.s,p.n,TYPES[typeOf(p.s)]);watch(p.v)}
+  b.type='button';b.dataset.pulse='一枚を大きく';b.setAttribute('aria-label',(p.n||'一枚')+'を大きく見る');b.append(c);if(p.n){const n=document.createElement('span');n.className='nm';n.textContent=p.n;t.append(n)}const ty=document.createElement('small');ty.textContent=tyName(p.s);t.append(ty);f.append(b,t);wall.append(f);p.f=f;p.v=view1(c,p.s,wall.children.length*7,delay);b.onclick=()=>open(p.s,p.n,tyName(p.s));watch(p.v)}
 function drop(p){p.f.remove();const i=els.indexOf(p.v);if(i>=0)els.splice(i,1);if(io)io.unobserve(p.v.cv)}
 function watch(v){if(io)io.observe(v.cv);else v.seen=true}
 {const b=$('avg').querySelector('button');b.setAttribute('aria-label','みんなの平均を大きく見る');avgV=view1(b.firstChild,Array(25).fill(1),3,0);watch(avgV);b.onclick=()=>open(avg,'みんなの平均')}
@@ -368,7 +372,7 @@ const ks=[...document.querySelectorAll('#tee-k button')],mark=()=>ks.forEach(b=>
 function run(){if(!on)return;const P=D.p,n=P.length,box=$('tee');box.textContent='';if(!n)return;const w=Math.min(1080,innerWidth-28);let c=Math.min(n,innerWidth<600?(n===3?3:n<=4?2:n<=9?3:4):Math.max(3,Math.min(8,Math.round(Math.sqrt(n*1.6)))));if(c>3&&n>c&&n%c===1)c--;const z=Math.min(c<=3?190:150,Math.floor((w-6*(c-1))/c));
   const tw=c*z+6*(c-1),sd=s=>{const m=mean(s);return mean(s.map(v=>(v-m)**2))},a=[...P].sort((x,y)=>mean(y.s)-mean(x.s)),o=[],me=mine();for(let i=0;i<n;i+=c)o.push(...a.slice(i,i+c).sort((x,y)=>sd(x.s)-sd(y.s)));
   box.style.width=tw+1+'px';const e=document.querySelectorAll('#p-tee .te'),two=n>c;e.forEach(q=>{q.style.width=tw+'px';q.hidden=n<4});e[1].hidden=n<4||!two;const T=two?['明るさ・調和','明るさ・際立ち','落ち着き・調和','落ち着き・際立ち']:['調和','際立ち','',''];[...e[0].children,...e[1].children].forEach((q,i)=>q.textContent=T[i]);
-  o.forEach((p,i)=>{const b=document.createElement('button'),k=document.createElement('canvas'),m=document.createElement('em'),t=document.createElement('small'),y=TYPES[typeOf(p.s)];b.type='button';b.style.width=z+'px';b.dataset.pulse='Tシャツの一人';m.textContent='あなた';t.textContent=y;const row=Math.floor(i/c);if(me&&Math.floor(o.indexOf(me)/c)===row)b.className=p===me?'hasme me':'hasme';
+  o.forEach((p,i)=>{const b=document.createElement('button'),k=document.createElement('canvas'),m=document.createElement('em'),t=document.createElement('small'),y=tyName(p.s);b.type='button';b.style.width=z+'px';b.dataset.pulse='Tシャツの一人';m.textContent='あなた';t.textContent=y;const row=Math.floor(i/c);if(me&&Math.floor(o.indexOf(me)/c)===row)b.className=p===me?'hasme me':'hasme';
     b.setAttribute('aria-label',(p===me?'あなた ':'')+(p.n||'')+' '+y+'。地図を大きく見る');b.append(m,k);if(p.n){const q=document.createElement('span');q.className='nm';q.textContent=p.n;b.append(q)}b.append(t);b.onclick=()=>open(p.s,p.n,y);box.append(b);draw(k,p.s,z)})}
 addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;run()}});
 return {show(f){on=f;W0=innerWidth;run()},run}})();
@@ -391,7 +395,7 @@ $('shc').onclick=async()=>{try{await navigator.clipboard.writeText(shu('copy'));
 function setNames(f){names=f;document.body.classList.toggle('noname',!f)}
 function size(){cols();els.forEach(fit);kick()}
 /* 部屋：加わる入口（QR）と、数秒おきの見直し */
-function qr(){const u='https://kuniakimat.com/happiness/?room='+ROOM;$('in').hidden=false;$('in-a').href=u;$('in-c').textContent=ROOM;let k=0;(function go(){if(typeof window.__qrsLib==='function'){const q=window.__qrsLib(0,'M');q.addData(u);q.make();$('in-q').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}else if(k++<40)setTimeout(go,250)})()}
+function qr(){const u='https://kuniakimat.com'+HP+'?room='+ROOM;$('in').hidden=false;$('in-a').href=u;$('in-c').textContent=ROOM;let k=0;(function go(){if(typeof window.__qrsLib==='function'){const q=window.__qrsLib(0,'M');q.addData(u);q.make();$('in-q').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}else if(k++<40)setTimeout(go,250)})()}
 let last_=Date.now(),fails=0,first=true,shut=false;
 async function pull(){let ok_=false;
   if(!document.hidden||first){try{const d=await(await fetch(EP+'?r='+ROOM,{cache:'no-store'})).json();
@@ -403,7 +407,7 @@ async function pull(){let ok_=false;
     if(first)setNames(true);if(ch||first){refresh(!first);last_=Date.now()}readNames();$('wait').hidden=N>0||shut;first=false}catch(e){fails++;if(first&&fails>2){$('wait').hidden=false;$('wait').textContent='つながりにくくなっています。そのままお待ちください。'}}}
   const idle=Date.now()-last_;setTimeout(pull,!ok_?Math.min(30000,4000*(fails+1)):idle>72e5?60000:idle>12e5?20000:6000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){kick();last_=Math.max(last_,Date.now()-12e5+6e4)}});
-addEventListener('resize',size);addEventListener('hashchange',()=>location.reload());sheet.src=SRC;setTab((/&v=(art|tee)/.exec(location.hash)||[0,'map'])[1]);
+if($('go-h'))$('go-h').href=HP;addEventListener('resize',size);addEventListener('hashchange',()=>location.reload());sheet.src=SRC;setTab((/&v=(art|tee)/.exec(location.hash)||[0,'map'])[1]);
 if(ROOM){document.querySelector('.go').hidden=true;refresh(false);pull()}else{setTitle(D.t);D.p.forEach(alias);setNames(names||ANON);D.p.forEach((p,i)=>add(p,Math.min(2.4,i*.18)));refresh(false)}
 })();
 </script>

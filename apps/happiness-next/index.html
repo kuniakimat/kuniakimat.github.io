@@ -1076,18 +1076,18 @@ window.addEventListener('DOMContentLoaded',function(){HFSave.boot();});
    ほかの人は、結果ページの下で合言葉を入れて加わる。点数と名前は「加わる」を押したときだけ送る。
    部屋は端末の hf-room、加わった控え（取り消し用）は hf-joined に残す */
 var HFRoom=(function(){
-  var EP='https://preview.invalid/',room=null,title='',closed=false,busy=false;
+  var EP='https://script.google.com/macros/s/AKfycbwTM1VhCrarem24tT2ertwo4ViNMbhhlPqiuo6CQv0D-3RGaFLG3xApMaoYn5OJu8-cMg/exec',room=null,title='',closed=false,busy=false;
   function get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
   function put(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function norm(v){v=String(v||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');return /^[a-z2-9]{6}$/.test(v)?v:'';}
   function info(r){return fetch(EP+'?r='+r).then(function(x){return x.json();});}
   function post(o){return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(o)}).then(function(x){return x.json();});}
-  function wall(){return '/plurality/together.html#r='+room;}
+  function wall(){return '/plurality/together.html#r='+room+'&n=1';}
   function mine(){var j=get('hf-joined')||{};return j[room]||null;}
   function setMine(v){var j=get('hf-joined')||{};if(v)j[room]=v;else delete j[room];put('hf-joined',j);}
   function sig(){var s='';for(var k=0;k<5;k++)for(var i=0;i<5;i++)s+=scores[k][i];return s;}
   function el(t,a,x){var e=document.createElement(t);for(var k in a||{})e[k]=a[k];if(x!=null)e.textContent=x;return e;}
-  function banner(){var f=document.getElementById('hf-from');if(!f)return;f.hidden=!title||isViewingOther;f.textContent='「'+title+'」のハッピーウォールに参加します。25問に答えると、結果をのせられます。';}
+  function banner(){var f=document.getElementById('hf-from');if(!f)return;f.hidden=!title||isViewingOther;f.textContent='「'+title+'」のハッピーウォールに参加します。39問に答えると、結果をのせられます。';}
   function use(r,t,x){room=r;title=t;closed=!!x;put('hf-next-room',{r:r,t:t,at:Date.now()});banner();}
   function draw(){
     var a=document.getElementById('room-top');if(!a)return;a.hidden=true;a.textContent='';
@@ -1137,6 +1137,7 @@ function lget(k){try{return JSON.parse(localStorage.getItem(LS+k)||'null');}catc
 function lset(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}}
 function keep(){if(!demo)lset('-run',{runId:runId,scores:scores,ext:ext,order:quizPages.map(function(p){return p.map(function(c){return c.ki*5+c.ji;});}),cur:curScreen,name:userName});}
 function mkPages(){pages=[{t:'p',q:P_Q.slice(0,5)},{t:'p',q:P_Q.slice(5)}].concat(quizPages.map(function(p){return {t:'c',q:p};}),[{t:'g',q:G_Q}]);}
+window.addEventListener('DOMContentLoaded',function(){HFRoom.boot();});
 function startQuiz(){
   demo=_demo=false;userName=document.getElementById('user-name').value.trim();
   document.getElementById('start-btn').disabled=true;
