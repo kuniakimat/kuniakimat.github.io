@@ -21,7 +21,7 @@ figure{margin:0;min-width:0}
 figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit}
 canvas{display:block;width:100%;aspect-ratio:1}
 figcaption{font-size:13px;line-height:1.5;color:#b9b5aa;text-align:center;margin-top:10px;overflow-wrap:anywhere;letter-spacing:.06em}
-.noname #wall figcaption{display:none}
+.noname #wall .nm{display:none}#wall figcaption .nm{display:block;font-size:14px;color:#e9e6dc}#wall figcaption small{display:block;font-size:13px;color:#b9b5aa}#big-n small{display:block;font-size:13px;color:#b9b5aa}
 #avg{max-width:470px;margin:88px auto 0}#avg .lg{margin:22px 0 0;text-align:center;font-size:13px;color:#b9b5aa}
 #avg figcaption{color:#f3f0e6;font-size:18px;margin:0 0 24px}
 #read{max-width:500px;margin:30px auto 0;font-size:14px;line-height:1.7}
@@ -53,7 +53,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 #big{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:inherit}
 #big::backdrop{background:#07080d}
 .bb{max-width:560px;min-height:100%;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 24px;display:flex;flex-direction:column;justify-content:center}.bh{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}.bh p{margin:0;font-size:17px;overflow-wrap:anywhere}.bh button{flex:none;min-height:44px;padding:0 16px;background:none;border:1px solid #6a6a6a;border-radius:6px;color:#e9e6dc;font:inherit;font-size:14px;cursor:pointer}
-.noname #big-n{visibility:hidden}
+.noname #big-n .nm{display:none}
 .qrs-btn,.qrs-foot{display:none!important}
 #none{text-align:center;padding:30vh 0 0;font-size:14px;line-height:2.2}
 #wait{text-align:center;font-size:14px;letter-spacing:.1em;color:#a19d92;margin:12vh 0 0}
@@ -231,8 +231,12 @@ let N=0,avg=[],avgV=null;const wall=$('wall');$('main').hidden=false;
 function setTitle(x){document.title=x||'ハッピーウォール';$('ttl').textContent=x}
 function cols(){if(!N)return;const w=Math.min(1280,innerWidth-36),c=innerWidth<600?Math.min(2,N):Math.min(N,Math.max(2,Math.min(8,Math.round(Math.sqrt(N*w/Math.max(420,innerHeight-120))))));
   const z=Math.min(c===1?380:N<=6?320:240,Math.floor((w-26*(c-1))/c));wall.style.maxWidth=(z*c+26*(c-1)+1)+'px';[...wall.children].forEach(f=>f.style.width=z+'px')}
+/* 地形のタイプ。診断ページの determineType と同じ分け方（並びは 自他共理合 × 瞬進頂回久） */
+const TYPES=['','自己没入型','関係安定型','深淵探求型','自己拡張型','関係拡張型','多面開花型','全福型'];
+function typeOf(s){const R=[0,1,2,3,4],ka=R.map(k=>R.reduce((a,j)=>a+s[k*5+j],0)/5),ja=R.map(j=>R.reduce((a,k)=>a+s[k*5+j],0)/5),lit=s.filter(v=>v>=4).length,K=ka.filter(v=>v>=3.8).length,J=ja.filter(v=>v>=3.8).length,d=ka.indexOf(Math.max(...ka)),w=K+J;
+  if(lit>=16||(lit>=12&&K>=4&&J>=4))return 7;if((K>=3&&J>=3)||(lit>=10&&w>=5))return 6;if((d===1||d===2)&&lit>=5&&w>=3)return 5;if((d===0||d===4)&&lit>=4&&w>=3)return 4;if(d===3)return 3;return d===1||d===2?2:1}
 function add(p,delay){const f=document.createElement('figure'),b=document.createElement('button'),c=document.createElement('canvas'),t=document.createElement('figcaption');
-  b.type='button';b.dataset.pulse='一枚を大きく';b.setAttribute('aria-label',(p.n||'一枚')+'を大きく見る');b.append(c);t.textContent=p.n;f.append(b,t);wall.append(f);p.f=f;p.v=view1(c,p.s,wall.children.length*7,delay);b.onclick=()=>open(p.s,p.n);watch(p.v)}
+  b.type='button';b.dataset.pulse='一枚を大きく';b.setAttribute('aria-label',(p.n||'一枚')+'を大きく見る');b.append(c);if(p.n){const n=document.createElement('span');n.className='nm';n.textContent=p.n;t.append(n)}const ty=document.createElement('small');ty.textContent=TYPES[typeOf(p.s)];t.append(ty);f.append(b,t);wall.append(f);p.f=f;p.v=view1(c,p.s,wall.children.length*7,delay);b.onclick=()=>open(p.s,p.n,TYPES[typeOf(p.s)]);watch(p.v)}
 function drop(p){p.f.remove();const i=els.indexOf(p.v);if(i>=0)els.splice(i,1);if(io)io.unobserve(p.v.cv)}
 function watch(v){if(io)io.observe(v.cv);else v.seen=true}
 {const b=$('avg').querySelector('button');b.setAttribute('aria-label','みんなの平均を大きく見る');avgV=view1(b.firstChild,Array(25).fill(1),3,0);watch(avgV);b.onclick=()=>open(avg,'みんなの平均')}
@@ -251,7 +255,7 @@ function refresh(replay){N=D.p.length;document.querySelector('#read dl').textCon
   els.forEach(fit);kick();$('tt').hidden=!N;ART.run()}
 /* 大きく見る */
 let bv=null;const big=$('big');
-function open(s,n){$('big-n').textContent=n||'';hits($('big-h'),()=>s);big.showModal();document.documentElement.style.overflow='hidden';bv=view1($('big-c'),s,0,0);bv.t=END;bv.seen=true;fit(bv);kick()}
+function open(s,n,y){$('big-n').textContent='';const q=document.createElement('span');q.className='nm';q.textContent=n||'';$('big-n').append(q);if(y){const m=document.createElement('small');m.textContent=y;$('big-n').append(m)}hits($('big-h'),()=>s);big.showModal();document.documentElement.style.overflow='hidden';bv=view1($('big-c'),s,0,0);bv.t=END;bv.seen=true;fit(bv);kick()}
 big.addEventListener('close',()=>{document.documentElement.style.overflow='';const i=els.indexOf(bv);if(i>=0)els.splice(i,1);bv=null});
 big.addEventListener('click',e=>{if(e.target===big)big.close()});$('big-x').onclick=()=>big.close();
 {const lab=(p,a,b,c)=>{const s=document.createElement('span'),m=document.createElement('small');s.textContent=a;m.textContent=b;if(c)s.style.color=m.style.color='rgb('+c+')';s.append(m);p.append(s)};[3,2,1,4,0].forEach(k=>lab($('big-y'),KN[k],KW[k],COL[k]));JN.forEach((j,i)=>lab($('big-xl'),j,JW[i]));$('avg-y').innerHTML=$('big-y').innerHTML;$('avg-x').innerHTML=$('big-xl').innerHTML}
