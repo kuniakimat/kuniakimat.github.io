@@ -241,7 +241,7 @@ function loop(now){raf=0;const dt=Math.min(.1,(now-last)/1000);last=now;if(docum
 function ready(){els.forEach(v=>v.done=false);kick()}
 const T0=0,io='IntersectionObserver'in window?new IntersectionObserver(es=>{es.forEach(e=>{const v=els.find(x=>x.cv===e.target);if(!v)return;v.vis=e.isIntersecting;if(v.vis){v.seen=true;kick()}})},{threshold:.15}):null;
 /* 名前は当面、aさん・bさん…で出す（2026-12-24）。のせた順に付ける。本名に戻すときは ANON を false に。
-   o＝本人が入れた名前（自分の一枚を見つけるためだけに使い、画面には出さない） */
+   本人が入れた名前は、公開スクリプトが返さず、管理画面だけが鍵つきで読む。o は #g= の古いリンクに入っている名前（画面には出さない） */
 const ANON=true;let nth=0;
 function alias(p){p.o=p.n||'';if(ANON){let k=nth++,t='';do{t=String.fromCharCode(97+k%26)+t;k=Math.floor(k/26)-1}while(k>=0);p.n=t+'さん'}return p}
 /* 並べる */
@@ -350,7 +350,7 @@ function draw(c,s,w){const d=Math.min(3,window.devicePixelRatio||1),k=w*d/184,x=
   x.fillStyle='rgba(0,0,0,.10)';x.fill(new Path2D('M141 142C138 165 131 178 126 246H146V142ZM59 142C61 158 66 166 73 174C66 172 61 168 58 164Z'));x.strokeStyle='rgba(0,0,0,.20)';x.lineWidth=1.1;x.stroke(new Path2D('M59 142C57 126 57 112 62 100M141 142C143 126 143 112 138 100M22 160L51 168M178 160L149 168M58 237Q100 244 142 237'));x.restore();
   x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1;x.stroke(BODY);x.strokeStyle='rgb(39,39,41)';x.lineWidth=4.5;x.stroke(new Path2D('M83.5 83.5C89 95 111 95 116.5 83.5'))}
 /* 自分の一着：この端末でのせた結果か、この端末に残っている結果と、点数も名前も同じ人 */
-function mine(){const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},L=[],j=ROOM&&(get('hf-joined')||{})[ROOM];if(j&&j.s)L.push([String(j.s).replace(/[^1-5]/g,''),j.n||'']);else{const l=get('hf-results');if(Array.isArray(l))l.forEach(q=>{if(q&&Array.isArray(q.s))L.push([q.s.join(''),q.name||''])})}
+function mine(){const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},L=[],j=ROOM&&(get('hf-joined')||{})[ROOM];if(j&&j.i){const h=D.p.find(p=>p.i===j.i);if(h)return h}if(j&&j.s)L.push([String(j.s).replace(/[^1-5]/g,''),j.n||'']);else{const l=get('hf-results');if(Array.isArray(l))l.forEach(q=>{if(q&&Array.isArray(q.s))L.push([q.s.join(''),q.name||''])})}
   for(const [v,n] of L){const e=D.p.filter(p=>p.s.join('')===v);const h=e.find(p=>p.o===n)||(e.length===1?e[0]:null);if(h)return h}return null}
 let on=false,W0=0,K='band';try{if(localStorage.getItem('hf-tee')==='map')K='map'}catch(e){}
 const ks=[...document.querySelectorAll('#tee-k button')],mark=()=>ks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K));ks.forEach(b=>b.onclick=()=>{K=b.dataset.k;mark();try{localStorage.setItem('hf-tee',K)}catch(e){}run()});mark();
@@ -389,7 +389,7 @@ async function pull(){let ok_=false;
     ok_=true;fails=0;if(first){setTitle(d.t);if(!d.x)qr()}if(!!d.x!==shut){shut=!!d.x;$('in').hidden=shut}
     const now=new Map(d.m.map(m=>[m.i,m])),key=m=>m.s+'|'+m.n;let ch=false;
     D.p=D.p.filter(p=>{const m=now.get(p.i);if(m&&key(m)===p.key)return true;drop(p);ch=true;return false});
-    const have=new Set(D.p.map(p=>p.i));let q=0;d.m.forEach(m=>{if(have.has(m.i))return;const p=alias({i:m.i,key:key(m),s:[...m.s].map(Number),n:m.n});D.p.push(p);if(p.n&&first)names=true;add(p,first?Math.min(2.4,q++*.18):0);ch=true});
+    const have=new Set(D.p.map(p=>p.i));let q=0;d.m.forEach(m=>{if(have.has(m.i))return;const p=alias({i:m.i,key:key(m),s:[...m.s].map(Number),n:''});D.p.push(p);if(p.n&&first)names=true;add(p,first?Math.min(2.4,q++*.18):0);ch=true});
     if(first)setNames(true);if(ch||first){refresh(!first);last_=Date.now()}$('wait').hidden=N>0||shut;first=false}catch(e){fails++;if(first&&fails>2){$('wait').hidden=false;$('wait').textContent='つながりにくくなっています。そのままお待ちください。'}}}
   const idle=Date.now()-last_;setTimeout(pull,!ok_?Math.min(30000,4000*(fails+1)):idle>72e5?60000:idle>12e5?20000:6000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){kick();last_=Math.max(last_,Date.now()-12e5+6e4)}});
