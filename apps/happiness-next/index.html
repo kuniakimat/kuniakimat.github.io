@@ -603,7 +603,7 @@ a{color:inherit!important}
 .fb-page>p{font-size:12px;color:#ccc;line-height:1.7}
 .fb-list{font-size:13px;color:#ccc;line-height:1.8;margin-top:10px}.fb-list li{margin:6px 0 6px 1.2em}.fb-list b{color:#d9b382;font-weight:500}.fb-list span{white-space:pre-wrap;overflow-wrap:anywhere}
 #pg-q .n11{gap:3px}#pg-q .n11 .scale-btn{min-height:46px;font-size:14px;padding:0}#pg-q .n7 .scale-btn{font-size:clamp(10px,2.9vw,12px)}.fbx{padding-left:0}#pg-q .ends{font-size:13px}.cand{font-size:12px}.fbt{font-size:14px;min-height:44px}.fbs,.tst{font-size:13px}.fb-page>p{font-size:14px}
-.ov{border:1px solid #333;background:#141414;padding:18px;margin-top:28px}.ov h3{font-size:16px;font-weight:600;color:#f3f0e6;margin:0 0 12px}.ov div{display:grid;grid-template-columns:7em 1fr 2.2em;gap:10px;align-items:center;font-size:14px;color:#cfcbc0;margin:10px 0}.ov i{height:8px;background:#2a2b33;border-radius:4px;overflow:hidden}.ov u{display:block;height:100%;background:#e9e6dc}.ov .a u{background:#8f97ad}.ov b{text-align:right;color:#f3f0e6;font-weight:500}.ov p{font-size:14px;line-height:1.8;color:#cfcbc0;margin:12px 0 0}</style>
+</style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
 .shb-tag{display:inline-block;font-size:10px;letter-spacing:.14em;color:#111;background:#ddd;padding:2px 9px;margin-bottom:10px}
@@ -676,7 +676,6 @@ a{color:inherit!important}
     <div id="profile-block"></div>
     <span class="sec" id="sec-type">地形のタイプ</span>
     <div id="type-block"></div>
-    <div class="ov" id="t-ov" hidden></div>
     </section>
     <section class="ch" id="ch-next" role="tabpanel" aria-labelledby="tab-next">
       <h2>拡張へのヒント</h2>
@@ -1206,8 +1205,6 @@ function prevScreen(){if(curScreen>0)renderScreen(curScreen-1);}
 function backToQ(){showScreen('pg-q');renderScreen(0);}
 function endRun(){if(_demo||_restored)return;try{localStorage.removeItem(LS+'-run');}catch(e){}landState();}
 window.addEventListener('DOMContentLoaded',landState);
-/* 総合幸福と不安・苦しさ：広福度や地形の計算には入れず、別に並べて見せる */
-function buildOverall(){var o=document.getElementById('t-ov'),L=[['g0','現在の幸せ',''],['g1','人生の評価',''],['g3','不安・苦しさ','a']].filter(function(x){return ext[x[0]]!==undefined});o.innerHTML=L.length?'<h3>人生全体で見ると</h3>'+L.map(function(x){return '<div class="'+x[2]+'"><span>'+x[1]+'</span><i><u style="width:'+ext[x[0]]*10+'%"></u></i><b>'+ext[x[0]]+'</b></div>'}).join('')+(ext.g2!==undefined?'<p>同年代の平均的な人と比べて：'+['かなり不幸','不幸','やや不幸','同じくらい','やや幸せ','幸せ','かなり幸せ'][ext.g2-1]+'</p>':'')+(ext.g3!==undefined?'<p>幸せと不安・苦しさは、別々のものさしです。両方が高いこともあります。</p>':''):'';o.hidden=!L.length;}
 
 function getLitCells(){var n=0;for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)if(scores[ki][ji]>=4)n++;return n;}
 function getKAvg(){var a=[];for(var ki=0;ki<5;ki++){var s=0;for(var ji=0;ji<5;ji++)s+=scores[ki][ji];a.push(s/5);}return a;}
@@ -1582,7 +1579,7 @@ function joinWall(ok){
 
 function showResults(){
   if(!validateScreen(curScreen))return;
-  HFSave.result();buildOverall();endRun();
+  HFSave.result();endRun();
   showScreen('pg-res');
   document.getElementById('prog').style.width='100%';
   var name=userName||'あなた';
