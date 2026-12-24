@@ -603,6 +603,7 @@ a{color:inherit!important}
 .fb-page>p{font-size:12px;color:#ccc;line-height:1.7}
 .fb-list{font-size:13px;color:#ccc;line-height:1.8;margin-top:10px}.fb-list li{margin:6px 0 6px 1.2em}.fb-list b{color:#d9b382;font-weight:500}.fb-list span{white-space:pre-wrap;overflow-wrap:anywhere}
 #pg-q .n11{gap:3px}#pg-q .n11 .scale-btn{min-height:46px;font-size:14px;padding:0}#pg-q .n7 .scale-btn{font-size:clamp(10px,2.9vw,12px)}.fbx{padding-left:0}#pg-q .ends{font-size:13px}.cand{font-size:12px}.fbt{font-size:14px;min-height:44px}.fbs,.tst{font-size:13px}.fb-page>p{font-size:14px}
+.ta{border-top:1px solid #2a2a2a}.ta:first-child{border-top:0}.ta summary{display:grid;grid-template-columns:64px 1fr 14px;gap:14px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}.ta summary::-webkit-details-marker{display:none}.pt-d .ta>summary:after{content:'＋';color:#bdbdbd;font-size:14px}.pt-d .ta[open]>summary:after{content:'−'}.ta .tm{width:64px;height:64px;display:block}.ta summary span{font-size:13px;color:#cfccc4;line-height:1.6}.ta summary b{display:block;font-size:16px;color:#eee}.ta em{font-style:normal;font-size:12px;font-weight:500;margin-left:10px;padding:2px 8px;background:#e9e6dc;color:#111}.ta>div{padding:0 0 18px}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -1446,13 +1447,11 @@ function typePic(n){var o=[3,2,1,4,0],h='';for(var r=0;r<5;r++)for(var j=0;j<5;j
   return '<svg class="tp" viewBox="0 0 100 100" role="img" aria-label="'+TYPES[n].name+'の典型的な灯り方">'+h+'</svg>';}
 function _acc(h,x){return x?'<details class="pt-d"><summary>'+h+'</summary><div>'+x+'</div></details>':'';}
 function buildTypeBlock(typeNum){
-  var q=_ty(),tx=TR.X[TR.of([].concat.apply([],scores)).t],h=_acc('「'+tx[0]+'」の人','<p class="hyp-para">'+tx[3]+'</p>'+_sub('地形をひろげるなら',tx[5]));
-  q.k.forEach(function(k){var y=K_HYP[k];h+=_acc('「'+KL[k]+'」に根ざす人','<p class="hyp-para">'+y.background+'</p>'+_sub('強み',y.strength)+_sub('気をつけたいこと',y.cost)+_sub('ひろげるなら',y.next));});
-  q.j.forEach(function(j){var y=J_HYP[j];h+=_acc('「'+JL[j]+'」で灯る人','<p class="hyp-para">'+y.desc+J_FEAT[j][0]+'</p>'+_sub('強み',J_FEAT[j][1])+_sub('気をつけたいこと',y.trade));});
-  function two(n){return q.k.map(function(k){return _sub(KL[k]+'（'+PT.KW[k]+'）',PT.KP[k][n])}).join('')+q.j.map(function(j){return _sub(JL[j]+'（'+PT.JW[j]+'）',PT.JP[j][n])}).join('');}
-  h+=_acc('思想的系譜',two(0))+_acc('いちばん強い相のキャラクター',two(1));
-  function sh(l,c,m,i){return '<h4>「'+l+'」がいちばん強い人</h4><div class="pt-s">'+[['日本','日本'],['米国','米国'],['尼','インドネシア']].map(function(n){var v=PSH[n[0]][m][i];return '<span>'+n[1]+'</span><i><u style="width:'+v*2+'%;background:rgb('+c+')"></u></i><b>'+v+'%</b>'}).join('')+'</div>';}
-  if(q.k.length+q.j.length)h+=_acc('三カ国で見ると',q.k.map(function(k){return sh(KL[k],PCOL[k],0,k)}).join('')+q.j.map(function(j){return sh(JL[j],'233,230,220',1,j)}).join('')+'<p class="hyp-para" style="margin-top:14px">日本・米国・インドネシアの各1,000人、2026年4月の調査。同じ強さの相が二つある人は、両方に数えています。</p>');
+  var q=_ty(),tx=TR.X[TR.of([].concat.apply([],scores)).t],me=TR.of([].concat.apply([],scores)).t,h=_acc('「'+tx[0]+'」をひろげるなら','<p class="hyp-para">'+tx[5]+'</p>');
+  q.k.forEach(function(k){var y=K_HYP[k];h+=_acc('「'+KL[k]+'」に根ざす人','<p class="hyp-para">'+y.background+'</p>'+_sub('強み',y.strength)+_sub('気をつけたいこと',y.cost)+_sub('ひろげるなら',y.next)+_sub('思想',PT.KP[k][0])+_sub('キャラクター',PT.KP[k][1]));});
+  q.j.forEach(function(j){var y=J_HYP[j];h+=_acc('「'+JL[j]+'」で灯る人','<p class="hyp-para">'+y.desc+J_FEAT[j][0]+'</p>'+_sub('強み',J_FEAT[j][1])+_sub('気をつけたいこと',y.trade)+_sub('思想',PT.JP[j][0])+_sub('キャラクター',PT.JP[j][1]));});
+  /* 参考：11の地形。自分の結果のあとに置く（答える前に型を見せると、答えが引っぱられるため、入口には出さない） */
+  h+=_acc('11の地形',TR.X.map(function(x,i){return '<details class="ta"><summary>'+TR.svg(TR.M[i])+'<span><b>'+x[0]+(i===me?'<em>'+(isViewingOther?'この人':'あなた')+'</em>':'')+'</b>'+x[1]+'</span></summary><div><p class="hyp-para">'+x[2]+x[3]+'</p>'+TR.duo(x)+'</div></details>';}).join(''));
   document.getElementById('type-block').innerHTML='<div class="pt-a">'+h+'</div>';return;
   var t=TYPES[typeNum];
   var td=TYPE_DETAILS[typeNum];
