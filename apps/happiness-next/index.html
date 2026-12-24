@@ -603,6 +603,7 @@ a{color:inherit!important}
 .fb-page>p{font-size:12px;color:#ccc;line-height:1.7}
 .fb-list{font-size:13px;color:#ccc;line-height:1.8;margin-top:10px}.fb-list li{margin:6px 0 6px 1.2em}.fb-list b{color:#d9b382;font-weight:500}.fb-list span{white-space:pre-wrap;overflow-wrap:anywhere}
 #pg-q .n11{gap:3px}#pg-q .n11 .scale-btn{min-height:46px;font-size:14px;padding:0}#pg-q .n7 .scale-btn{font-size:clamp(10px,2.9vw,12px)}.fbx{padding-left:0}#pg-q .ends{font-size:13px}.cand{font-size:12px}.fbt{font-size:14px;min-height:44px}.fbs,.tst{font-size:13px}.fb-page>p{font-size:14px}
+#more-t,#more-k,#more-j{margin-top:14px}#more-t .pt-d,#more-k .pt-d,#more-j .pt-d{border-bottom:0}#more-k .pt-d>div,#more-j .pt-d>div,#more-t .pt-d>div{padding-bottom:12px}#more-t+.tr-t{margin-top:0}
 .ta{border-top:1px solid #2a2a2a}.ta:first-child{border-top:0}.ta summary{display:grid;grid-template-columns:64px 1fr 14px;gap:14px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}.ta summary::-webkit-details-marker{display:none}.pt-d .ta>summary:after{content:'＋';color:#bdbdbd;font-size:14px}.pt-d .ta[open]>summary:after{content:'−'}.ta .tm{width:64px;height:64px;display:block}.ta summary span{font-size:13px;color:#cfccc4;line-height:1.6}.ta summary b{display:block;font-size:16px;color:#eee}.ta em{font-style:normal;font-size:12px;font-weight:500;margin-left:10px;padding:2px 8px;background:#e9e6dc;color:#111}.ta>div{padding:0 0 18px}
 </style>
 <style id="share-css">
@@ -677,8 +678,6 @@ a{color:inherit!important}
       <h2>あなたの幸福を読み解く</h2>
     <span class="sec" id="sec-weight">あなたの幸福の重心</span>
     <div id="profile-block"></div>
-    <span class="sec" id="sec-type">地形のタイプ</span>
-    <div id="type-block"></div>
     </section>
     <section class="ch" id="ch-next" role="tabpanel" aria-labelledby="tab-next">
       <h2>拡張へのヒント</h2>
@@ -1438,11 +1437,11 @@ function buildProfile(){
   KL_ORDER.forEach(function(k){K+=row(KL[k],K_SHORT_DESC[k],ka[k],q.k.indexOf(k)>=0,PCOL[k]);});for(var j=0;j<5;j++)J+=row(JL[j],J_SHORT_DESC[j],ja[j],q.j.indexOf(j)>=0,'233,230,220');
   var ks=q.k.map(function(k){return K_SHORT_DESC[k]}).join('、'),js=q.j.map(function(j){return J_SHORT_DESC[j]}).join('、');
   var tr=TR.of([].concat.apply([],scores)),tx=TR.X[tr.t];
-  document.getElementById('profile-block').innerHTML='<div class="type-block"><div class="tr-h"><div>'+TR.svg(TR.M[tr.t])+'</div><div><h3>'+tx[0]+'</h3><span>'+(TR.by(tr)?'<b>'+TR.by(tr)+'</b><br>':'')+tx[1]+'</span></div></div><p class="pt-l">'+tx[2]+tx[3]+'</p>'+TR.duo(tx)
+  document.getElementById('profile-block').innerHTML='<div class="type-block"><div class="tr-h"><div>'+TR.svg(TR.M[tr.t])+'</div><div><h3>'+tx[0]+'</h3><span>'+(TR.by(tr)?'<b>'+TR.by(tr)+'</b><br>':'')+tx[1]+'</span></div></div><p class="pt-l">'+tx[2]+tx[3]+'</p>'+TR.duo(tx)+'<div id="more-t"></div>'
     +'<h4 class="tr-t">近くと遠く</h4><div class="nf"><span>近く</span><i><u style="left:'+Math.max(4,Math.min(96,50+tr.tilt*125))+'%"></u></i><span>遠く</span></div><p class="pt-l">'+['自分や身近な人の、いまに近いところへ灯りが寄っています。','近いところと遠いところに、同じくらい灯りがあります。','社会や原理の、長く続くところへ灯りが寄っています。'][TR.near(tr.tilt)]+'</p>'
     +'<h4 class="tr-t">広がり</h4><p class="nt-m">'+PT.BR.map(function(b,i){return '<span'+(i===q.b?' class="on" aria-current="true"':'')+'>'+b[0]+'</span>'}).join('')+'</p><p class="pt-l">'+(q.n?'25マスのうち'+q.n+'マスで、幸福を強く感じています。':'')+PT.BR[q.b][3]+'</p>'
     +'<h4 class="tr-t">いちばん強い相</h4><p class="pt-l"><strong>'+PT.name(q)+'</strong>。'+(ks?ks+'に根ざし、':'五つの関係相が、ほぼ同じ強さで、')+(js?js+'で灯ります。':'どの時間相でも同じように灯ります。')+'</p></div>'
-    +'<div class="profile-block"><span class="profile-block-title">関係相 — どこに根ざすか</span>'+K+'</div><div class="profile-block"><span class="profile-block-title">時間相 — いつ開くか</span>'+J+'</div>';
+    +'<div class="profile-block"><span class="profile-block-title">関係相 — どこに根ざすか</span>'+K+'<div id="more-k"></div></div><div class="profile-block"><span class="profile-block-title">時間相 — いつ開くか</span>'+J+'<div id="more-j"></div></div>';
 }
 var PCOL=['255,246,120','255,138,138','120,245,195','30,170,240','255,188,128'];
 var TPAT={1:'5555511111111111111111111',2:'1111155555111111111111111',3:'1111111111111115555511111',4:'5555511311113111131133333',5:'1131155555333331131111311',6:'5555335553335333353333533',7:'5555555555555555555555555'};
@@ -1450,12 +1449,14 @@ function typePic(n){var o=[3,2,1,4,0],h='';for(var r=0;r<5;r++)for(var j=0;j<5;j
   return '<svg class="tp" viewBox="0 0 100 100" role="img" aria-label="'+TYPES[n].name+'の典型的な灯り方">'+h+'</svg>';}
 function _acc(h,x){return x?'<details class="pt-d"><summary>'+h+'</summary><div>'+x+'</div></details>':'';}
 function buildTypeBlock(typeNum){
-  var q=_ty(),tx=TR.X[TR.of([].concat.apply([],scores)).t],me=TR.of([].concat.apply([],scores)).t,h=_acc('「'+tx[0]+'」をひろげるなら','<p class="hyp-para">'+tx[5]+'</p>');
-  q.k.forEach(function(k){var y=K_HYP[k];h+=_acc('「'+KL[k]+'」に根ざす人','<p class="hyp-para">'+y.background+'</p>'+_sub('強み',y.strength)+_sub('気をつけたいこと',y.cost)+_sub('ひろげるなら',y.next)+_sub('思想',PT.KP[k][0])+_sub('キャラクター',PT.KP[k][1]));});
-  q.j.forEach(function(j){var y=J_HYP[j];h+=_acc('「'+JL[j]+'」で灯る人','<p class="hyp-para">'+y.desc+J_FEAT[j][0]+'</p>'+_sub('強み',J_FEAT[j][1])+_sub('気をつけたいこと',y.trade)+_sub('思想',PT.JP[j][0])+_sub('キャラクター',PT.JP[j][1]));});
-  /* 参考：11の地形。自分の結果のあとに置く（答える前に型を見せると、答えが引っぱられるため、入口には出さない） */
-  h+=_acc('11の地形',TR.X.map(function(x,i){return '<details class="ta"><summary>'+TR.svg(TR.M[i])+'<span><b>'+x[0]+(i===me?'<em>'+(isViewingOther?'この人':'あなた')+'</em>':'')+'</b>'+x[1]+'</span></summary><div><p class="hyp-para">'+x[2]+x[3]+'</p>'+TR.duo(x)+'</div></details>';}).join(''));
-  document.getElementById('type-block').innerHTML='<div class="pt-a">'+h+'</div>';return;
+  /* 上の三つの欄（地形・関係相・時間相）それぞれの中に「さらに詳しく」を置く。別の枠にまとめない */
+  var q=_ty(),me=TR.of([].concat.apply([],scores)).t,tx=TR.X[me];
+  function more(id,x){document.getElementById(id).innerHTML=_acc('さらに詳しく',x);}
+  /* 11の地形は自分の結果のあとの参考。答える前に見せると答えが引っぱられるため、入口には出さない */
+  more('more-t',_sub('「'+tx[0]+'」をひろげるなら',tx[5])+'<h4>11の地形</h4>'+TR.X.map(function(x,i){return '<details class="ta"><summary>'+TR.svg(TR.M[i])+'<span><b>'+x[0]+(i===me?'<em>'+(isViewingOther?'この人':'あなた')+'</em>':'')+'</b>'+x[1]+'</span></summary><div><p class="hyp-para">'+x[2]+x[3]+'</p>'+TR.duo(x)+'</div></details>';}).join(''));
+  more('more-k',q.k.map(function(k){var y=K_HYP[k];return _sub('「'+KL[k]+'」に根ざす人',y.background)+_sub('強み',y.strength)+_sub('気をつけたいこと',y.cost)+_sub('ひろげるなら',y.next)+_sub('思想',PT.KP[k][0])+_sub('キャラクター',PT.KP[k][1]);}).join(''));
+  more('more-j',q.j.map(function(j){var y=J_HYP[j];return _sub('「'+JL[j]+'」で灯る人',y.desc+J_FEAT[j][0])+_sub('強み',J_FEAT[j][1])+_sub('気をつけたいこと',y.trade)+_sub('思想',PT.JP[j][0])+_sub('キャラクター',PT.JP[j][1]);}).join(''));
+  return;
   var t=TYPES[typeNum];
   var td=TYPE_DETAILS[typeNum];
   var html='<div class="type-block">'
@@ -1599,7 +1600,6 @@ function showResults(){
   }
 
   document.getElementById('sec-weight').textContent='地形のタイプ';
-  document.getElementById('sec-type').textContent='このタイプをくわしく';
   buildMatrix();
   buildSummary();
   buildProfile(name);
