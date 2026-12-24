@@ -79,14 +79,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <div class="page">
 <h1 id="ttl"></h1>
 <main id="main" hidden>
-<div class="tt" id="tt" role="tablist" aria-label="見せ方"><button type="button" role="tab" id="t-map" aria-controls="p-map">みんなの地図</button><button type="button" role="tab" id="t-art" aria-controls="p-art">チームアート</button><button type="button" role="tab" id="t-tee" aria-controls="p-tee">Tシャツ<small>試作版</small></button></div>
+<div class="tt" id="tt" role="tablist" aria-label="見せ方"><button type="button" role="tab" id="t-map" aria-controls="p-map">みんなの地図</button><button type="button" role="tab" id="t-art" aria-controls="p-art">チームウォール</button><button type="button" role="tab" id="t-tee" aria-controls="p-tee">Tシャツ<small>試作版</small></button></div>
 <div id="p-map" role="tabpanel" aria-labelledby="t-map">
 <div class="ctl"><label id="nl"><input type="checkbox" id="b-n" checked>名前を出す</label></div>
 <div id="wall"></div>
 <figure id="avg"><figcaption>みんなの平均</figcaption><div class="vg"><div class="ay" aria-hidden="true"><i>▲</i>関係相</div><div class="vy" id="avg-y" aria-hidden="true"></div><button type="button" data-pulse="平均の一枚"><canvas></canvas></button><div class="vx" id="avg-x" aria-hidden="true"></div><div class="ax" aria-hidden="true">時間相<i>▶</i></div></div><p class="lg">パネルが明るいほど、強く感じています</p></figure>
 <div id="read"><dl></dl></div>
 </div>
-<div id="p-art" role="tabpanel" aria-labelledby="t-art" hidden><canvas id="art" role="img" aria-label="みんなの幸福の地図でできた、動く筆文字の壁"></canvas><button type="button" id="art-f">全画面で見る</button></div>
+<div id="p-art" role="tabpanel" aria-labelledby="t-art" hidden><canvas id="art" role="img" aria-label="大きな壁のなかで明るく見える、チームの幸福の地図。ゆっくり寄り引きを繰り返す"></canvas><button type="button" id="art-f">全画面で見る</button></div>
 <div id="p-tee" role="tabpanel" aria-labelledby="t-tee" hidden><div id="tee-k" role="group" aria-label="Tシャツの柄"><button type="button" data-k="band">五色の縞</button><button type="button" data-k="map">25マス</button></div><div class="te"><span></span><span></span></div><div id="tee"></div><div class="te"><span></span><span></span></div></div>
 </main>
 <section id="enter" hidden><h1>ハッピーウォール</h1><p>友だちや仲間の幸福の地図を、一枚に並べて見られます。</p><label for="en-c">コード（6文字）</label><input type="text" id="en-c" maxlength="12" autocapitalize="none" autocomplete="off" spellcheck="false"><p id="en-m" role="status">主催者から届いたコードを入れてください。</p><button type="button" class="m" id="en-d">診断して参加する</button><button type="button" id="en-w">みんなの結果を見る</button></section>
@@ -95,7 +95,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <section id="in" hidden><div id="in-q"></div><div class="it"><p>スマホで読んで25問に答えると、<br>自分の結果をのせられます。</p><p>コード <b id="in-c"></b></p><a id="in-a">この端末で診断する</a></div></section>
 <p class="go"><a href="/happiness/">自分の幸福の地図をつくる</a></p>
 </div>
-<dialog id="full" aria-label="チームアート"><canvas></canvas><button type="button" aria-label="とじる">×</button></dialog>
+<dialog id="full" aria-label="チームウォール"><canvas></canvas><button type="button" aria-label="とじる">×</button></dialog>
 <dialog id="big" aria-labelledby="big-n"><div class="bb"><div class="bh"><p id="big-n"></p><button type="button" id="big-x">とじる</button></div><div class="vg"><div class="ay"><i aria-hidden="true">▲</i>関係相</div><div class="vy" id="big-y" aria-hidden="true"></div><div class="vc"><canvas id="big-c" aria-hidden="true"></canvas><div class="vh" id="big-h"></div></div><div class="vx" id="big-xl" aria-hidden="true"></div><div class="ax">時間相<i aria-hidden="true">▶</i></div></div></div></dialog>
 <script>
 /* ハッピーウォール（2026-12-23）。
@@ -267,7 +267,9 @@ function open(s,n,y){$('big-n').textContent='';const q=document.createElement('s
 big.addEventListener('close',()=>{document.documentElement.style.overflow='';const i=els.indexOf(bv);if(i>=0)els.splice(i,1);bv=null});
 big.addEventListener('click',e=>{if(e.target===big)big.close()});$('big-x').onclick=()=>big.close();
 {const lab=(p,a,b,c)=>{const s=document.createElement('span'),m=document.createElement('small');s.textContent=a;m.textContent=b;if(c)s.style.color=m.style.color='rgb('+c+')';s.append(m);p.append(s)};[3,2,1,4,0].forEach(k=>lab($('big-y'),KN[k],KW[k],COL[k]));JN.forEach((j,i)=>lab($('big-xl'),j,JW[i]));$('avg-y').innerHTML=$('big-y').innerHTML;$('avg-x').innerHTML=$('big-xl').innerHTML}
-/* チームアート：作品「The Plurality of Happiness」の壁と同じ筆文字と動きで、のせた人の地図だけを敷き詰める（人数より多いマスは、同じ人がくり返し登場する） */
+/* チームウォール（2026-12-24、旧チームアート）：作品「The Plurality of Happiness」の冒頭と同じく、触らなくても寄り引きを繰り返す。
+   まんなかの明るい範囲が、のせた人の地図（一人一枚ずつ）。範囲は明暗だけで示す（FR を corner か line にすると線で括る）。まわりは合成データの地図で、大きな壁の一部として見せる。
+   進行：チーム → 一人 → 別の一人 → その人の強い一文字 → 一人 → チーム → 大きな壁 → …。全員に順に寄る */
 const ART=(function(){let g=null;const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},frac=x=>((x%1)+1)%1,fr=x=>{const v=Math.sin(x)*43758.5453;return v-Math.floor(v)},TR0=.08,TR1=.6,FD=.2,SPR={};
 function mk(n,size){const k=n/5|0,j=n%5,o=document.createElement('canvas');o.width=o.height=size;const q=o.getContext('2d');q.drawImage(sheet,j*200,(4-POS[k])*200,200,200,size*.04,size*.04,size*.92,size*.92);
   if(size<100){const im=q.getImageData(0,0,size,size),d=im.data;for(let i=3;i<d.length;i+=4)d[i]=255*Math.pow(d[i]/255,1.5);q.putImageData(im,0,0)}
@@ -287,16 +289,43 @@ function portrait(p,x0,y0,size,t,base,set,w){if(base<.004)return;const s=size/5;
   g.globalAlpha=1}
 
 const A=[];let T=2.4,raf=0,last=0;
-function make(cv,vis){const a={cv:cv,g:cv.getContext('2d'),on:false};A.push(a);return a}
-function fit(a){const r=a.cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);if(!r.width||!r.height)return;a.W=r.width;a.H=r.height;a.D=d;const w=Math.round(r.width*d),h=Math.round(r.height*d);if(a.cv.width!==w||a.cv.height!==h){a.cv.width=w;a.cv.height=h}}
-function paint(a){const P=D.p,n=P.length;if(!a.W||!ok)return;g=a.g;g.setTransform(a.D,0,0,a.D,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=BG;g.fillRect(0,0,a.W,a.H);if(!n)return;
-  const z=Math.min(a.W,a.H)/5.12,c=Math.max(1,Math.floor(a.W/z-.1)),r=Math.max(1,Math.floor(a.H/z-.1)),x0=(a.W-c*z)/2,y0=(a.H-r*z)/2,set=spr(z*.82/5*1.08*a.D);let st=1;for(let q=2;q<n;q++){let u=q,v=n;while(v){const t=u%v;u=v;v=t}if(u===1&&Math.abs(q-n*.382)<Math.abs(st-n*.382))st=q}
-  g.globalCompositeOperation='lighter';for(let y=0;y<r;y++)for(let x=0;x<c;x++){const m=P[(x+y*(n>2?st:1))%n];if(!m.ba)m.ba=m.s.map(v=>(v-1)/4);portrait({i:y*c+x,ba:m.ba},x0+(x+.09)*z,y0+(y+.09)*z,z*.82,T,1,set,[x,r-1-y,y*c+x])}
-  g.globalCompositeOperation='source-over'}
-function loop(now){raf=0;const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;T+=dt*.62;let on=false;A.forEach(a=>{if(a.on){paint(a);on=true}});if(on&&(!RM||!ok))raf=requestAnimationFrame(loop)}
+function make(cv){const a={cv:cv,g:cv.getContext('2d'),on:false};A.push(a);return a}
+function fit(a){const r=a.cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);if(!r.width||!r.height)return;a.W=r.width;a.H=r.height;a.D=d;const w=Math.round(r.width*d),h=Math.round(r.height*d);if(a.cv.width!==w||a.cv.height!==h){a.cv.width=w;a.cv.height=h}cam=null}
+const SYN='4544324535334344444344511 4334233544544343443253512 3554522242345344552223314 4244554243333334444434424 5251123233135523234543212 2341123425435535331144434 5343455543354443442233245 4353455453335544443444425 3334445442544344535133525 2342145244145532342452411 4455133343345553534223333 5445425534345453223232353 4444335434244223443344225 5554545442344543253522245 4544245535224454545423134 4444434343224451332123334 3434313234543334532224232 4443334443144444434211155 2522435522234435542124232 5455445555335434443434524 4254435533332335542223124 5533354443544445454234454 5351134254233432543222422 5444434323145424333124523 4454434554223335432251413 3314213231143334333421451 5353434442255225343533325 3553234445323235554333524 4453132442243524333434323 4444345555434324443443415 5554444352355544544453535 4434345443434454555424322 5444324542345223534244525 4243342332234434333243212 5455543353244443433413434 4452345455235534554433134 3254554545544435444243344 4334334353354324533111351 4122333235335225533454511 5455534434254534253544224 4313233233334445234211334 5343454543533232445145333 4423444341345344334442232 5553344554455515543455434 3344315542434451334125121 5555255555455555443445522 4322233121232323212122133 5554355544452444433343344 4444434453423235233133324 4453135553245544535444435 5443344354244434343434343 2522454455344444343133534 5555545555355234554454554 5334143445233434545452543 4453354354545555344554333 3544325532244435543134344 4454424452344335543255542 5445554545444344554544343 5555345554345354554544343 4443455252335444344423424 5544445443444345543133425 5451324442424335543244344 1441224454233334314522342 5321334325344452344234332 5241114342121231221122422 2441233242233335333113213 3443233334143334333132143 3334224433333333333343224 5335245454233445454345332 4454433544244433223225333 5321335431444443333322333 5555345553544433443444525 4344435543533233433444323 5524445234323433335315534 4112315232233334254124232 3555224433444423441233322 5455435434235535433354443 3233433545254435452543131 3243223233432343333213434 4333213451334342433211435 4543335351445444444444232 3433325455555333325333525 4444345553344355554243435 5453334533434354533443424 4243453223233333443243224 5545425553435433434353435 5455435442435534554534242 5545454343344244455524335 5345435445135433433352443 1333324424112221232322422 5321323544354453444332433 4443255454354444344335233 4454234431442434533325523 5554334555234344554544554 5425433444455534444343441 3443323352343344544544434 5321334343325444342333434 5543233235235434535143325 5443243325454554545133425 3333331134233523323332322 5553135445245545553234434 4144333444434325441211313 5443245442444345544544434 4333213341343445532222324 3552254433344341334154422 2332135543343444333414433 5454445443445543533144434 4355544534444333434323555 3343424244433343434214524 3533234443145534333133343 5345355333345335445155353 5155555342155453453223525 5555555334334343424235333 5554323542344344444434434 5442214551344533424333352 5555454555445335554445455 5555434431545554433355424 4452234445544343233222345 4334233235234334332224214 4444334432555445544324543 5344454545555334543334435 4353455552553425553254555 4434435553445443544253222 2324445433143333213422254 5445524433233434443224445 5424435433254542323254343 5444245533345345444235533 5544345544355445552144343 4444533351443334554454443 4112345433233335343232313 4435445535444455543443423 5445434554455515554455434 3453445443334324553253222 5442254353445345555543344 5432344423335345543135434 4533335533143431342143543 4254543351423344343133353 5444345414335223444312224 4453343552455535554545334 4444334452255224234553545'.split(' ').map(x=>[...x].map(v=>(v-1)/4)),GP=.34;
+/* 並べ方：正方形に近く、空きの少ない段組み */
+function grid(n){let b=null;for(let c=1;c<=n;c++){const r=Math.ceil(n/c),q=(c*r-n)*.45+Math.abs(Math.log(c/r/1.15))*2;if(!b||q<b.q)b={c,r,q}}return b||{c:1,r:1}}
+/* lv：0＝大きな壁、1＝チーム、2＝一人、3＝一文字。v＝画面の短い辺に入る枚数 */
+let cam=null,lv=1,who=0,chr=12,ap=2.5,as=0,queue=[],F={out:.2,mate:1,cell:1,fr:1},FR='none';
+const SEQ=[8.4,7.6,7.6,7,4.2,5.6,9.8],LVS=[1,2,2,3,2,1,0],GOAL=[{out:.8,mate:1,cell:1,fr:1},{out:.2,mate:1,cell:1,fr:.85},{out:.07,mate:.1,cell:1,fr:.16},{out:.03,mate:.03,cell:.06,fr:0}];
+function next(){const n=D.p.length;if(!queue.length){queue=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0,t=queue[i];queue[i]=queue[j];queue[j]=t}if(n>1&&queue[0]===who)queue.push(queue.shift())}return queue.shift()}
+function auto(dt){if(RM)return;ap+=dt;if(ap<SEQ[as])return;ap=0;as=(as+1)%SEQ.length;lv=LVS[as];const n=D.p.length;
+  if(as===1||(as===2&&n>1))who=next();
+  if(as===3){const v=D.p[who%n].s,m=Math.max(...v),L=v.map((x,i)=>x===m?i:-1).filter(i=>i>=0);chr=L[Math.random()*L.length|0]}}
+function paint(a,dt){const P=D.p,n=P.length;if(!a.W||!ok)return;g=a.g;g.setTransform(a.D,0,0,a.D,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=BG;g.fillRect(0,0,a.W,a.H);if(!n)return;auto(dt||0);who%=n;
+  const {c,r}=grid(n),W=a.W,H=a.H,M=Math.min(W,H),tv=Math.max(c*M/W,r*M/H)/(n===1?.62:.8),px=who%c,py=who/c|0,
+    G=lv===3?[px+.09+(chr%5+.5)*.164,py+.09+(4-POS[chr/5|0]+.5)*.164,.164/.6]:lv===2?[px+.5,py+.5,.82/.84]:[c/2,r/2,lv?tv:Math.max(tv*2.6,7)];
+  /* 寄り引きは三段のなめらかな追従：ゆっくり動き出し、ゆっくり着く */
+  const K=RM?1:1-Math.exp(-(dt||0)*1.86),tg=[G[0],G[1],Math.log(G[2])];if(!cam)cam=[tg.slice(),tg.slice(),tg.slice()];for(let i=0;i<3;i++){cam[0][i]+=(tg[i]-cam[0][i])*K;cam[1][i]+=(cam[0][i]-cam[1][i])*K;cam[2][i]+=(cam[1][i]-cam[2][i])*K}
+  for(const k in F)F[k]+=(GOAL[lv][k]-F[k])*(RM?1:1-Math.exp(-(dt||0)*1.3));
+  const [cx,cy,l]=cam[2],z=M/Math.exp(l),X=x=>W/2+(x-cx)*z,Y=y=>H/2+(y-cy)*z,set=spr(z*.82/5*1.08*a.D),
+    wx=i=>i<0?i-GP:i>=c?i+GP:i,wy=j=>j<0?j-GP:j>=r?j+GP:j,i0=Math.floor(cx-W/2/z)-1,i1=Math.ceil(cx+W/2/z)+1,j0=Math.floor(cy-H/2/z)-1,j1=Math.ceil(cy+H/2/z)+1;
+  g.globalCompositeOperation='lighter';
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=X(wx(i)+.09),y=Y(wy(j)+.09),q=z*.82;if(x>W||y>H||x+q<0||y+q<0)continue;const m=i>=0&&i<c&&j>=0&&j<r?j*c+i:-1,w=[i+12,r+11-j,m>=0&&m<n?m:(i+50)*97+j+50];
+    if(m>=0&&m<n){const p=P[m];if(!p.ba)p.ba=p.s.map(v=>(v-1)/4);const sel=m===who;
+      if(sel&&F.cell<.995){const s=q/5;for(let k=0;k<5;k++){const st=rowState({i:m},k,T,w);for(let u=0;u<5;u++){const e=k*5+u;cellDraw(k,u,x+(u+.5)*s,y+(4-POS[k]+.5)*s,s,T,(e===chr?1:F.cell)*LVC[Math.round(p.ba[e]*4)],set,st,p.ba[e]>=LITC)}}g.globalAlpha=1}
+      else portrait({i:m,ba:p.ba},x,y,q,T,sel?1:F.mate,set,w)}
+    else{const d=Math.max(-i,i-c+1,-j,j-r+1,0),b=F.out*Math.pow(Math.max(0,1-d/16),1.3);if(b<.004)continue;const h=Math.floor(fr(i*12.9898+j*78.233+3.7)*SYN.length);portrait({i:w[2],ba:SYN[h]},x,y,q,T,b,set,w)}}
+  g.globalCompositeOperation='source-over';
+  /* チームの範囲を括る。最後の段が短いときは、その形に沿う */
+  if(F.fr>.01&&FR!=='none'){const e=FR==='line'?.05:.09,f=n-(r-1)*c,V=[[-e,-e],[c+e,-e]];if(f<c)V.push([c+e,r-1+e*.3],[f+e*.3,r-1+e*.3],[f+e*.3,r+e]);else V.push([c+e,r+e]);V.push([-e,r+e]);const Q=V.map(p=>[X(p[0]),Y(p[1])]);
+    g.globalAlpha=F.fr;g.strokeStyle='#f3f0e6';g.lineWidth=Math.max(1.2,Math.min(2.4,z*.014));g.lineJoin=g.lineCap='round';g.beginPath();
+    if(FR==='line'){Q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()}
+    else Q.forEach((p,i)=>{const o=Q[(i+Q.length-1)%Q.length],u=Q[(i+1)%Q.length],t=(b)=>{const d=Math.hypot(b[0]-p[0],b[1]-p[1])||1,m=Math.min(z*.26,d/2);return[p[0]+(b[0]-p[0])/d*m,p[1]+(b[1]-p[1])/d*m]},A1=t(o),B1=t(u);g.moveTo(A1[0],A1[1]);g.lineTo(p[0],p[1]);g.lineTo(B1[0],B1[1])});
+    g.stroke();g.globalAlpha=1}}
+function loop(now){raf=0;const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;T+=dt*.62;let on=false;A.forEach(a=>{if(a.on){paint(a,dt);on=true}});if(on&&(!RM||!ok))raf=requestAnimationFrame(loop)}
 function run(){if(!raf&&A.some(a=>a.on)){last=performance.now();raf=requestAnimationFrame(loop)}}
 addEventListener('resize',()=>{A.forEach(a=>{if(a.on)fit(a)});run()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
-return {make,show(a,f){a.on=f;if(f){fit(a);run()}},run}})();
+return {make,frame(x){if(x){FR=x;run()}return FR},see(k){lv=LVS[as=k];ap=0},show(a,f){a.on=f;if(f){fit(a);run()}},run}})();
 /* Tシャツ（試作版、2026-12-24）：一人の結果を五色の縞か25マスの柄のTシャツにして、人に着せて並べる。
    縞＝関係相（上から 理・共・他・合・自）、明るさ＝相の平均点（人との差が見えるように、差を広げてある）。
    並びは、上の列ほど明るさ・下の列ほど落ち着き、左ほど調和（25マスの強弱がそろう）・右ほど際立ち */
