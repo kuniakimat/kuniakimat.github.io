@@ -1568,7 +1568,7 @@ function buildNextHappiness(keep){
   var box=document.getElementById('next-happiness-block');
   var cn='「'+CELL_K[c.ki+'-'+c.ji]+'」',
     say=_nowPicked?'あなたが選んだ、幸福の中心は'+cn+'。':sure?'あなたの幸福の中心は'+cn+'。強く感じている字のなかでも、縦と横のまわりまで明るいところです。':ties===25?'25の幸福を、どれも同じ強さで感じています。中心だと思う字を、地図から一つ押してください。':'あなたの幸福の中心になりそうな字が、'+ties+'つあります。しっくりくる字を、地図から一つ押してください。';
-  say='<p class="nc">'+say+'<br>枠が光る二つが、次にひらく幸福です。</p>';
+  say='<p class="nc">'+say+'<br>枠が光る二つを、次にひらいてみてはどうでしょうか。</p>';
   box.innerHTML=p+say+'<div class="nm" role="group" aria-label="地図の上での、コア・拡張・跳躍の位置"><div class="nmap"><canvas aria-hidden="true"></canvas><div class="nhit">'+m+'</div></div><ul class="nl">'+lg+'</ul></div>'+(sure?'<p class="nr">コアは、地図の明るい字を押すと選び直せます。</p>':'<div class="nr"></div>')+cards;
   try{HFDyn.still(box.querySelector('.nmap canvas'),scores,190);[].forEach.call(box.querySelectorAll('canvas.chip'),function(x){HFDyn.chip(x,+x.dataset.k,+x.dataset.j,48);});}catch(e){}
   [].forEach.call(box.querySelectorAll('.nm button'),function(b){b.onclick=function(){var q=b.dataset.c.split('-');_now={ki:+q[0],ji:+q[1]};_nowPicked=true;buildNextHappiness(true);var z=box.querySelector('[data-c="'+b.dataset.c+'"]');if(z)z.focus({preventScroll:true});};});
