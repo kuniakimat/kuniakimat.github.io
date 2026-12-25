@@ -131,13 +131,15 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 .nmap{position:relative;flex:none;width:190px;height:190px}.nmap canvas{display:block;width:100%;height:100%}
 .nhit{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
 .nhit button,.nhit span{position:relative;border:0;padding:0;margin:0;background:none;border-radius:4px}.nhit button{cursor:pointer}
-.nhit .m0::after,.nhit .m1::after,.nhit .m2::after{content:'';position:absolute;inset:0;border-radius:5px;border:2px solid #fff}.nhit .m1::after{border-width:1.5px;border-color:rgba(255,255,255,.8)}.nhit .m2::after{border:1.5px dashed rgba(255,255,255,.85)}
+.nhit .m0::after,.nhit .m1::after,.nhit .m2::after{content:'';position:absolute;inset:0;border-radius:5px;border:2px solid #fff}.nhit .m1::after{box-shadow:0 0 8px rgba(255,255,255,.55)}.nhit .m2::after{border-style:dashed;box-shadow:0 0 8px rgba(255,255,255,.4)}
 .nhit button:focus-visible{outline:3px solid #9cf;outline-offset:1px}
 .nl{list-style:none;margin:0;padding:0;display:grid;gap:15px;min-width:0}.nl li{display:flex;align-items:center;gap:12px;font-size:12px;line-height:1.5;color:#b5b2a8}.nl b{display:block;font-size:14px;font-weight:500;color:#f3f0e6}
 .chip{flex:none;display:block;width:48px;height:48px;border-radius:5px}.nl .chip{width:40px;height:40px}
 .nl .m0{outline:2px solid #fff;outline-offset:2px}.nl .m1{outline:1.5px solid rgba(255,255,255,.8);outline-offset:2px}.nl .m2{outline:1.5px dashed rgba(255,255,255,.85);outline-offset:2px}
 @media(max-width:350px){.nm{gap:16px}.nmap{width:160px;height:160px}.nl li{gap:9px}}
-.nc{font-size:13px;line-height:1.7;color:#b5b2a8;margin:16px 0 28px}
+#next-happiness-block .nc{font-size:16px;line-height:1.85;color:#e4e1d8;margin:14px 0 0;text-wrap:pretty}#next-happiness-block .nr{font-size:13px;line-height:1.7;color:#b5b2a8;margin:18px 0 28px}
+@keyframes nring{0%,100%{opacity:1}50%{opacity:.15}}@keyframes nline{0%,100%{outline-color:#fff}50%{outline-color:rgba(255,255,255,.15)}}
+@media(prefers-reduced-motion:no-preference){.nhit .m1::after,.nhit .m2::after{animation:nring 2.4s ease-in-out infinite}.nl .m1,.nl .m2{animation:nline 2.4s ease-in-out infinite}}
 .nx{background:#141414;border-radius:8px;padding:20px;margin:0 0 14px}.nh{display:flex;gap:12px;align-items:center}.nh em{flex:none;min-width:52px;font-style:normal;font-size:14px;font-weight:600;color:rgb(var(--c))}.nh i{flex:none;width:52px;height:52px;border-radius:6px;display:grid;place-items:center;font:700 28px/1 'Shippori Mincho','Hiragino Mincho ProN',serif}.nh .on{background:rgb(var(--c));color:#07080c}.nh .mid{background:rgba(var(--c),.3);color:rgb(var(--c));box-shadow:inset 0 0 0 2px rgb(var(--c))}.nh b{font-size:17px;font-weight:500;color:#f3f0e6;line-height:1.4}.nh small{display:block;font-size:12px;font-weight:400;color:#bdbdbd}.nx p{font-size:14px;line-height:1.85;color:#ccc;margin:14px 0 0}.ne{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #333;font-size:14px;line-height:1.8;color:#e9e6dc}.ne strong{display:block;font-size:12px;font-weight:500;color:rgb(var(--c))}.ch>h2{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:26px;font-weight:700;line-height:1.35;color:#f3f0e6;margin:0 0 20px}.ch>h2+.sec{margin-top:0}
 .ch .sec{font-size:16px!important;color:#e9e6dc!important;letter-spacing:.02em;margin-top:40px}.ch>h2+.sec,.core-box .sec{margin-top:0!important}
 .ch-l{font-size:14px;line-height:1.8;color:#ccc;margin:-8px 0 22px}
@@ -1564,7 +1566,10 @@ function buildNextHappiness(keep){
     var jump=a[0]==='跳躍',g=jump?c:_bridge(k,c,mx)||c,ck=CELL_K[k.ki+'-'+k.ji];
     cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><canvas class="chip" data-k="'+k.ki+'" data-j="'+k.ji+'" role="img" aria-label="'+ck+'"></canvas><b>'+CELL_NAMES[k.ki][k.ji]+'<small><em>'+a[0]+'</em>'+a[2]+'</small></b></div><p>'+_txt(k)+'</p>'+_scene(k)+_advice(g,k,jump)+_acts(k)+'</div>';});
   var box=document.getElementById('next-happiness-block');
-  box.innerHTML=p+'<div class="nm" role="group" aria-label="地図の上での、コア・拡張・跳躍の位置"><div class="nmap"><canvas aria-hidden="true"></canvas><div class="nhit">'+m+'</div></div><ul class="nl">'+lg+'</ul></div><p class="nc">'+(sure?(_nowPicked?'あなたが選んだコアです。押せば選び直せます':'いちばん強く、縦と横の並びも強いマスです。押せば選び直せます'):ties===25?'どのマスも同じ強さです。いちばんしっくりくる字を押してください':'同じ強さのマスが'+ties+'つあります。いちばんしっくりくる字を押してください')+'</p>'+cards;
+  var cn='「'+CELL_K[c.ki+'-'+c.ji]+'」',
+    say=_nowPicked?'あなたが選んだ、幸福の中心は'+cn+'。':sure?'あなたの幸福の中心は'+cn+'。強く感じている字のなかでも、縦と横のまわりまで明るいところです。':ties===25?'25の幸福を、どれも同じ強さで感じています。中心だと思う字を、地図から一つ押してください。':'あなたの幸福の中心になりそうな字が、'+ties+'つあります。しっくりくる字を、地図から一つ押してください。';
+  say='<p class="nc">'+say+'<br>枠が光る二つが、次にひらく幸福です。</p>';
+  box.innerHTML=p+say+'<div class="nm" role="group" aria-label="地図の上での、コア・拡張・跳躍の位置"><div class="nmap"><canvas aria-hidden="true"></canvas><div class="nhit">'+m+'</div></div><ul class="nl">'+lg+'</ul></div>'+(sure?'<p class="nr">コアは、地図の明るい字を押すと選び直せます。</p>':'<div class="nr"></div>')+cards;
   try{HFDyn.still(box.querySelector('.nmap canvas'),scores,190);[].forEach.call(box.querySelectorAll('canvas.chip'),function(x){HFDyn.chip(x,+x.dataset.k,+x.dataset.j,48);});}catch(e){}
   [].forEach.call(box.querySelectorAll('.nm button'),function(b){b.onclick=function(){var q=b.dataset.c.split('-');_now={ki:+q[0],ji:+q[1]};_nowPicked=true;buildNextHappiness(true);var z=box.querySelector('[data-c="'+b.dataset.c+'"]');if(z)z.focus({preventScroll:true});};});
 }
