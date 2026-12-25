@@ -642,7 +642,7 @@ a{color:inherit!important}
 #pg-land{padding:0 0 40px}#pg-land .beta-banner{margin-top:32px}
 #lw{display:block;width:100%}.lw-t{max-width:430px}.lw-t .land-title{font-size:clamp(33px,9.2vw,46px);line-height:1.25;margin:0 0 14px}.lw-t .land-lead{font-size:15px;line-height:1.85;color:#d6d3ca!important;margin:0 0 24px}
 .lw-go{display:flex;gap:10px}.lw-go input{flex:1;min-width:0;height:52px;padding:0 14px;font:16px 'Noto Sans JP',sans-serif;background:#18181b;border:1px solid #55534e;border-radius:0;color:#eee;box-sizing:border-box}.lw-go input::placeholder{color:#a9a69e}.lw-go .btn{flex:none;height:52px;padding:0 26px;font-size:16px;font-weight:700;background:#eeece6!important}.lw-t .tst{margin:14px 0 0;color:#b9b6ae}
-@media(min-width:900px){#pg-land.on{display:grid;grid-template-columns:minmax(0,520px) minmax(0,430px);justify-content:center;align-items:center;column-gap:72px;padding-top:40px}.lw-t{padding:0;margin:0}#pg-land>.wrap:last-child{grid-column:1/-1;width:100%}}</style></head>
+@media(min-width:900px){#pg-land.on{display:grid;grid-template-columns:minmax(0,520px) minmax(0,430px);justify-content:center;align-items:center;column-gap:72px;padding-top:40px}.lw-t{padding:0;margin:0}#pg-land>.wrap:last-child{grid-column:1/-1;width:100%}}.kp.ks{text-align:left;margin:0 0 30px}#ch-share .shr.ks{padding:0 0 6px}#bm-note:empty{display:none}#ch-share #bm-note{margin:14px 0;color:#f0ede4;font-size:14px}#ch-share .ks .shb-row{margin-bottom:14px}.ch h2.ks2{margin-top:44px;padding-top:32px;border-top:1px solid #3a3c45}</style></head>
 <body>
 <div id="prog" style="width:0%"></div>
 
@@ -688,8 +688,8 @@ a{color:inherit!important}
         <div class="vg"><div class="ay"><b>世界の原理</b>関係相<b>自分自身</b></div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax"><b>今この瞬間</b>時間相<b>時を超えて</b></div></div>
     <div class="hf-room" id="room-top" hidden></div>
     <div id="summary-block" style="margin-top:20px"></div>
-    <div class="kp" id="kp"><button type="button" onclick="keepMap()"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>この地図を画像で残す</button><p>次に受けたとき、二枚を並べて変化を見られます。</p></div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="結果の内容"><button type="button" role="tab" id="tab-read" aria-controls="ch-read">読み解く</button><button type="button" role="tab" id="tab-next" aria-controls="ch-next">拡張へのヒント</button><button type="button" role="tab" id="tab-share" aria-controls="ch-share">共有する</button><button type="button" role="tab" id="tab-more" aria-controls="ch-more">もっと知る</button></div>
+    <div class="kp" id="kp"><button type="button" onclick="keepMap(this)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>この地図を画像で残す</button><p>次に受けたとき、二枚を並べて変化を見られます。</p></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="結果の内容"><button type="button" role="tab" id="tab-read" aria-controls="ch-read">読み解く</button><button type="button" role="tab" id="tab-next" aria-controls="ch-next">拡張へのヒント</button><button type="button" role="tab" id="tab-share" aria-controls="ch-share">保存・共有</button><button type="button" role="tab" id="tab-more" aria-controls="ch-more">もっと知る</button></div>
     <section class="ch" id="ch-read" role="tabpanel" aria-labelledby="tab-read">
       <h2>あなたの幸福を読み解く</h2>
     <span class="sec" id="sec-weight">あなたの幸福の重心</span>
@@ -705,7 +705,10 @@ a{color:inherit!important}
       <button onclick="startOwnQuiz()" style="background:#111;color:#fff;border:none;padding:12px 28px;font-size:13px;letter-spacing:.1em;cursor:pointer;font-family:'Noto Sans JP',sans-serif">自分の地図を作る →</button>
     </div>
     <section class="ch" id="ch-share" role="tabpanel" aria-labelledby="tab-share">
-      <h2>友だちにすすめる</h2>
+      <h2>この結果を残す</h2>
+      <div class="kp ks"><button type="button" onclick="keepMap(this)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>地図を画像で残す</button></div>
+      <div class="shr ks"><h3>あとで、もう一度開く</h3><p>自分用のリンクです。開くと、この結果がそのまま出ます。ほかの端末でも開けます。</p><div class="shb-row"><button type="button" class="shb-main" id="own-copy" onclick="_copy(buildOwnURL(),'own-copy')">自分用リンクをコピー</button><button type="button" class="shb-sub" onclick="readyBookmark()">ブックマークする</button></div><p id="bm-note" role="status"></p><p>この端末では、はじめの画面の「前回の結果を見る」からも開けます。</p></div>
+      <h2 class="ks2">友だちにすすめる</h2>
       <div id="share-section" style="display:none">
         <div class="shr"><label class="shc"><input type="checkbox" id="sh-mine"><span>自分の結果も見せる</span></label><p id="sh-note" role="status"></p><div class="shb-row"><button type="button" class="shb-main" id="copy-btn" onclick="_copy(_shareUrl(shKind()),'copy-btn')">リンクをコピー</button><button type="button" class="shb-sub" onclick="showShareQR(shKind())">QRを表示</button><button type="button" class="shb-sub share-native" style="display:none" onclick="sendShare(shKind())">LINEなどで送る</button></div></div>
       </div>
@@ -790,7 +793,7 @@ function getURLParam(name){
   }
 }
 var viewingUUID=getURLParam('uuid');
-var isViewingOther=!!(viewingUUID && viewingUUID!==myUUID);
+var isViewingOther=!!(viewingUUID && viewingUUID!==myUUID && getURLParam('mine')!=='1');
 
 /* ── 他者閲覧バナー設定 ────────────────────────────── */
 window.addEventListener('DOMContentLoaded',function(){
@@ -820,9 +823,18 @@ function buildShareURL(){
   for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)s.push(scores[ki][ji]);
   return b.o+b.p+'?uuid='+myUUID+'&v=7&s='+s.join(',');
 }
+/* 自分用のリンク。mine=1 が付くと、ほかの端末でも本人の結果として開く。x は十の相の答え（地形や相が同点のときに使う） */
+function buildOwnURL(){var x='';['k','j'].forEach(function(p){for(var i=0;i<5;i++)x+=ext[p+i]||0;});return buildShareURL()+'&mine=1&x='+x;}
+function readyBookmark(){
+  var n=document.getElementById('bm-note');
+  try{history.replaceState(null,'',buildOwnURL());n.textContent='アドレスを、あなたの結果のものに切り替えました。ブラウザのメニューから、ブックマーク（お気に入り）に追加してください。';}
+  catch(e){n.textContent='このブラウザでは切り替えられませんでした。上の「自分用リンクをコピー」を使ってください。';}
+}
+/* 結果リンクの印を住所から外す。会の合言葉などは残す */
+function dropLink(){try{var u=new URL(location.href);if(!u.searchParams.has('s'))return;['uuid','s','v','mine','x'].forEach(function(k){u.searchParams.delete(k);});history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}}
 function buildInviteURL(){var b=_origin();return b.o+b.p+'?from=invite';}
 function _shareUrl(kind){return kind==='invite'?buildInviteURL():buildShareURL();}
-var _lbl={'copy-btn':'リンクをコピー','shqr-copy':'URLをコピー'};
+var _lbl={'copy-btn':'リンクをコピー','own-copy':'自分用リンクをコピー','shqr-copy':'URLをコピー'};
 function shKind(){return document.getElementById('sh-mine').checked?'result':'invite';}
 function shNote(){document.getElementById('sh-note').textContent=shKind()==='result'?'相手は、あなたの地図を見てから診断に進めます。':'診断のはじまりの画面だけが届きます。あなたの結果は見えません。';}
 function _done(id){var btn=document.getElementById(id);if(btn){btn.textContent='コピーしました ✓';setTimeout(function(){btn.textContent=_lbl[id]||'URLをコピー';},2500);}}
@@ -861,7 +873,7 @@ window.addEventListener('DOMContentLoaded',function(){
   if(navigator.share){var n=document.querySelectorAll('.share-native');for(var i=0;i<n.length;i++)n[i].style.display='';}
 });
 /* ページ全体の「このページを共有」は常に入口URL（結果を含めない） */
-window.__qrsUrl=function(){var u=new URL(location.href);u.searchParams.delete('uuid');u.searchParams.delete('s');u.searchParams.delete('v');u.searchParams.delete('from');u.searchParams.delete('room');u.hash='';return u.toString();};
+window.__qrsUrl=function(){var u=new URL(location.href);u.searchParams.delete('uuid');u.searchParams.delete('s');u.searchParams.delete('v');u.searchParams.delete('mine');u.searchParams.delete('x');u.searchParams.delete('from');u.searchParams.delete('room');u.hash='';return u.toString();};
 var as=null,ageEl=null,genderEl=null;
 
 
@@ -1034,6 +1046,11 @@ window.addEventListener('DOMContentLoaded',function(){
   initScores();
   for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)scores[ki][ji]=vals[ki*5+ji]||0;
   userName='';
+  if(!isViewingOther){ /* 本人の結果：リンクの十の相と、この端末の記録にある名前を戻す */
+    var xm=qs.match(/[?&]x=([0-5]{10})(?![0-9])/);
+    if(xm)for(var xi=0;xi<10;xi++)if(+xm[1][xi])ext[(xi<5?'k':'j')+xi%5]=+xm[1][xi];
+    try{var rec=(JSON.parse(localStorage.getItem('hf-next-results')||'[]')||[]).filter(function(q){return q&&q.s&&q.s.join()===vals.join();})[0];if(rec){userName=rec.name||'';ext=rec.x||ext;}}catch(e){}
+  }
   quizPages=[ALL_CELLS.slice(0,5),ALL_CELLS.slice(5,10),ALL_CELLS.slice(10,15),ALL_CELLS.slice(15,20),ALL_CELLS.slice(20,25)];
   showResults();
 });
@@ -1699,6 +1716,8 @@ function showResults(){
 }
 
 function restart(){
+  if(isViewingOther){startOwnQuiz();return;}
+  dropLink();document.getElementById('bm-note').textContent='';
   initScores();quizPages=[];curScreen=0;userName='';
   document.getElementById('prog').style.width='0%';
   document.getElementById('start-btn').disabled=false;
@@ -1792,7 +1811,7 @@ function buildDetailPage(){
 </script>
 <script>document.getElementById("sh-mine").onchange=shNote;shNote();var _tabs=[].slice.call(document.querySelectorAll("#tabs [role=tab]"));
 function hfTab(n,go){var v=_tabs.filter(function(b){return !b.hidden;}),c=_tabs[n];_tabs.forEach(function(b){var s=b===c;b.setAttribute("aria-selected",s);b.tabIndex=s?0:-1;document.getElementById(b.getAttribute("aria-controls")).hidden=!s;});
-  var x=v[v.indexOf(c)+1],g=document.getElementById("tab-go");g.hidden=!x;if(x){g.textContent=x.textContent+" →";g.onclick=function(){hfTab(_tabs.indexOf(x),1);};}
+  var x=v[v.indexOf(c)+1],g=document.getElementById("tab-go");g.hidden=!x;if(x){g.textContent="「"+x.textContent+"」のタブへ →";g.onclick=function(){hfTab(_tabs.indexOf(x),1);};}
   if(go){var e=document.getElementById("tabs"),y=e.parentNode.querySelector(".ch:not([hidden])").getBoundingClientRect().top+scrollY-e.offsetHeight;if(scrollY>y)scrollTo(0,y);if(go===2)c.focus({preventScroll:true});}}
 _tabs.forEach(function(b,i){b.onclick=function(){hfTab(i,1);};b.onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;var v=_tabs.filter(function(q){return !q.hidden;});hfTab(_tabs.indexOf(v[(v.indexOf(b)+d+v.length)%v.length]),2);};});hfTab(0);</script>
 <script>
@@ -1827,8 +1846,8 @@ const im=new Image();im.onload=()=>{for(let n=0;n<25;n++){const k=n/5|0,j=n%5;[[
 <script>
 /* 地図を一枚の画像にする。画像はこの端末の中で作り、どこにも送らない */
 var _kb=0;
-function keepMap(){
-  if(_kb)return;_kb=1;var bt=document.querySelector('#kp button').lastChild,bl=bt.nodeValue;bt.nodeValue='画像をつくっています…';setTimeout(function(){try{_keep(function(){_kb=0;bt.nodeValue=bl})}catch(e){_kb=0;bt.nodeValue=bl}},30);
+function keepMap(b){
+  if(_kb)return;_kb=1;var bt=b.lastChild,bl=bt.nodeValue;bt.nodeValue='画像をつくっています…';setTimeout(function(){try{_keep(function(){_kb=0;bt.nodeValue=bl})}catch(e){_kb=0;bt.nodeValue=bl}},30);
 }
 function _keep(done){
   var c=HFDyn.shot(),COL=HFDyn.cols(),W=1080,H=1500,q=document.createElement('canvas');q.width=W;q.height=H;var g=q.getContext('2d'),F='"Noto Sans JP","Hiragino Sans",sans-serif',M='"Shippori Mincho","Hiragino Mincho ProN",serif';
