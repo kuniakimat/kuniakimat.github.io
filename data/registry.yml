@@ -72,6 +72,13 @@ app-plurality:
   related: [app-happiness, app-kofukukan]
   status: public
 
+app-lab:
+  title: 公開前のプロトタイプや新作
+  kind: app
+  url: /lab/
+  summary: 作業中のものと新作の置き場
+  status: preview
+
 app-societalstrategy:
   title: 社会戦略フォーラム ライブラリ
   kind: app
