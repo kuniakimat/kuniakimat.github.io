@@ -96,7 +96,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <section id="enter" hidden><h1>ハッピーウォール</h1><p>友だちや仲間の幸福の地図を、一枚に並べて見られます。</p><label for="en-c">コード（6文字）</label><input type="text" id="en-c" maxlength="12" autocapitalize="none" autocomplete="off" spellcheck="false"><p id="en-m" role="status">主催者から届いたコードを入れてください。</p><button type="button" class="m" id="en-d">診断して参加する</button><button type="button" id="en-w">みんなの結果を見る</button></section>
 <p id="none" hidden>このハッピーウォールを開けませんでした。リンクをもう一度確かめてください。</p>
 <p id="wait" hidden>まだ誰ものせていません</p>
-<section id="in" hidden><div id="in-q"></div><div class="it"><p>スマホで読んで25問に答えると、<br>自分の結果をのせられます。</p><p>コード <b id="in-c"></b></p><a id="in-a">この端末で診断する</a></div></section>
+<section id="in" hidden><div id="in-q"></div><div class="it"><p>スマホで読んで39問に答えると、<br>自分の結果をのせられます。</p><p>コード <b id="in-c"></b></p><a id="in-a">この端末で診断する</a></div></section>
 <p class="go"><a href="/happiness/" id="go-h">自分の幸福の地図をつくる</a></p>
 </div>
 <dialog id="shd" aria-labelledby="sht"><h2 id="sht"></h2><div id="shq"></div><p id="shn"></p><p id="shu" hidden></p><div class="shb"><button type="button" class="m" id="shs">送る</button><button type="button" id="shc">リンクをコピー</button><button type="button" id="shx">とじる</button></div></dialog>
@@ -118,7 +118,7 @@ function parse(){const m=/[#&]g=1\.([A-Za-z0-9_-]*)((?:\.[A-Za-z0-9_-]+)+)/.exec
 /* 主催者の鍵：管理画面の「名前つきでひらく」から開いたときだけ #…&k= で届く。すぐURLから消し、このタブの中だけに置く（シェアするリンクには入らない） */
 function hostKey(){let k='';const m=/&k=([a-z2-9]{24})(?![a-z0-9])/.exec(location.hash);if(/&k=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&k=[^&]*/g,''))}catch(e){}
   if(!ROOM)return '';try{if(m)sessionStorage.setItem('hf-host-'+ROOM,m[1]);k=sessionStorage.getItem('hf-host-'+ROOM)||''}catch(e){k=m?m[1]:''}return k}
-const NX=/[#&]n=1(?![0-9])/.test(location.hash),HP=NX?'/happiness-next/':'/happiness/',$=id=>document.getElementById(id),EP='https://script.google.com/macros/s/AKfycbwTM1VhCrarem24tT2ertwo4ViNMbhhlPqiuo6CQv0D-3RGaFLG3xApMaoYn5OJu8-cMg/exec',RM_=/[#&]r=([a-z2-9]{6})(?![a-z0-9])/.exec(location.hash),ROOM=RM_?RM_[1]:'',HK=hostKey(),D=ROOM?{t:'',p:[]}:parse();
+const NX=!/[#&]n=0(?![0-9])/.test(location.hash),HP='/happiness/',$=id=>document.getElementById(id),EP='https://script.google.com/macros/s/AKfycbwTM1VhCrarem24tT2ertwo4ViNMbhhlPqiuo6CQv0D-3RGaFLG3xApMaoYn5OJu8-cMg/exec',RM_=/[#&]r=([a-z2-9]{6})(?![a-z0-9])/.exec(location.hash),ROOM=RM_?RM_[1]:'',HK=hostKey(),D=ROOM?{t:'',p:[]}:parse();
 if(!D){if(location.hash.length>2){$('none').hidden=false;return}
   $('enter').hidden=false;document.querySelector('.go').hidden=true;const go=f=>{const c=$('en-c').value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,''),m=$('en-m');if(!/^[a-z2-9]{6}$/.test(c)){m.textContent='コードは英数字6文字です。';$('en-c').focus();return}m.textContent='確かめています…';
     fetch(EP+'?r='+c).then(x=>x.json()).then(d=>{if(!d.ok){m.textContent='このコードのハッピーウォールは見つかりませんでした。';return}f(c)}).catch(()=>{m.textContent='つながりませんでした。もう一度押してください。'})};
