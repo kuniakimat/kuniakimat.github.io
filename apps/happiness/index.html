@@ -98,7 +98,7 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 .ay,.ax{display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Hiragino Sans','Noto Sans JP',sans-serif;font-size:12px;letter-spacing:.14em;color:#d6d3c9;white-space:nowrap}.ay{writing-mode:vertical-rl}.ax{grid-column:3;margin-top:4px}
 .ay::before,.ax::after{content:'';flex:1;background:#6e6c66}.ay::after,.ax::before{content:'';flex:1;background:#6e6c66}.ay::before,.ay::after{width:1px}.ax::before,.ax::after{height:1px}
 .ay b,.ax b{font-weight:500;letter-spacing:.04em;color:#f3f0e6}.ay b:first-child,.ax b:first-child{order:-1}.ay b:last-child,.ax b:last-child{order:1}
-.mx{margin:18px 0 0;font-size:clamp(14px,1.8vw,15px);line-height:1.85;color:#d6d3c9;text-wrap:pretty}.mx p{margin:0 0 10px}
+.mx{margin:18px 0 0;font-size:clamp(14px,1.8vw,15px);line-height:1.85;color:#d6d3c9;text-wrap:pretty}.mx p{margin:0 0 10px}.kp{margin:18px 0 0;text-align:center}.kp button,.kpv button,.kpv a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border:1px solid #8a8a8a;border-radius:23px;background:none;color:#f0f0f0;font:500 15px/1.4 'Noto Sans JP',sans-serif;cursor:pointer;text-decoration:none}.kp svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}.kp p{font-size:13px;line-height:1.7;color:#bdbdbd;margin:8px 0 0}.kpv{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;overflow:auto}.kpv img{max-width:min(92vw,460px);max-height:68vh;border:1px solid #333;-webkit-touch-callout:default}.kpv p{margin:0;color:#e8e8e8;font-size:15px;line-height:1.7;text-align:center}.kpv div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.kpv a.go,.kpv button.go{background:#f0f0f0;color:#111;border-color:#f0f0f0}@media print{.kp,.kpv{display:none}}.mx+.res-h{margin-top:28px}
 .ay i,.ax i{font-style:normal;font-size:9px;line-height:1;margin:-8px;color:#a5a29a}.ay i{order:-1}.ax i{order:3}
 .vy{display:grid;grid-template-rows:repeat(5,1fr)}.vx{grid-column:3;display:grid;grid-template-columns:repeat(5,1fr)}
 .vy span,.vx span{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:17px;line-height:1.25;color:#e6e3da}.vy small,.vx small{font-family:'Hiragino Sans','Noto Sans JP',sans-serif;font-size:11px;color:#b5b2a8;white-space:nowrap}
@@ -676,11 +676,12 @@ a{color:inherit!important}
 
 <div id="pg-res" class="scr">
   <div class="wrap">
-    <h2 class="res-h" id="res-h" style="margin-bottom:0">あなたの幸福地図</h2>
     <div class="mx"><p>縦軸は、何との関わりに幸福を感じるか。<br>横軸は、どのような時間のあり方に幸福を感じるか。</p><p>左下には自分自身の今この瞬間の幸福があり、右上には時を超えて変わらない原理に触れる幸福があります。</p><p>明るいマスほど、<span id="mx-w">あなた</span>が強く幸福を感じる領域です。</p></div>
-    <div class="vg"><div class="ay"><b>世界の原理</b>関係相<b>自分自身</b></div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax"><b>今この瞬間</b>時間相<b>時を超えて</b></div></div>
+    <h2 class="res-h" id="res-h" style="margin-bottom:0">あなたの幸福地図</h2>
+        <div class="vg"><div class="ay"><b>世界の原理</b>関係相<b>自分自身</b></div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax"><b>今この瞬間</b>時間相<b>時を超えて</b></div></div>
     <div class="hf-room" id="room-top" hidden></div>
     <div id="summary-block" style="margin-top:20px"></div>
+    <div class="kp" id="kp"><button type="button" onclick="keepMap()"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>この地図を画像で残す</button><p>次に受けたとき、二枚を並べて変化を見られます。</p></div>
     <div class="tabs" id="tabs" role="tablist" aria-label="結果の内容"><button type="button" role="tab" id="tab-read" aria-controls="ch-read">読み解く</button><button type="button" role="tab" id="tab-next" aria-controls="ch-next">拡張へのヒント</button><button type="button" role="tab" id="tab-share" aria-controls="ch-share">共有する</button><button type="button" role="tab" id="tab-more" aria-controls="ch-more">もっと知る</button></div>
     <section class="ch" id="ch-read" role="tabpanel" aria-labelledby="tab-read">
       <h2>あなたの幸福を読み解く</h2>
@@ -1385,6 +1386,7 @@ const SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAPoCAQAAADnqhxvAAE
     set:function(sc){if(!o)init();const f=sc.flat().map(v=>Math.max(1,Math.min(5,v|0)));o.s=f;const d=f.join('');o.d=d;o.t=RM||played===d||mode!=='c'?END:0;played=d;o.u=0;
       hits(document.getElementById('vw-h'),()=>o.s);size()},
     show:function(){},
+    shot:function(){o.t=END;drawOne(o,'c');return o.c},cols:function(){return COL},
     /* 「たくさんの地図」のページへ、自分の25マスをこの端末の中だけで渡す */
     carry:function(){try{localStorage.setItem('hf-my-map',o.d)}catch(e){}}
   };
@@ -1676,6 +1678,7 @@ function showResults(){
     // データ送信
     sendResults(typeNum);
   }
+  document.querySelector('#kp p').hidden=isViewingOther;
   HFRoom.draw();
   try{var uj=document.getElementById('dyn-join');uj.hidden=isViewingOther||_demo;document.getElementById('tab-share').hidden=document.getElementById('map-card').hidden=isViewingOther;document.getElementById('tabs').style.top=isViewingOther?'44px':'';hfTab(0);var us=[];for(var uk=0;uk<5;uk++)for(var ui=0;ui<5;ui++)us.push(scores[uk][ui]);document.getElementById('dyn-ok').checked=localStorage.getItem('hm_wall_sig')===us.join('-');}catch(e){}
 }
@@ -1806,5 +1809,31 @@ const im=new Image();im.onload=()=>{for(let n=0;n<25;n++){const k=n/5|0,j=n%5;[[
 })();
 </script>
 <script>try{if(JSON.parse(localStorage.getItem('hf-results')||'[]').length)document.getElementById('old-rec').hidden=false}catch(e){}</script>
+<script>
+/* 地図を一枚の画像にする。画像はこの端末の中で作り、どこにも送らない */
+var _kb=0;
+function keepMap(){
+  if(_kb)return;_kb=1;var bt=document.querySelector('#kp button').lastChild,bl=bt.nodeValue;bt.nodeValue='画像をつくっています…';setTimeout(function(){try{_keep(function(){_kb=0;bt.nodeValue=bl})}catch(e){_kb=0;bt.nodeValue=bl}},30);
+}
+function _keep(done){
+  var c=HFDyn.shot(),COL=HFDyn.cols(),W=1080,H=1500,q=document.createElement('canvas');q.width=W;q.height=H;var g=q.getContext('2d'),F='"Noto Sans JP","Hiragino Sans",sans-serif',M='"Shippori Mincho","Hiragino Mincho ProN",serif';
+  g.fillStyle='#0d0d0d';g.fillRect(0,0,W,H);g.textBaseline='alphabetic';g.fillStyle='#f0f0f0';
+  var t=document.getElementById('res-h').textContent,z=62;do{g.font='700 '+z+'px '+M;z-=2}while(g.measureText(t).width>W-160&&z>26);g.fillText(t,80,140);
+  var d=new Date(),nm=TR.X[TR.of([].concat.apply([],scores)).t][0];g.font='500 30px '+F;g.fillStyle='#c9c9c9';g.fillText(d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日',80,200);
+  var x=170,y=260,S=830;g.drawImage(c,x,y,S,S);
+  g.textAlign='center';[[3,'理','原理'],[2,'共','社会'],[1,'他','関係'],[4,'合','一体'],[0,'自','自分']].forEach(function(r,i){var Y=y+S*(i+.5)/5;g.fillStyle='rgb('+COL[r[0]]+')';g.font='700 44px '+M;g.fillText(r[1],110,Y+6);g.font='500 24px '+F;g.fillText(r[2],110,Y+42)});
+  [['瞬','刹那'],['進','前進'],['頂','達成'],['回','循環'],['久','永続']].forEach(function(r,i){var X=x+S*(i+.5)/5;g.fillStyle='#f0f0f0';g.font='700 44px '+M;g.fillText(r[0],X,y+S+58);g.fillStyle='#c9c9c9';g.font='500 24px '+F;g.fillText(r[1],X,y+S+94)});
+  g.textAlign='left';g.fillStyle='#f0f0f0';g.font='700 54px '+M;g.fillText(nm,80,1310);g.font='500 32px '+F;g.fillStyle='#d8d8d8';g.fillText('25のうち'+getLitCells()+'の幸福を、強く感じています',80,1368);g.font='500 26px '+F;g.fillStyle='#a8a8a8';g.fillText('kuniakimat.com/happiness',80,1436);
+  var fn='幸福の地図_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.png';
+  q.toBlob(function(b){done();if(!b)return;
+    var u=URL.createObjectURL(b),file=null,can=false;try{file=new File([b],fn,{type:'image/png'});can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+    var touch=matchMedia('(pointer:coarse)').matches,back=document.activeElement,v=document.createElement('div');v.className='kpv';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','地図の画像');
+    var im=new Image();im.alt=t+'の画像';im.src=u;var p=document.createElement('p');p.textContent=can&&touch?'「画像を保存」を選ぶと、写真に残ります。':touch?'画像を長押しすると、写真に残せます。':'画像を保存しておけます。';
+    var w=document.createElement('div'),go=document.createElement(can&&touch?'button':'a'),x2=document.createElement('button');go.className='go';go.textContent=can&&touch?'保存・送る':'画像を保存';
+    if(can&&touch){go.type='button';go.onclick=function(){navigator.share({files:[file]}).catch(function(){})}}else{go.href=u;go.download=fn}
+    x2.type='button';x2.textContent='閉じる';function end(){v.remove();document.removeEventListener('keydown',k);setTimeout(function(){URL.revokeObjectURL(u)},5000);if(back)back.focus()}function k(e){if(e.key==='Escape')end()}
+    x2.onclick=end;v.onclick=function(e){if(e.target===v)end()};document.addEventListener('keydown',k);w.append(go,x2);v.append(im,p,w);document.body.append(v);go.focus()},'image/png');
+}
+</script>
 </body>
 </html>
