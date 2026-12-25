@@ -697,12 +697,12 @@ a{color:inherit!important}
     <div class="site-header">
       <p class="site-eyebrow">広福観 — 幸福の地図</p>
       <h1 class="site-title">7つの地形のタイプ<br>詳細解説</h1>
-      <p class="site-lead">広福観モデルによる地形のタイプの詳細プロファイル。思想的系譜・キャラクター・4,000人調査データを収録。</p>
+      <p class="site-lead">広福観モデルによる地形のタイプの詳細プロファイル。思想的系譜・キャラクターを収録。</p>
     </div>
     <nav class="type-nav" id="type-nav-links"></nav>
     <div id="type-sections"></div>
     <div style="padding:40px 0 20px;border-top:1px solid #222;margin-top:0">
-      <p style="font-size:11px;color:#aaa;line-height:1.8">データ出典：幸福に関する自主調査（2025年12月, N=4,000, インターネット, 楽天インサイト）<br>広福観 — 松村モデルによる幸福の時空マトリクス / &#169; 社会戦略フォーラム<br><br>※ タイプ分類・解釈文・拡張提案は広福観モデルによる仮説生成です。調査の数値データとは区別してご参照ください。</p>
+      <p style="font-size:11px;color:#aaa;line-height:1.8">広福観 — 松村モデルによる幸福の時空マトリクス / &#169; 社会戦略フォーラム<br><br>※ タイプ分類・解釈文・拡張提案は広福観モデルによる仮説です。</p>
     </div>
   </div>
 </div>
@@ -864,24 +864,15 @@ var ALL_CELLS=[
 ];
 
 var TYPES={
-  1:{name:'自己没入型',en:'Self-Immersed',layer:'狭福',desc:'自分の感覚・快楽・ペースに集中し、他の幸福チャンネルがまだ閉じている状態。幸福の一点が明確であるという、焦点の鋭さという強みがある。',avgHappy:'4.4',pct:25,rare:'4人に1人という、最も多いタイプです。',growth:'今の核を保ちながら、誰かと何かをただ一緒にやってみる体験が、拡張の入口になります。',action:'今の幸福の核を保ちながら、誰かと何かをただ一緒にやってみる場を一つ作る。'},
-  2:{name:'関係安定型',en:'Bond-Anchored',layer:'狭福',desc:'特定の関係・コミュニティ・場所に深く根を張るタイプ。狭福の中では最も幸福が高い。その関係の中では豊かだが、そこから出る動機がまだ弱い。',avgHappy:'5.1',pct:15,rare:'約7人に1人のタイプです。',growth:'関係の豊かさを保ちながら、自分自身の楽しみを一つ取り戻すことが、幸福の根をさらに深くします。',action:'関係の外に、自分だけの感覚体験を一つ取り戻す。'},
-  3:{name:'深淵探求型',en:'Deep-Seeker',layer:'狭福',desc:'意味・真理・永続性を一点に深く求めるタイプ。7タイプの中で平均幸福スコアが最も低い——しかしこれは、最も大きな可能性を秘めた出発点でもある。',avgHappy:'4.0',pct:6,rare:'約17人に1人という、少数派のタイプです。',growth:'深さを保ちながら、答えを求めずにただ体験することを自分に許してみる体験が、地図の温度を上げます。',action:'知性を遊びに解放する時間を一つ意識して作る。答えを出さなくてよい。'},
-  4:{name:'自己拡張型',en:'Self-Expander',layer:'中福',desc:'自分・没入（合）を起点に幸福センサーが広がりつつある過渡期のタイプ。拡張途上の活動的な感覚がある。複数の幸福の形を同時に感じ始めている。',avgHappy:'6.0',pct:18,rare:'約6人に1人のタイプです。',growth:'個の充実から共の豊かさへ。自分の能力や体験を誰かに渡す瞬間が、次の幸福の次元を開きます。',action:'自分の能力や体験を、誰かに渡す機会を一つ意識して作る。'},
-  5:{name:'関係拡張型',en:'Bond-Expander',layer:'中福',desc:'他者・共同体を通じて幸福センサーが広がりつつあるタイプ。関係の網の目が豊かさの源泉になっている。複数の人・場・役割の中でセンサーが開いてきた。',avgHappy:'5.9',pct:15,rare:'約7人に1人のタイプです。',growth:'自己の成長軸（自・進）を加えると広福へ移行しやすくなります。関係から少し離れて、自分だけの成長に時間を捧げることが鍵です。',action:'関係から少し離れて、自分だけの成長に時間を捧げる。'},
-  6:{name:'多面開花型',en:'Multi-Blooming',layer:'広福',desc:'空間・時間の複数の軸にわたってセンサーが同時に開いた状態。多面的な幸福体験が日常的になっている。広く開いたセンサーが生きる豊かさそのものになっている。',avgHappy:'7.1',pct:15,rare:'約7人に1人のタイプです。',growth:'広さと深さを統合することで全福型へ。すでに開いているセンサーの一つを、さらに深く味わうことが次の扉になります。',action:'すでに開いているセンサーの一つを、もっと深く味わう時間を作る。'},
-  7:{name:'全福型',en:'Full-Spectrum',layer:'全福',desc:'ほぼ全てのセンサーが開放されている最上位層。どの次元でも幸福を感じられる多面的な感受性の持ち主。N=4,000の調査では、このタイプが最も高い幸福スコアを記録した。',avgHappy:'7.9',pct:5.5,rare:'約20人に1人という、希少なタイプです。',growth:'この感受性を持つことはそれ自体が価値ですが、それを誰かと共に探索することが、次の役割かもしれません。',action:'自分の幸福の地形を、大切な人と静かに話し合ってみる。'}
+  1:{name:'自己没入型',en:'Self-Immersed',layer:'狭福',desc:'自分の感覚・快楽・ペースに集中し、他の幸福チャンネルがまだ閉じている状態。幸福の一点が明確であるという、焦点の鋭さという強みがある。',growth:'今の核を保ちながら、誰かと何かをただ一緒にやってみる体験が、拡張の入口になります。',action:'今の幸福の核を保ちながら、誰かと何かをただ一緒にやってみる場を一つ作る。'},
+  2:{name:'関係安定型',en:'Bond-Anchored',layer:'狭福',desc:'特定の関係・コミュニティ・場所に深く根を張るタイプ。その関係の中では豊かだが、そこから出る動機がまだ弱い。',growth:'関係の豊かさを保ちながら、自分自身の楽しみを一つ取り戻すことが、幸福の根をさらに深くします。',action:'関係の外に、自分だけの感覚体験を一つ取り戻す。'},
+  3:{name:'深淵探求型',en:'Deep-Seeker',layer:'狭福',desc:'意味・真理・永続性を一点に深く求めるタイプ。最も大きな可能性を秘めた出発点でもある。',growth:'深さを保ちながら、答えを求めずにただ体験することを自分に許してみる体験が、地図の温度を上げます。',action:'知性を遊びに解放する時間を一つ意識して作る。答えを出さなくてよい。'},
+  4:{name:'自己拡張型',en:'Self-Expander',layer:'中福',desc:'自分・没入（合）を起点に幸福センサーが広がりつつある過渡期のタイプ。拡張途上の活動的な感覚がある。複数の幸福の形を同時に感じ始めている。',growth:'個の充実から共の豊かさへ。自分の能力や体験を誰かに渡す瞬間が、次の幸福の次元を開きます。',action:'自分の能力や体験を、誰かに渡す機会を一つ意識して作る。'},
+  5:{name:'関係拡張型',en:'Bond-Expander',layer:'中福',desc:'他者・共同体を通じて幸福センサーが広がりつつあるタイプ。関係の網の目が豊かさの源泉になっている。複数の人・場・役割の中でセンサーが開いてきた。',growth:'自己の成長軸（自・進）を加えると広福へ移行しやすくなります。関係から少し離れて、自分だけの成長に時間を捧げることが鍵です。',action:'関係から少し離れて、自分だけの成長に時間を捧げる。'},
+  6:{name:'多面開花型',en:'Multi-Blooming',layer:'広福',desc:'空間・時間の複数の軸にわたってセンサーが同時に開いた状態。多面的な幸福体験が日常的になっている。広く開いたセンサーが生きる豊かさそのものになっている。',growth:'広さと深さを統合することで全福型へ。すでに開いているセンサーの一つを、さらに深く味わうことが次の扉になります。',action:'すでに開いているセンサーの一つを、もっと深く味わう時間を作る。'},
+  7:{name:'全福型',en:'Full-Spectrum',layer:'全福',desc:'ほぼ全てのセンサーが開放されている最上位層。どの次元でも幸福を感じられる多面的な感受性の持ち主。',growth:'この感受性を持つことはそれ自体が価値ですが、それを誰かと共に探索することが、次の役割かもしれません。',action:'自分の幸福の地形を、大切な人と静かに話し合ってみる。'}
 };
 
-var GRIDS={
-  1:[[0,0,0,0,0],[1.8,1.2,1.7,6.2,0.9],[0,0,0,0,0],[5.1,4.8,3.4,11.5,0.5],[32.7,5.1,2.1,21.6,1.6]],
-  2:[[0,0,0,0,0],[0,0,0,0,0],[21.3,10.4,19.7,44.9,3.7],[0,0,0,0,0],[0,0,0,0,0]],
-  3:[[13.1,5.2,14.8,27.9,38.9],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],
-  4:[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[10.2,8.1,3.3,12.6,0.3],[34.8,8.5,3.3,17.9,1.1]],
-  5:[[1.7,2.5,1.5,5.1,3.7],[2.0,2.5,1.7,7.6,0.5],[16.4,10.6,7.3,35.7,1.2],[0,0,0,0,0],[0,0,0,0,0]],
-  6:[[0.3,1.6,0.8,1.0,0.8],[0.3,1.0,0.7,3.9,0.3],[5.6,6.4,3.0,10.2,0.3],[4.4,16.3,3.8,6.7,0.2],[17.4,8.4,2.0,3.9,0.7]],
-  7:[[0.9,0.9,1.4,1.4,1.4],[0.5,0.9,0.9,1.8,0.9],[1.4,5.5,2.3,1.8,0.0],[5.5,28.9,2.3,0.9,0.0],[27.1,9.6,1.8,0.9,0.9]]
-};
 
 var K_HYP={
   0:{gravity:'自己の内側——感覚・欲求・自分だけのリズム',background:'これは、外の評価より自分の感覚を信じて生きてきたことの表れかもしれません。静けさの中で自分と向き合い、快楽・美・感覚に対して細いアンテナを育ててきた。そのプロセスが、この地形を作っています。',strength:'この重心の強みは、外部の波に揺さぶられにくい内的な安定感です。自分が何を感じ、何を好み、何を嫌うかを知っている人の幸福は、根を持っています。',cost:'その一方で、他者との共鳴や集団の熱気、役割を通じた充足といった幸福はやや遠くなりがちです。「これだけでよいのか」という問いが、静かに訪れることもあるかもしれません。',next:'関係（他）の軸に、ほんの一歩踏み出してみることが、この地図の温度を上げます。'},
@@ -1358,14 +1349,11 @@ function buildTypeBlock(typeNum){
   var t=TYPES[typeNum];
   var td=TYPE_DETAILS[typeNum];
   var html='<div class="type-block">'
-    +'<div class="type-num-row"><span class="type-num">TYPE 0'+typeNum+'</span><span class="type-layer-badge">'+t.layer+'</span><span class="type-rare">'+t.rare+'</span></div>'
+    +'<div class="type-num-row"><span class="type-num">TYPE 0'+typeNum+'</span><span class="type-layer-badge">'+t.layer+'</span></div>'
     +'<div class="th"><div><div class="type-name">'+t.name+'</div><div class="type-en">'+t.en+'</div></div><figure>'+typePic(typeNum)+'<figcaption>典型的な灯り方</figcaption></figure></div>'
     +'<div class="type-desc">'+t.desc+'</div>';
   if(td){
     html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px">'      +'<div style="padding:12px 14px;border:1px solid #2a2a2a">'      +'<span style="font-size:9px;letter-spacing:.16em;color:#bbb;text-transform:uppercase;display:block;margin-bottom:6px">思想的系譜</span>'      +'<p style="font-size:12px;line-height:1.8;color:#aaa;font-weight:400">'+td.phil+'</p>'      +'</div>'      +'<div style="padding:12px 14px;border:1px solid #2a2a2a">'      +'<span style="font-size:9px;letter-spacing:.16em;color:#bbb;text-transform:uppercase;display:block;margin-bottom:6px">このタイプっぽいキャラクター</span>'      +'<p style="font-size:12px;line-height:1.8;color:#aaa;font-weight:400">'+td.icons+'</p>'      +'</div>'      +'</div>';
-    if(td.demo){
-      html+='<div style="margin-bottom:20px;border:1px solid #2a2a2a;border-top:2px solid #888">'        +'<div style="padding:10px 16px 8px;border-bottom:1px solid #1e1e1e">'        +'<span style="font-size:11px;letter-spacing:.16em;color:#bdbdbd;text-transform:uppercase">4,000人調査から見えること</span>'        +'</div>'        +'<div style="display:grid;grid-template-columns:1fr 1fr;padding:12px 16px;gap:10px">'        +'<div><span style="font-size:11px;color:#bdbdbd;display:block;margin-bottom:4px">男女比</span><span style="font-size:13px;color:#ccc;font-weight:400">'+td.demo.gender+'</span></div>'        +'<div><span style="font-size:11px;color:#bdbdbd;display:block;margin-bottom:4px">年代</span><span style="font-size:13px;color:#ccc;font-weight:400">'+td.demo.age+'</span></div>'        +'<div><span style="font-size:11px;color:#bdbdbd;display:block;margin-bottom:4px">都市・地方</span><span style="font-size:13px;color:#ccc;font-weight:400">'+td.demo.area+'</span></div>'        +'<div><span style="font-size:11px;color:#bdbdbd;display:block;margin-bottom:4px">平均幸福度</span><span style="font-size:18px;font-weight:700;color:#e8e8e8;font-family:serif">'+td.demo.happy+'</span><span style=\"font-size:11px;color:#aaa;font-weight:400;margin-left:4px\">/10</span></div>'        +'</div>'        +'<div style="padding:10px 16px;border-top:1px solid #1a1a1a;background:#141414">'        +'<p style="font-size:12px;line-height:1.8;color:#aaa;font-weight:400">'+td.demo.note+'</p>'        +'</div>'        +'</div>';
-    }
   }
   html+='<div class="type-growth">'    +'<span class="type-growth-label">まだ開いていない幸福へ</span>'    +'<div class="type-growth-text">'+t.growth+'</div>'    +'<div class="type-growth-action">'+t.action+'</div>'    +'<div style="margin-top:16px;padding-top:16px;border-top:1px solid #222">'    +'<a href="javascript:void(0)" onclick="showTypeDetail('+typeNum+')" style="font-size:13px;color:#bbb;text-decoration:none;display:flex;align-items:center;justify-content:space-between;border:1px solid #2a2a2a;padding:10px 16px">全7タイプの説明を見る<span style="color:#aaa">→</span></a>'    +'</div>'    +'</div>';  document.getElementById('type-block').innerHTML=html;
 }
@@ -1552,50 +1540,16 @@ function showTypeDetail(typeNum){if(!detailBuilt){buildDetailPage();detailBuilt=
 function scrollToType(id){var el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});window.scrollBy(0,-60);}}
 
 var TYPE_DETAILS={
-  1:{lead:'自分の感覚・快楽・ペースに集中し、他の幸福チャンネルがまだ閉じている状態。日本で最も多いタイプ。幸福の一点が明確であるという強さがある。',profile:'自分の世界に没頭するクリエイター、趣味人、独立志向の個人事業主。',age:'40〜50代男性に特に多い。仕事一本・趣味一本に絞って生きてきた層。',body:'自×瞬（今の自分の快楽）と自×回（自分のペースの繰り返し）が重心の2本柱。この焦点の鋭さは、他のセンサーが開いたときに深みに変わる強みでもある。',growthText:'「誰かと何かを一緒にやる」体験が拡張の入口。自分の好きなことを他者と共有したとき、幸福は掛け算になる。',growthAction:'今の幸福の核を保ちながら、誰かと何かをただ一緒にやってみる場を一つ作る。',phil:'エピクロス（快楽・アタラクシア）、ソロー（森の生活・孤独の豊かさ）、老荘思想（無為・自然のペース）。「余計なものを削ぎ落とした先に残るものが幸福だ」という系譜。',icons:'映画「PERFECT DAYS」の平山（役所広司）——毎日同じ銭湯、同じ缶コーヒー、同じルートの中に究極の幸福を持つ。漫画「孤独のグルメ」の井之頭五郎——一人の食事に完全な充足を見出す。村上春樹の主人公たち——孤独の中で研ぎ澄まされた感覚を生きる。',
-   demo:{gender:'男性 65% / 女性 35%',age:'40〜59歳が最多（全体の42%）',area:'都市・地方ほぼ同率',happy:'4.4',note:'年収・学歴との相関が薄く、「何に没頭しているか」で幸福が決まる傾向。'}},
-  2:{lead:'特定の関係・コミュニティ・場所に深く根を張るタイプ。狭福の中では最も幸福が高い。その関係の中では豊かだが、そこから出る動機がまだ弱い。',profile:'家族中心、長年の友人グループ、地域コミュニティに深く根ざした人。',age:'女性全般・30代以降に多い。縁を大切にする文化の中で育ってきた層。',body:'他×回（関係の循環・繰り返し）が圧倒的重心（約45%）。関係の安定そのものが幸福の基盤。ただし、その関係が揺らぐとき（別れ・死別）に幸福が脆くなりやすい。',growthText:'「自分自身の楽しみを一つ取り戻す」ことが広がりの鍵。関係の外に、自分だけのセンサーを一本育てることで幸福の耐久性が上がる。',growthAction:'関係の外に、自分だけの感覚体験を一つ取り戻す。',phil:'孔子（仁・礼・縁の倫理）、ジョン・ボウルビィ（愛着理論）、マルティン・ブーバー（我と汝）。「幸福は関係の質の中に宿る」という系譜。',icons:'ドラマ「深夜食堂」の常連客たち——帰る場所と変わらない顔ぶれの中に幸福がある。映画「かもめ食堂」のサチエ——小さなコミュニティをゆっくり育てる。スタジオジブリ「ハウルの動く城」のソフィー——関係の中で自分を取り戻していく。',
-   demo:{gender:'男性 38% / 女性 62%',age:'30〜59歳が中心（全体の61%）',area:'地方・郊外やや多め',happy:'5.1',note:'既婚者・子育て中の比率が高い。離別・死別後に幸福スコアが急落するケースが多く見られた。'}},
-  3:{lead:'意味・真理・永続性を一点に深く求めるタイプ。7タイプ中、幸福スコアが最も低い——しかしこれは、最も大きな可能性を秘めた出発点でもある。',profile:'哲学・宗教・科学への強い関心を持つ知識人。思索型の内向的な人。',age:'全世代に分布するが、20代・50代以降に多い。',body:'理×久（悟）と理×回（整）が2大重心。真理を追い求める姿勢は崇高だが、現実の体験と乖離しやすい。センサーが複数開いたとき、深さが他のどのタイプより大きな幸福に化ける。',growthText:'深さを保ちながら、今この瞬間の感覚に立ち返ることが拡張の入口。知性を「遊び」に解放する体験が最初のセンサー拡張になる。',growthAction:'答えを求めずにただ体験する時間を作る。旅・音楽・料理——思索の外に出る。',phil:'ハイデガー（存在への問い）、パスカル（人間は考える葦）、道元（只管打坐）、ヴィトゲンシュタイン（語りえぬものへの沈黙）。「究極の意味を問い続けること自体が生き方だ」という系譜。',icons:'アニメ「新世紀エヴァンゲリオン」の碇シンジ——存在の意味を問い続けて動けない。アニメ「GHOST IN THE SHELL」の草薙素子——自分とは何かを永遠に問う。映画「her」のセオドア——孤独の中で意味を探し続けるデジタル時代の求道者。',
-   demo:{gender:'男性 61% / 女性 39%',age:'20〜29歳と50歳以上に二峰性',area:'都市（特に大都市圏）に集中',happy:'4.0',note:'学歴・読書量との正の相関が最も強いタイプ。「幸福を求めることへの懐疑」を持つ割合が高い。'}},
-  4:{lead:'自分・没入（合）を起点に幸福センサーが広がりつつある過渡期のタイプ。拡張途上の活動的な感覚がある。複数の幸福の形を同時に感じ始めている。',profile:'自己成長に積極的なビジネスパーソン。趣味を広げてきたアクティブ層。',age:'20〜40代男性に多い。「自分磨き」文化の中にいる人。',body:'自×瞬（34.8%）・自×回（17.9%）・合×回（12.6%）・合×進（8.1%）と、複数のセルにまたがって分布。センサーが複数開き始めている拡張途上の状態。',growthText:'他者・社会への接続が次のステップ。自分の成長が「誰かの役に立つ」と感じる瞬間が、幸福の次元を一つ上げる。',growthAction:'自分の能力や体験を、誰かに渡す機会を一つ意識して作る。',phil:'マズロー（自己実現欲求）、チクセントミハイ（フロー理論）、ニーチェ（力への意志・自己超克）。「自分を超え続けることが幸福だ」という系譜。',icons:'漫画「ワンピース」のルフィ——仲間を集めながら自分の夢に向かって突き進む。漫画「鬼滅の刃」の竈門炭治郎——修行と成長を通じて強くなり続ける。現代なら、サイドプロジェクトを掛け持ちしながら副業・スキルアップに燃えるビジネスパーソン。',
-   demo:{gender:'男性 63% / 女性 37%',age:'20〜39歳が中心（全体の58%）',area:'都市（大都市圏）に集中',happy:'6.0',note:'副業・自己投資への支出が高い層。SNSでの発信頻度が高く、「成長している感覚」が幸福のバロメーターになっている。'}},
-  5:{lead:'他者・共同体を通じて幸福センサーが広がりつつあるタイプ。関係の網の目が豊かさの源泉になっている。複数の人・場・役割の中でセンサーが開いてきた。',profile:'コミュニティ活動・ボランティア・子育て・チームワークを重視する人。',age:'30〜40代女性に特に多い。関係を広げながら生きてきた層。',body:'他×回（35.7%）を軸に、他×瞬・他×進・共×回など関係系のセンサーが複数開いている。弱点は「自分を後回しにしやすい」こと。',growthText:'自己の成長軸（自・進）を加えると広福へ移行しやすくなる。「自分のための時間」が、関係の質もさらに上げる。',growthAction:'関係から少し離れて、自分だけの成長に時間を捧げる。',phil:'アリストテレス（フィリア・友愛）、ネル・ノディングズ（ケアの倫理）、レヴィナス（他者の顔）。「他者とのつながりの中にこそ自己が完成する」という系譜。',icons:'漫画「ちはやふる」の綾瀬千早——競技かるたを通じて仲間と共に成長する。ドラマ「最高の離婚」的な関係の中で自分を問い続ける主人公たち。俳優・吉田羊が演じるような「仕事も家族も友人も全力で」のキャラクター像。',
-   demo:{gender:'男性 41% / 女性 59%',age:'30〜49歳が中心（全体の55%）',area:'都市・地方均等に分布',happy:'5.9',note:'ボランティア・PTA・地域活動参加率が全タイプ最高。「誰かに必要とされている」実感が幸福の核心になっている傾向。'}},
-  6:{lead:'空間・時間の複数の軸にわたってセンサーが同時に開いた状態。多面的な幸福体験が日常的になっている。広く開いたセンサーが生きる豊かさそのものになっている。',profile:'仕事・家族・趣味・知的好奇心のすべてを楽しんでいる人。',age:'40〜60代に多い。人生経験を積みながらセンサーが開いてきた層。',body:'自×瞬（17.4%）・合×進（16.3%）・他×回（10.2%）など、広く複数のセルに分布。広福層の中で「自×瞬（今の自分を楽しむ）」を重心に持つ人の幸福スコアは8.42と突出して高い。',growthText:'広さと深さを統合することで全福型へ。今この瞬間を「より深く」味わうことが、次の次元への扉になる。',growthAction:'すでに開いているセンサーの一つを、もっと深く味わう時間を作る。',phil:'アリストテレス（エウダイモニア・人間の卓越性の多面的発揮）、ルネサンス人文主義（万能人の理想）、ミル（幸福の質的多様性）。「人間の可能性を多方向に開くことが善き生だ」という系譜。',icons:'糸井重里——コピーライター・農業・ほぼ日手帳と、複数の領域を同時に生きる。オードリー・タン——テクノロジー・詩・哲学・政策を横断する台湾のデジタル大臣。アニメ「もののけ姫」のアシタカ——人間の側にも森の側にも立てる複眼の視点を持つ。',
-   demo:{gender:'男性 49% / 女性 51%',age:'40〜64歳が中心（全体の57%）',area:'都市圏やや多め',happy:'7.1',note:'趣味の数が平均3.2（全タイプ最多）。仕事の充実度と家庭の充実度が同時に高い「両立型」が多い。'}},
-  7:{lead:'ほぼ全てのセンサーが開放されている最上位層（全体の5.5%）。どの次元でも幸福を感じられる多面的な感受性の持ち主。調査で幸福スコア最高水準を記録。',profile:'人生のあらゆる瞬間に豊かさを見つけられる人。年収・地位に関係なく分布。',age:'全世代に分布。「幸福は状況ではなく感受性で決まる」ことを体現している層。',body:'自×瞬（27.1%）・合×進（28.9%）が2大重心——今を楽しみながら前に進んでいる。年収の高低とは無関係に分布（全タイプ中で最も収入水準は低め）。センサーの開き方が幸福を決めることをこのデータは示している。',growthText:'この感受性を持つことはそれ自体が価値だが、この地図を誰かと共に探索することが、次の役割かもしれない。幸福は伝播する。',growthAction:'自分の幸福の地形を、大切な人と静かに話し合ってみる。',phil:'老子（万物との一体・無為自然）、仏陀（八正道・すべてに仏性）、スピノザ（神即自然・あらゆるものへの愛）。「あるがままの全体に参加していることが、すでに幸福だ」という系譜。',icons:'アニメ「千と千尋の神隠し」の千尋——異世界のどんな体験にも幸福の種を見出して成長する。吉本ばなな——食事・旅・日常のあらゆる場面に幸福を書き続ける作家。ダライ・ラマ——どんな状況でも笑いを忘れない、制約の中の全的な喜び。',
-   demo:{gender:'男性 48% / 女性 52%',age:'全世代に均等分布（最も偏りが少ない）',area:'都市・地方・郊外に均等',happy:'7.9',note:'収入水準は全タイプ中で相対的に低め。幸福は収入・地位ではなく感受性の開き方で決まることを、このタイプが最も明確に示している。'}}
+  1:{lead:'自分の感覚・快楽・ペースに集中し、他の幸福チャンネルがまだ閉じている状態。幸福の一点が明確であるという強さがある。',profile:'自分の世界に没頭するクリエイター、趣味人、独立志向の個人事業主。',body:'自×瞬（今の自分の快楽）と自×回（自分のペースの繰り返し）に重心がある。この焦点の鋭さは、他のセンサーが開いたときに深みに変わる強みでもある。',growthText:'「誰かと何かを一緒にやる」体験が拡張の入口。自分の好きなことを他者と共有したとき、幸福は掛け算になる。',growthAction:'今の幸福の核を保ちながら、誰かと何かをただ一緒にやってみる場を一つ作る。',phil:'エピクロス（快楽・アタラクシア）、ソロー（森の生活・孤独の豊かさ）、老荘思想（無為・自然のペース）。「余計なものを削ぎ落とした先に残るものが幸福だ」という系譜。',icons:'映画「PERFECT DAYS」の平山（役所広司）——毎日同じ銭湯、同じ缶コーヒー、同じルートの中に究極の幸福を持つ。漫画「孤独のグルメ」の井之頭五郎——一人の食事に完全な充足を見出す。村上春樹の主人公たち——孤独の中で研ぎ澄まされた感覚を生きる。'},
+  2:{lead:'特定の関係・コミュニティ・場所に深く根を張るタイプ。その関係の中では豊かだが、そこから出る動機がまだ弱い。',profile:'家族中心、長年の友人グループ、地域コミュニティに深く根ざした人。',body:'他×回（関係の循環・繰り返し）に重心がある。関係の安定そのものが幸福の基盤。ただし、その関係が揺らぐとき（別れ・死別）に幸福が脆くなりやすい。',growthText:'「自分自身の楽しみを一つ取り戻す」ことが広がりの鍵。関係の外に、自分だけのセンサーを一本育てることで幸福の耐久性が上がる。',growthAction:'関係の外に、自分だけの感覚体験を一つ取り戻す。',phil:'孔子（仁・礼・縁の倫理）、ジョン・ボウルビィ（愛着理論）、マルティン・ブーバー（我と汝）。「幸福は関係の質の中に宿る」という系譜。',icons:'ドラマ「深夜食堂」の常連客たち——帰る場所と変わらない顔ぶれの中に幸福がある。映画「かもめ食堂」のサチエ——小さなコミュニティをゆっくり育てる。スタジオジブリ「ハウルの動く城」のソフィー——関係の中で自分を取り戻していく。'},
+  3:{lead:'意味・真理・永続性を一点に深く求めるタイプ。最も大きな可能性を秘めた出発点でもある。',profile:'哲学・宗教・科学への強い関心を持つ知識人。思索型の内向的な人。',body:'理×久（悟）と理×回（整）に重心がある。真理を追い求める姿勢は崇高だが、現実の体験と乖離しやすい。センサーが複数開いたとき、深さが他のどのタイプより大きな幸福に化ける。',growthText:'深さを保ちながら、今この瞬間の感覚に立ち返ることが拡張の入口。知性を「遊び」に解放する体験が最初のセンサー拡張になる。',growthAction:'答えを求めずにただ体験する時間を作る。旅・音楽・料理——思索の外に出る。',phil:'ハイデガー（存在への問い）、パスカル（人間は考える葦）、道元（只管打坐）、ヴィトゲンシュタイン（語りえぬものへの沈黙）。「究極の意味を問い続けること自体が生き方だ」という系譜。',icons:'アニメ「新世紀エヴァンゲリオン」の碇シンジ——存在の意味を問い続けて動けない。アニメ「GHOST IN THE SHELL」の草薙素子——自分とは何かを永遠に問う。映画「her」のセオドア——孤独の中で意味を探し続けるデジタル時代の求道者。'},
+  4:{lead:'自分・没入（合）を起点に幸福センサーが広がりつつある過渡期のタイプ。拡張途上の活動的な感覚がある。複数の幸福の形を同時に感じ始めている。',profile:'自己成長に積極的なビジネスパーソン。趣味を広げてきたアクティブ層。',body:'自×瞬・自×回・合×回・合×進と、複数のマスにまたがって灯る。センサーが複数開き始めている拡張途上の状態。',growthText:'他者・社会への接続が次のステップ。自分の成長が「誰かの役に立つ」と感じる瞬間が、幸福の次元を一つ上げる。',growthAction:'自分の能力や体験を、誰かに渡す機会を一つ意識して作る。',phil:'マズロー（自己実現欲求）、チクセントミハイ（フロー理論）、ニーチェ（力への意志・自己超克）。「自分を超え続けることが幸福だ」という系譜。',icons:'漫画「ワンピース」のルフィ——仲間を集めながら自分の夢に向かって突き進む。漫画「鬼滅の刃」の竈門炭治郎——修行と成長を通じて強くなり続ける。現代なら、サイドプロジェクトを掛け持ちしながら副業・スキルアップに燃えるビジネスパーソン。'},
+  5:{lead:'他者・共同体を通じて幸福センサーが広がりつつあるタイプ。関係の網の目が豊かさの源泉になっている。複数の人・場・役割の中でセンサーが開いてきた。',profile:'コミュニティ活動・ボランティア・子育て・チームワークを重視する人。',body:'他×回を軸に、他×瞬・他×進・共×回など関係系のセンサーが複数開いている。弱点は「自分を後回しにしやすい」こと。',growthText:'自己の成長軸（自・進）を加えると広福へ移行しやすくなる。「自分のための時間」が、関係の質もさらに上げる。',growthAction:'関係から少し離れて、自分だけの成長に時間を捧げる。',phil:'アリストテレス（フィリア・友愛）、ネル・ノディングズ（ケアの倫理）、レヴィナス（他者の顔）。「他者とのつながりの中にこそ自己が完成する」という系譜。',icons:'漫画「ちはやふる」の綾瀬千早——競技かるたを通じて仲間と共に成長する。ドラマ「最高の離婚」的な関係の中で自分を問い続ける主人公たち。俳優・吉田羊が演じるような「仕事も家族も友人も全力で」のキャラクター像。'},
+  6:{lead:'空間・時間の複数の軸にわたってセンサーが同時に開いた状態。多面的な幸福体験が日常的になっている。広く開いたセンサーが生きる豊かさそのものになっている。',profile:'仕事・家族・趣味・知的好奇心のすべてを楽しんでいる人。',body:'自×瞬・合×進・他×回など、広く複数のマスに灯る。',growthText:'広さと深さを統合することで全福型へ。今この瞬間を「より深く」味わうことが、次の次元への扉になる。',growthAction:'すでに開いているセンサーの一つを、もっと深く味わう時間を作る。',phil:'アリストテレス（エウダイモニア・人間の卓越性の多面的発揮）、ルネサンス人文主義（万能人の理想）、ミル（幸福の質的多様性）。「人間の可能性を多方向に開くことが善き生だ」という系譜。',icons:'糸井重里——コピーライター・農業・ほぼ日手帳と、複数の領域を同時に生きる。オードリー・タン——テクノロジー・詩・哲学・政策を横断する台湾のデジタル大臣。アニメ「もののけ姫」のアシタカ——人間の側にも森の側にも立てる複眼の視点を持つ。'},
+  7:{lead:'ほぼ全てのセンサーが開放されている最上位層。どの次元でも幸福を感じられる多面的な感受性の持ち主。',profile:'人生のあらゆる瞬間に豊かさを見つけられる人。',body:'自×瞬と合×進に重心がある。今を楽しみながら前に進んでいる。',growthText:'この感受性を持つことはそれ自体が価値だが、この地図を誰かと共に探索することが、次の役割かもしれない。幸福は伝播する。',growthAction:'自分の幸福の地形を、大切な人と静かに話し合ってみる。',phil:'老子（万物との一体・無為自然）、仏陀（八正道・すべてに仏性）、スピノザ（神即自然・あらゆるものへの愛）。「あるがままの全体に参加していることが、すでに幸福だ」という系譜。',icons:'アニメ「千と千尋の神隠し」の千尋——異世界のどんな体験にも幸福の種を見出して成長する。吉本ばなな——食事・旅・日常のあらゆる場面に幸福を書き続ける作家。ダライ・ラマ——どんな状況でも笑いを忘れない、制約の中の全的な喜び。'}
 };
 
 function numToCircle(n){var c=['①','②','③','④','⑤','⑥','⑦'];return c[n-1]||n;}
-
-function buildSmallMatrix(grid){
-  var KD2={'3-0':'戯','3-1':'学','3-2':'顕','3-3':'整','3-4':'悟','2-0':'祭','2-1':'開','2-2':'栄','2-3':'役','2-4':'和','1-0':'触','1-1':'与','1-2':'結','1-3':'恩','1-4':'慈','4-0':'溶','4-1':'創','4-2':'恍','4-3':'巡','4-4':'愛','0-0':'快','0-1':'得','0-2':'誇','0-3':'保','0-4':'足'};
-  // ダーク背景用：高%ほど明るく
-  function dc(p){if(p===0)return'#1a1a1a';if(p<=5)return'#2c2c2c';if(p<=15)return'#555';if(p<=25)return'#999';return'#e0e0e0';}
-  function dt(p){if(p===0)return'#2a2a2a';if(p<=5)return'#555';if(p<=15)return'#bbb';if(p<=25)return'#eee';return'#111';}
-  function dpct(p){if(p===0)return'transparent';return p>15?'#07080c!important':'#d0d0d0!important';}
-  var h='<div class="mx-wrap"><div class="mx-title">分布マップ（N=4,000 調査実測値）</div><table class="mx-table" style="border-spacing:2px"><thead><tr><th style="width:36px"></th>';
-  for(var ji=0;ji<5;ji++)h+='<th class="mx-th-cell">'+JL[ji]+'<span class="mx-th-en2">'+J_EN[ji]+'</span></th>';
-  h+='</tr></thead><tbody>';
-  for(var ri=0;ri<KL_ORDER.length;ri++){
-    var ki=KL_ORDER[ri];h+='<tr><td class="mx-lbl-cell" style="color:rgb('+PCOL[ki]+')!important">'+KL[ki]+'</td>';
-    for(var ji2=0;ji2<5;ji2++){var p=grid[ri][ji2];h+='<td class="mx-data-cell"><div class="mx-inner"><div class="mx-cont" style="background:rgba('+PCOL[ki]+','+(p===0?.05:p<=5?.14:p<=15?.32:p<=25?.62:1)+')!important"><span class="mx-kanji" style="color:'+(p>15?'#07080c':'rgba('+PCOL[ki]+','+(p===0?.4:.85)+')')+'!important">'+(KD2[ki+'-'+ji2]||'')+'</span><span class="mx-pct" style="color:'+dpct(p)+'">'+(p>0?p.toFixed(1)+'%':'')+'</span></div></div></td>';}
-    h+='</tr>';
-  }
-  h+='</tbody></table>'
-   +'<div style="display:flex;align-items:center;gap:6px;margin:10px 0 4px;flex-wrap:wrap">'
-   +'<span style="font-size:9px;color:#bbb;letter-spacing:.1em">凡例：</span>'
-   +'<div style="display:flex;align-items:center;gap:3px"><div style="width:14px;height:14px;background:#1a1a1a;border:1px solid #333"></div><span style="font-size:9px;color:#bbb">0%</span></div>'
-   +'<div style="display:flex;align-items:center;gap:3px"><div style="width:14px;height:14px;background:#2c2c2c"></div><span style="font-size:9px;color:#bbb">〜5%</span></div>'
-   +'<div style="display:flex;align-items:center;gap:3px"><div style="width:14px;height:14px;background:#555"></div><span style="font-size:9px;color:#aaa">〜15%</span></div>'
-   +'<div style="display:flex;align-items:center;gap:3px"><div style="width:14px;height:14px;background:#999"></div><span style="font-size:9px;color:#999">〜25%</span></div>'
-   +'<div style="display:flex;align-items:center;gap:3px"><div style="width:14px;height:14px;background:#e0e0e0"></div><span style="font-size:9px;color:#aaa">25%超</span></div>'
-   +'</div>'
-   +'<div class="mx-axis-label">縦：関係相　横：時間相</div></div>';
-  return h;
-}
 
 function buildDetailPage(){
   var tNames=['自己没入型','関係安定型','深淵探求型','自己拡張型','関係拡張型','多面開花型','全福型'];
@@ -1603,19 +1557,17 @@ function buildDetailPage(){
   document.getElementById('type-nav-links').innerHTML=nav;
   var sects='';
   for(var t2=1;t2<=7;t2++){
-    var ty=TYPES[t2];var td=TYPE_DETAILS[t2];var grid=GRIDS[t2];
+    var ty=TYPES[t2];var td=TYPE_DETAILS[t2];
     sects+='<section class="type-section" id="td-'+t2+'">'
-      +'<div class="type-head-row"><span class="type-num-badge">TYPE 0'+t2+'</span><span class="type-layer">'+ty.layer+'</span><span class="type-happy-badge">タイプ平均幸福 '+ty.avgHappy+' / 10</span></div>'
+      +'<div class="type-head-row"><span class="type-num-badge">TYPE 0'+t2+'</span><span class="type-layer">'+ty.layer+'</span></div>'
       +'<div class="type-name">'+ty.name+'</div><div class="type-en">'+ty.en+'</div>'
       +'<div class="type-lead">'+td.lead+'</div>'
-      +buildSmallMatrix(grid)
-      +'<div class="data-grid"><div class="data-card"><span class="data-card-label">全体比率（調査参考値）</span><div class="data-card-val">'+ty.pct+'<span style="font-size:16px;font-weight:400;color:#aaa">%</span></div><div class="data-card-sub">'+ty.rare+'</div><div class="data-card-note">分類軸は診断ロジックと近似</div></div><div class="data-card"><span class="data-card-label">このタイプの平均幸福</span><div class="data-card-val">'+ty.avgHappy+'<span style="font-size:14px;font-weight:400;color:#aaa"> /10</span></div><div class="data-card-sub">全体平均 5.6</div><div class="data-card-note">N=4,000 全国調査</div></div></div>'
-      +'<div class="profile-rows"><div class="profile-row"><span class="profile-icon">&#128100;</span><span class="profile-label">代表例</span><span class="profile-val">'+td.profile+'</span></div><div class="profile-row"><span class="profile-icon">&#128197;</span><span class="profile-label">多い層</span><span class="profile-val">'+td.age+'</span></div></div>'
+      +'<figure style="width:180px;margin:0 0 24px">'+typePic(t2)+'<figcaption>典型的な灯り方</figcaption></figure>'
+      +'<div class="profile-rows"><div class="profile-row"><span class="profile-icon">&#128100;</span><span class="profile-label">代表例</span><span class="profile-val">'+td.profile+'</span></div></div>'
       +'<span class="section-title">このタイプについて</span>'
       +'<p class="body-text">'+td.body+'</p>'
       +'<div style="margin-bottom:16px;padding:14px 16px;border:1px solid #2a2a2a"><span style="font-size:11px;letter-spacing:.16em;color:#bdbdbd;text-transform:uppercase;display:block;margin-bottom:8px">思想的系譜</span><p style="font-size:13px;line-height:1.9;color:#bbb;font-weight:400">'+td.phil+'</p></div>'
       +'<div style="margin-bottom:16px;padding:14px 16px;border:1px solid #2a2a2a"><span style="font-size:11px;letter-spacing:.16em;color:#bdbdbd;text-transform:uppercase;display:block;margin-bottom:8px">このタイプっぽいキャラクター・人物</span><p style="font-size:13px;line-height:1.9;color:#bbb;font-weight:400">'+td.icons+'</p></div>'
-      +(td.demo?'<div style="margin-bottom:16px;border:1px solid #2a2a2a;border-top:2px solid #888"><div style="padding:12px 16px 8px;border-bottom:1px solid #1e1e1e"><span style="font-size:11px;letter-spacing:.16em;color:#bdbdbd;text-transform:uppercase">4,000人調査から見えること</span></div><div style="display:grid;grid-template-columns:1fr 1fr;padding:12px 16px;gap:12px"><div><span style="font-size:11px;color:#bdbdbd;display:block;margin-bottom:4px">男女比</span><span style="font-size:13px;color:#ccc;font-weight:400">'+td.demo.gender+'</span></div><div><span style="font-size:11px;color:#bdbdbd;display:block;margin-bottom:4px">年代</span><span style="font-size:13px;color:#ccc;font-weight:400">'+td.demo.age+'</span></div><div><span style="font-size:11px;color:#bdbdbd;display:block;margin-bottom:4px">都市・地方</span><span style="font-size:13px;color:#ccc;font-weight:400">'+td.demo.area+'</span></div><div><span style="font-size:11px;color:#bdbdbd;display:block;margin-bottom:4px">平均幸福度</span><span style="font-size:18px;font-weight:700;color:#e8e8e8;font-family:serif">'+td.demo.happy+'</span><span style=\"font-size:11px;color:#aaa;font-weight:400;margin-left:4px\">/10</span></div></div><div style="padding:10px 16px;border-top:1px solid #1a1a1a;background:#141414"><p style="font-size:12px;line-height:1.8;color:#aaa;font-weight:400">'+td.demo.note+'</p></div></div>':'')
       +'<div class="growth-box"><span class="growth-label">まだ開いていない幸福へ</span><div class="growth-text">'+td.growthText+'</div><div class="growth-action">'+td.growthAction+'</div></div>'
       +'</section>';
   }
