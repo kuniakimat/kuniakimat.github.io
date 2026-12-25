@@ -184,6 +184,16 @@ story-pyramid-of-life:
 # レポート（逆輸入後に本文を content/reports/ へ）
 # ============================================================
 
+rep-happiness-2026:
+  title: 感じる広さが、幸福をつくる
+  kind: report
+  genre: レポート
+  url: /happiness-report/
+  concepts: [広福観, 幸福25相]
+  related: [rep-happiness-4000]
+  status: public
+  note: 2026-12-25公開。日本4,000人調査と三カ国調査（日本・米国・インドネシア各1,000人）。前のレポートは元の住所に残す
+
 rep-happiness-4000:
   title: 広福観レポート（N=4,000）
   kind: report

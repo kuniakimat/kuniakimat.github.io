@@ -267,13 +267,13 @@ for (const a of APP_NAMES) qrInjected += injectQr(p('site/' + a), a);
 // 感想欄を出すページ（読者向けのコンテンツは基本すべて）。出さないもの: 入口・一覧（index, societalstrategy, socialstrategy）、
 // 管理・作業用（admin, workshop, group）、旧版の複製（happiness-map の index/index_fix/日付つき版、chugo の複製）
 const PULSE_FB = ['kinomi/index.html', 'onehour/index.html', 'country/index.html', 'sons/index.html', 'sons_story/index.html', 'sons_fable/index.html',
-  'character/index.html', 'chugo/index.html', 'happiness/index.html', 'happiness-map/happiness-story.html', 'happiness-map/happiness-report.html'];
+  'character/index.html', 'chugo/index.html', 'happiness/index.html', 'happiness-map/happiness-story.html', 'happiness-map/happiness-report.html', 'happiness-report/index.html'];
 // 画面が切り替わる診断は、最終画面にだけ出す（sel: は要素が現れたら、text: は文言が現れたら）
 const PULSE_END = { 'sons/index.html': 'text:診断は、ここで一区切りです', 'happiness/index.html': 'sel:#pg-res.on',
   'happiness-map/happiness-story.html': 'text:今の自分は？' };
 const PULSE_BOOK = ['kinomi'];
 // 最終画面の下部に「ライブラリ →」を出すページ（ライブラリに載っているもの。3charts と kofukukan は本文に同じ導線がある）
-const PULSE_LIB = ['chugo/index.html', 'country/index.html', 'happiness/index.html', 'happiness-map/happiness-report.html', 'happiness-map/happiness-story.html',
+const PULSE_LIB = ['chugo/index.html', 'country/index.html', 'happiness/index.html', 'happiness-map/happiness-report.html', 'happiness-report/index.html', 'happiness-map/happiness-story.html',
   'kinomi/index.html', 'onehour/index.html', 'plurality/index.html', 'sons/index.html', 'sons_story/index.html'];
 function injectPulse(dir, app, rel) {
   if (!fs.existsSync(dir)) return 0;
