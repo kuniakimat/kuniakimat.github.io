@@ -127,12 +127,17 @@ html.dyn-on .qrs-btn{display:none!important} /* 色字版を開いているあ�
 @media print{.tabs,.nxt{display:none}.ch[hidden]{display:block}}
 .pr{display:grid;grid-template-columns:34px minmax(0,1fr) 34% 32px;gap:0 10px;align-items:center;min-height:40px}.pr b{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:22px;text-align:center;color:rgb(var(--c));line-height:1}.pr span{font-size:12px;line-height:1.5;color:#c4c4c4}.pr i{height:10px;border-radius:3px;background:rgba(var(--c),.12);overflow:hidden}.pr u{display:block;height:100%;background:rgba(var(--c),.5);text-decoration:none}.pr em{font-style:normal;font-size:13px;text-align:right;color:#c4c4c4}.pr.dom b{font-size:30px}.pr.dom u{background:rgb(var(--c))}.pr.dom em{font-size:16px;font-weight:700;color:#fff}
 .pk{margin-top:18px;padding-top:20px;border-top:1px solid #333}.pk h3{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:20px;font-weight:700;margin:0 0 8px;color:#f3f0e6}.pk h4,.cd h4{font-size:14px;font-weight:500;color:#e9e6dc;margin:20px 0 4px}.pk .hyp-para,.cd .hyp-para{margin:0;font-size:14px;line-height:1.9}.cd{margin-top:14px}.cd .hyp-para+.hyp-para{margin-top:6px}.hyp-block .cb{margin-top:0}.hyp-end{margin:20px 0 0}
-.nm{display:grid;grid-template-columns:22px repeat(5,minmax(0,1fr));gap:28px 6px;max-width:400px;margin:44px auto 0;align-items:center}
-.nm>b{font:700 15px/1 'Shippori Mincho','Hiragino Mincho ProN',serif;text-align:center}.nm>.tj{color:#d6d3c9;margin-top:-16px}
-.nm button,.nm span{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;border:0;padding:0;border-radius:6px;font:700 clamp(22px,7vw,30px)/1 'Shippori Mincho','Hiragino Mincho ProN',serif}.nm button{cursor:pointer}
-.nm .mk{outline:2px solid #fff;outline-offset:1px}.nm em{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);background:#f3f0e6;color:#14151a;border-radius:5px;padding:3px 5px;font:600 clamp(9.5px,2.8vw,12px)/1.3 'Hiragino Sans','Noto Sans JP',sans-serif;white-space:nowrap}
-.nm em::after{content:'';position:absolute;left:50%;bottom:-3px;width:8px;height:8px;margin-left:-4px;background:#f3f0e6;transform:rotate(45deg)}.nm button:focus-visible{outline:3px solid #9cf;outline-offset:2px}
-.nc{font-size:12px;color:#b5b2a8;text-align:center;margin:16px 0 28px}
+.nm{display:flex;align-items:center;gap:26px;margin:22px 0 0}
+.nmap{position:relative;flex:none;width:190px;height:190px}.nmap canvas{display:block;width:100%;height:100%}
+.nhit{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+.nhit button,.nhit span{position:relative;border:0;padding:0;margin:0;background:none;border-radius:4px}.nhit button{cursor:pointer}
+.nhit .m0::after,.nhit .m1::after,.nhit .m2::after{content:'';position:absolute;inset:0;border-radius:5px;border:2px solid #fff}.nhit .m1::after{border-width:1.5px;border-color:rgba(255,255,255,.8)}.nhit .m2::after{border:1.5px dashed rgba(255,255,255,.85)}
+.nhit button:focus-visible{outline:3px solid #9cf;outline-offset:1px}
+.nl{list-style:none;margin:0;padding:0;display:grid;gap:15px;min-width:0}.nl li{display:flex;align-items:center;gap:12px;font-size:12px;line-height:1.5;color:#b5b2a8}.nl b{display:block;font-size:14px;font-weight:500;color:#f3f0e6}
+.chip{flex:none;display:block;width:48px;height:48px;border-radius:5px}.nl .chip{width:40px;height:40px}
+.nl .m0{outline:2px solid #fff;outline-offset:2px}.nl .m1{outline:1.5px solid rgba(255,255,255,.8);outline-offset:2px}.nl .m2{outline:1.5px dashed rgba(255,255,255,.85);outline-offset:2px}
+@media(max-width:350px){.nm{gap:16px}.nmap{width:160px;height:160px}.nl li{gap:9px}}
+.nc{font-size:13px;line-height:1.7;color:#b5b2a8;margin:16px 0 28px}
 .nx{background:#141414;border-radius:8px;padding:20px;margin:0 0 14px}.nh{display:flex;gap:12px;align-items:center}.nh em{flex:none;min-width:52px;font-style:normal;font-size:14px;font-weight:600;color:rgb(var(--c))}.nh i{flex:none;width:52px;height:52px;border-radius:6px;display:grid;place-items:center;font:700 28px/1 'Shippori Mincho','Hiragino Mincho ProN',serif}.nh .on{background:rgb(var(--c));color:#07080c}.nh .mid{background:rgba(var(--c),.3);color:rgb(var(--c));box-shadow:inset 0 0 0 2px rgb(var(--c))}.nh b{font-size:17px;font-weight:500;color:#f3f0e6;line-height:1.4}.nh small{display:block;font-size:12px;font-weight:400;color:#bdbdbd}.nx p{font-size:14px;line-height:1.85;color:#ccc;margin:14px 0 0}.ne{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #333;font-size:14px;line-height:1.8;color:#e9e6dc}.ne strong{display:block;font-size:12px;font-weight:500;color:rgb(var(--c))}.ch>h2{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-size:26px;font-weight:700;line-height:1.35;color:#f3f0e6;margin:0 0 20px}.ch>h2+.sec{margin-top:0}
 .ch .sec{font-size:16px!important;color:#e9e6dc!important;letter-spacing:.02em;margin-top:40px}.ch>h2+.sec,.core-box .sec{margin-top:0!important}
 .ch-l{font-size:14px;line-height:1.8;color:#ccc;margin:-8px 0 22px}
@@ -1377,7 +1382,10 @@ const SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAPoCAQAAADnqhxvAAE
     const y=document.getElementById('vw-y'),x=document.getElementById('vw-x'),lab=(p,a,b,c)=>{const s=document.createElement('span'),m=document.createElement('small');s.textContent=a;m.textContent=b;if(c)s.style.color=m.style.color='rgb('+c+')';s.append(m);p.append(s)};
     [3,2,1,4,0].forEach(k=>lab(y,KN[k],KW[k],COL[k]));JN.forEach((j,i)=>lab(x,j,JW[i]));
     window.addEventListener('resize',size);if('IntersectionObserver'in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)kick()}).observe(c);sheet.src=SRC}
-  function ready(){kick()}
+  function ready(){kick();LATE.splice(0).forEach(f=>f())}
+  /* 結果の地図と同じ描き方で、小さな一枚（still）と一マス（chip：強く灯った姿）を置く */
+  const LATE=[];
+  function put(c,w,fn){if(!ok){LATE.push(()=>put(c,w,fn));return}const r=Math.min(3,window.devicePixelRatio||1),keep=g;c.width=c.height=Math.round(w*r);g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);try{fn()}finally{g=keep}}
   function size(){const w=o.c.getBoundingClientRect().width;if(!w)return;o.r=Math.min(3,window.devicePixelRatio||1);o.W=w;const q=Math.round(w*o.r);if(o.c.width!==q)o.c.width=o.c.height=q;kick()}
   function kick(){if(!raf&&o&&o.W&&o.d){last=performance.now();raf=requestAnimationFrame(loop)}}
   function loop(now){raf=0;const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;if(mode==='c'&&ok&&o.t<END)o.t+=dt;if(mode==='d'&&ok)o.u+=dt;if(drawOne(o,mode)&&ok&&vis)raf=requestAnimationFrame(loop)}
@@ -1386,6 +1394,8 @@ const SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAPoCAQAAADnqhxvAAE
     set:function(sc){if(!o)init();const f=sc.flat().map(v=>Math.max(1,Math.min(5,v|0)));o.s=f;const d=f.join('');o.d=d;o.t=RM||played===d||mode!=='c'?END:0;played=d;o.u=0;
       hits(document.getElementById('vw-h'),()=>o.s);size()},
     show:function(){},
+    still:function(c,sc,w){const v=sc.flat().map(x=>Math.max(1,Math.min(5,x|0)));if(!o)init();put(c,w,()=>panels(v,0,0,w/5,1,99,false))},
+    chip:function(c,k,j,w){const z=w/.92;if(!o)init();put(c,w,()=>panels(Array(25).fill(5),-j*z-z*.04,-(4-POS[k])*z-z*.04,z,1,99,false))},
     shot:function(){o.t=END;drawOne(o,'c');return o.c},cols:function(){return COL},
     /* 「たくさんの地図」のページへ、自分の25マスをこの端末の中だけで渡す */
     carry:function(){try{localStorage.setItem('hf-my-map',o.d)}catch(e){}}
@@ -1544,18 +1554,18 @@ function _bridge(z,c,mx){
 function buildNextHappiness(keep){
   if(keep!==true){_now=coreCell();_nowPicked=false;}
   var ties=_coreTies(),sure=_nowPicked||ties===1,W=sure?'今のコア':'コア候補',WC=sure?'コア':'コア候補';
-  var c=_now,h=_hints(c),lit=getLitCells(),mx=Math.max.apply(null,scores.map(function(r){return Math.max.apply(null,r);})),o=KL_ORDER,m='',cards='',B=[.05,.13,.28,.58,1];
+  var c=_now,h=_hints(c),lit=getLitCells(),mx=Math.max.apply(null,scores.map(function(r){return Math.max.apply(null,r);})),o=KL_ORDER,m='',cards='';
   var p=lit===25?'<p class="hyp-para">すべての幸福を強く感じています。その中で、いちばん控えめな二つです。</p>':'';
   function same(a,k,j){return a.ki===k&&a.ji===j;}
-  for(var r=0;r<5;r++){m+='<b style="color:rgb('+PCOL[o[r]]+')">'+KL[o[r]]+'</b>';for(var j=0;j<5;j++){var k=o[r],s=scores[k][j],n=same(c,k,j)?W:same(h[0],k,j)?'拡張':same(h[1],k,j)?'跳躍':'',can=s>=4||s===mx,bg=PCOL[k].split(',').map(function(v){return Math.round(11+(v-11)*B[s-1]);}).join(','),
-    fg=s>=4?'#07080c':'rgba('+PCOL[k]+','+(n?.85:.42)+')',ch=CELL_K[k+'-'+j],tag=n?'<em>'+n+'</em>':'';
-    m+=can?'<button type="button" data-c="'+k+'-'+j+'" data-pulse="コアを選ぶ" class="'+(n?'mk':'')+'" aria-pressed="'+(n===W)+'" aria-label="'+ch+(n?' '+n:'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</button>':'<span class="'+(n?'mk':'')+'" style="background:rgb('+bg+');color:'+fg+'">'+tag+ch+'</span>';}}
-  m+='<b></b>'+JL.map(function(x){return '<b class="tj">'+x+'</b>';}).join('');
+  for(var r=0;r<5;r++)for(var j=0;j<5;j++){var k=o[r],s=scores[k][j],n=same(c,k,j)?W:same(h[0],k,j)?'拡張':same(h[1],k,j)?'跳躍':'',can=s>=4||s===mx,cl=n===W?'m0':n==='拡張'?'m1':n?'m2':'',ch=CELL_K[k+'-'+j];
+    m+=can?'<button type="button" data-c="'+k+'-'+j+'" data-pulse="コアを選ぶ" class="'+cl+'" aria-pressed="'+(n===W)+'" aria-label="'+ch+(n?' '+n:'')+'"></button>':'<span class="'+cl+'"'+(n?' role="img" aria-label="'+ch+' '+n+'"':'')+'></span>';}
+  var lg=[[W,c,'m0'],['拡張',h[0],'m1'],['跳躍',h[1],'m2']].map(function(a){return '<li><canvas class="chip '+a[2]+'" data-k="'+a[1].ki+'" data-j="'+a[1].ji+'" aria-hidden="true"></canvas><span>'+a[0]+'<b>'+CELL_NAMES[a[1].ki][a[1].ji]+'</b></span></li>';}).join('');
   [['拡張',h[0],WC+'「'+CELL_K[c.ki+'-'+c.ji]+'」に近い'],['跳躍',h[1],WC+'「'+CELL_K[c.ki+'-'+c.ji]+'」から離れた、暗いマス']].forEach(function(a){var k=a[1];
     var jump=a[0]==='跳躍',g=jump?c:_bridge(k,c,mx)||c,ck=CELL_K[k.ki+'-'+k.ji];
-    cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><i class="mid">'+ck+'</i><b>'+CELL_NAMES[k.ki][k.ji]+'<small><em>'+a[0]+'</em>'+a[2]+'</small></b></div><p>'+_txt(k)+'</p>'+_scene(k)+_advice(g,k,jump)+_acts(k)+'</div>';});
+    cards+='<div class="nx" style="--c:'+PCOL[k.ki]+'"><div class="nh"><canvas class="chip" data-k="'+k.ki+'" data-j="'+k.ji+'" role="img" aria-label="'+ck+'"></canvas><b>'+CELL_NAMES[k.ki][k.ji]+'<small><em>'+a[0]+'</em>'+a[2]+'</small></b></div><p>'+_txt(k)+'</p>'+_scene(k)+_advice(g,k,jump)+_acts(k)+'</div>';});
   var box=document.getElementById('next-happiness-block');
-  box.innerHTML=p+'<div class="nm" role="group" aria-label="地図の上での、コア・拡張・跳躍の位置">'+m+'</div><p class="nc">'+(sure?(_nowPicked?'あなたが選んだコアです。押せば選び直せます':'いちばん強く、縦と横の並びも強いマスです。押せば選び直せます'):ties===25?'どのマスも同じ強さです。いちばんしっくりくる字を押してください':'同じ強さのマスが'+ties+'つあります。いちばんしっくりくる字を押してください')+'</p>'+cards;
+  box.innerHTML=p+'<div class="nm" role="group" aria-label="地図の上での、コア・拡張・跳躍の位置"><div class="nmap"><canvas aria-hidden="true"></canvas><div class="nhit">'+m+'</div></div><ul class="nl">'+lg+'</ul></div><p class="nc">'+(sure?(_nowPicked?'あなたが選んだコアです。押せば選び直せます':'いちばん強く、縦と横の並びも強いマスです。押せば選び直せます'):ties===25?'どのマスも同じ強さです。いちばんしっくりくる字を押してください':'同じ強さのマスが'+ties+'つあります。いちばんしっくりくる字を押してください')+'</p>'+cards;
+  try{HFDyn.still(box.querySelector('.nmap canvas'),scores,190);[].forEach.call(box.querySelectorAll('canvas.chip'),function(x){HFDyn.chip(x,+x.dataset.k,+x.dataset.j,48);});}catch(e){}
   [].forEach.call(box.querySelectorAll('.nm button'),function(b){b.onclick=function(){var q=b.dataset.c.split('-');_now={ki:+q[0],ji:+q[1]};_nowPicked=true;buildNextHappiness(true);var z=box.querySelector('[data-c="'+b.dataset.c+'"]');if(z)z.focus({preventScroll:true});};});
 }
 /* シェア用リンク（?s=）に入っている点数と同じか。本人が自分のリンクをひらいたときに、もう一度送ったり記録したりしない */
