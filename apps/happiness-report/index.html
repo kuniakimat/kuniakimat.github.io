@@ -75,7 +75,7 @@ section>.in>h3{margin-top:clamp(44px,5vw,68px)}
 <p class="ch">一　近さと遠さ</p>
 <h2>幸福には、<br>近さと遠さがある</h2>
 <p>温かい風呂に体をしずめる幸福と、長年の問いが解ける幸福。友と笑い合う幸福と、夜空の大きさに息をのむ幸福。どれも幸福と呼ばれるが、手ざわりはまるで違う。その違いを、<strong>何との関わりに感じるか（関係相）</strong>と、<strong>どのような時間のあり方に感じるか（時間相）</strong>の二つの軸で整理する。どちらの軸も、自分といまに<strong>近い</strong>ところから、<strong>遠い</strong>ところへ五段で並ぶ。二つを掛け合わせた一つひとつを幸福位相と呼び、強く感じている位相を「灯っている」と言う。灯っている数が、その人の<strong>感じる広さ</strong>である。</p>
-<div class="fig"><svg id="axf" role="img" aria-label="縦軸は関係相。近い側の自分から、一体、関係、社会、遠い側の原理まで。横軸は時間相。近い側の刹那から、前進、達成、循環、遠い側の永続まで"></svg></div>
+<div class="fig"><svg id="axf" role="img" aria-label="関係相は、近い側の自分から、一体、関係、社会、遠い側の原理まで。時間相は、近い側の刹那から、前進、達成、循環、遠い側の永続まで"></svg></div>
 <h3>近福、遠福、広福</h3>
 <p>二つの軸を重ねると、左下に、いちばん<strong>近い</strong>幸福が来る。自分や身近な人と、いまここで感じるもの。右上へ離れるほど<strong>遠い</strong>幸福になる。社会や世界の原理へ、くり返しや変わらないものへ。近くの幸福を<strong>近福</strong>、遠くの幸福を<strong>遠福</strong>、両方へ広がった状態を<strong>広福</strong>と呼ぶ。</p>
 <div class="fig"><svg id="nfm" role="img" aria-label="左下の自分といまを起点に、近福から遠福へ同心円に広がるモデル図"></svg></div>
@@ -289,15 +289,15 @@ $('dr').innerHTML=[['恩','受け取ってきた<wbr>ものへの感謝',.34,.4,
 const LN='#34343a',gl=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--line)"/>`;
 function draw(){
  const RW=['自分','一体','関係','社会','原理'],TW=['刹那','前進','達成','循環','永続'];
- for(const id of['axf','nfm']){const W=$(id).clientWidth||860,m=W<600,L=m?74:104,N=Math.min(W-L-(m?4:270),470),c=N/5,X=L,y0=30,Y=y0+N,h=N+y0+(m?106:92),ax=id==='axf';let s='';
+ {const W=$('axf').clientWidth||860,m=W<600,e=m?24:60,w=Math.min(W,760),st=(w-e*2)/4,H=m?150:160,row=(y,ti,qu,ch,wd)=>{let o=t(0,y,ti,'font-weight="700" font-size="16"')+t(58,y,qu,'style="fill:var(--sub)"')+`<line x1="${e}" x2="${w-e}" y1="${y+92}" y2="${y+92}" style="stroke:url(#axg)" stroke-width="2.5"/>`;
+   [...ch].forEach((k,i)=>{const x=e+i*st;o+=`<text x="${x}" y="${y+58}" font-size="${m?27:32}" text-anchor="middle" ${MF}">${k}</text>`+t(x,y+80,wd[i],'text-anchor="middle" style="fill:var(--sub)"')+`<circle cx="${x}" cy="${y+92}" r="5" style="fill:${['#8fd3ff','#a8d9fa','#c3e3f8','#dfeef8','#fff'][i]}"/>`});
+   return o+t(e,y+116,'近い','text-anchor="middle" font-weight="700" style="fill:var(--b)"')+t(w-e,y+116,'遠い','text-anchor="middle" font-weight="700"')};
+  set('axf',H*2,`<defs><linearGradient id="axg" gradientUnits="userSpaceOnUse" x1="${e}" y1="0" x2="${w-e}" y2="0"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>`+row(18,'関係相','何との関わりに感じるか',R,RW)+row(18+H,'時間相','どのような時間に感じるか',T,TW))}
+ for(const id of['nfm']){const W=$(id).clientWidth||860,m=W<600,L=m?74:104,N=Math.min(W-L-(m?4:270),470),c=N/5,X=L,y0=30,Y=y0+N,h=N+y0+(m?106:92),ax=false;let s='';
   const big=(x,y,v,o='')=>`<text x="${x}" y="${y}" font-size="${m?21:25}" ${o} ${MF}">${v}</text>`,dim='style="fill:var(--sub)"';
-  if(!ax){s+=`<rect x="${X}" y="${y0}" width="${N}" height="${N}" style="fill:#1b1b20"/><rect x="${X}" y="${Y-3*c}" width="${3*c}" height="${3*c}" style="fill:#8fd3ff" opacity=".9"/>`;
-   const arc=(q,o)=>`<path d="M${X} ${Y-q}A${q} ${q} 0 0 1 ${X+q} ${Y}" fill="none" style="stroke:${q<c*2?'#12384f':'#fff'}" stroke-width="1.6" stroke-dasharray="5 5" opacity="${o}"/>`;
-   s+=`<clipPath id="cq"><rect x="${X}" y="${y0-2}" width="${N+2}" height="${N+4}"/></clipPath><g clip-path="url(#cq)">${arc(c*1.5,.8)}${arc(c*3.9,.6)}${arc(c*5,.6)}</g>`;
-   s+=`<text x="${X+1.5*c}" y="${Y-1.9*c}" font-size="${m?26:34}" font-weight="700" text-anchor="middle" style="fill:#06192b">近福</text><text x="${X+4.22*c}" y="${Y-4.3*c}" font-size="${m?26:34}" font-weight="700" text-anchor="middle" style="fill:#fff">遠福</text>`;
+  if(!ax){const zone=(q,f)=>`<path d="M${X} ${Y}V${Y-q}A${q} ${q} 0 0 1 ${X+q} ${Y}Z" style="fill:${f}"/>`;s+=`<defs><radialGradient id="ng" gradientUnits="userSpaceOnUse" cx="${X}" cy="${Y}" r="${N}"><stop offset="0" stop-color="#b4e0fc"/><stop offset=".65" stop-color="#6fb4df"/></radialGradient><radialGradient id="fg" gradientUnits="userSpaceOnUse" cx="${X}" cy="${Y}" r="${N}"><stop offset=".65" stop-color="#3a3e49"/><stop offset="1" stop-color="#212329"/></radialGradient></defs>`+zone(N,'url(#fg)')+zone(c*3.25,'url(#ng)');
+   s+=`<text x="${X+1.72*c}" y="${Y-1.72*c+(m?9:12)}" font-size="${m?26:34}" font-weight="700" text-anchor="middle" style="fill:#06192b">近福</text><text x="${X+2.92*c}" y="${Y-2.92*c+(m?9:12)}" font-size="${m?26:34}" font-weight="700" text-anchor="middle" style="fill:#fff">遠福</text>`;
    if(!m)[['#8fd3ff','近福','自分や身近な人と、','いま感じる幸福',.8],['#fff','遠福','社会や原理、','続いていくものに感じる幸福',.42],['#fff','広福','近福を足場に、','遠福まで広がった状態',.06]].forEach(([q,a,b,d,y])=>s+=`<text x="${X+N+34}" y="${y0+N*y+14}" font-size="20" font-weight="700" style="fill:${q}">${a}</text>`+t(X+N+34,y0+N*y+38,b,dim)+t(X+N+34,y0+N*y+58,d,dim))}
-  else{for(let i=1;i<=5;i++)s+=gl(X,Y-i*c,X+N,Y-i*c)+gl(X+i*c,y0,X+i*c,Y);
-   [[0,0,'湯ぶねに','体をしずめる'],[0,4,'これで十分と','思える暮らし'],[4,0,'見事な仕組みに','心が躍る'],[4,4,'夜空の大きさに','息をのむ'],[2,2,'大切な人と','節目を迎える']].forEach(([k,j,a,b])=>{const e=j==0?'start':j==4?'end':'middle',x=j==0?X+10:j==4?X+N-6:X+(j+.5)*c,y=Y-(k+.5)*c;s+=`<g paint-order="stroke" stroke="#0e0e10" stroke-width="7" stroke-linejoin="round">${t(x,y-3,a,`text-anchor="${e}"`)}${t(x,y+16,b,`text-anchor="${e}"`)}</g>`})}
   s+=`<path d="M${X} ${y0-6}V${Y}H${X+N+6}" fill="none" style="stroke:var(--w)" stroke-width="2.5"/><circle cx="${X}" cy="${Y}" r="6" style="fill:var(--w)"/>`;
   [...R].forEach((k,i)=>s+=big(X-14,Y-(i+.5)*c+(m?0:3),k,'text-anchor="end"')+t(X-14,Y-(i+.5)*c+(m?17:22),RW[i],'text-anchor="end" '+dim));
   [...T].forEach((k,i)=>s+=big(X+(i+.5)*c,Y+32,k,'text-anchor="middle"')+t(X+(i+.5)*c,Y+51,TW[i],'text-anchor="middle" '+dim));
