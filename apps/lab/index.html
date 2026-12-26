@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>公開前のプロトタイプや新作</title>
-<meta property="og:title" content="公開前のプロトタイプや新作">
+<title>ギャラリー・アトリエ・アーカイブ</title>
+<meta property="og:title" content="ギャラリー・アトリエ・アーカイブ">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kuniakimat.com/lab/">
 <meta property="og:image" content="https://kuniakimat.com/lab/img/model.jpg">
@@ -31,7 +31,14 @@ h1{margin:0;font:800 clamp(23px,6.2vw,34px)/1.45 "Shippori Mincho","Hiragino Min
 .tx{padding:14px 18px 18px}
 .k{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--sub)}
 .k b{border:1px solid var(--accent);border-radius:4px;padding:0 8px;color:var(--accent);font-weight:700}
-h2{margin:6px 0 2px;font-size:19px;line-height:1.5;color:var(--accent)}
+h3{margin:6px 0 2px;font-size:19px;line-height:1.5;color:var(--accent)}
+.sec{margin:46px 0 0}.sec:first-of-type{margin-top:8px}
+.sec>h2{margin:0;font:800 22px/1.5 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sec>.lead{margin:8px 0 18px;font-size:14.5px;color:var(--sub)}
+.rows{display:grid;gap:10px}
+.row{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;color:inherit;text-decoration:none}
+.row:hover{border-color:var(--accent)}.row:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.row b{color:var(--accent);font-size:16.5px}.row b::after{content:"\00a0→"}.row span{display:block;font-size:14px;color:var(--sub);line-height:1.65}
 .tx p{margin:0;font-size:15px;line-height:1.75}
 .ft{margin:36px 0 0;text-align:center;font-size:15px}
 .ft a{color:var(--accent);font-weight:700;display:inline-block;padding:8px}
@@ -41,16 +48,29 @@ h2{margin:6px 0 2px;font-size:19px;line-height:1.5;color:var(--accent)}
 </head>
 <body>
 <div class="page"><main class="wrap">
-<h1>公開前のプロトタイプや新作</h1>
+<h1><span style="display:inline-block">ギャラリー・</span><span style="display:inline-block">アトリエ・</span><span style="display:inline-block">アーカイブ</span></h1>
 <p class="up">2026年12月26日更新</p>
+<section class="sec"><h2>ギャラリー</h2><p class="lead">公開中の作品と資料への案内です。</p>
+<div class="rows">
+<a class="row" data-pulse="meta-library" href="/societalstrategy/"><b>社会戦略フォーラム ライブラリ</b><span>社会戦略レポート、動画、講演、関連する考察の一覧。</span></a>
+<a class="row" data-pulse="meta-3charts" href="/3charts/"><b>日本が見える３枚のチャート</b><span>社会戦略のイントロダクション。約3分。</span></a>
+<a class="row" data-pulse="meta-kofukukan" href="/kofukukan/"><b>広福観を読む</b><span>広福観の論説と記事の案内。</span></a>
+<a class="row" data-pulse="meta-top" href="/"><b>kuniakimat.com</b><span>個人の思索と作品の一覧。</span></a>
+</div></section>
+<section class="sec"><h2>アトリエ</h2><p class="lead">公開前のプロトタイプや新作です。作業中のものを、そのまま公開しています。内容は変わることがあります。</p>
 <div class="list">
-<a class="it w" data-pulse="lab-model" href="https://claude.ai/artifact/6dxaZbMcjjgTva5G9bQqeM"><img src="img/model.jpg" width="1200" height="652" alt="低熱の渦の図。無意味、無難、無縁が循環している"><div class="tx"><div class="k"><b>作業中</b>考察</div><h2>低熱の渦と好転のモデル図</h2><p>無意味・無難・無縁が循環する日本社会の構造と、好転への道筋。言葉を押すと、国際比較や推移のデータに移ります。</p></div></a>
-<a class="it" data-pulse="lab-report" href="/happiness-report/?from=lab"><img src="img/report.jpg" width="960" height="540" alt="レポートの冒頭。感じる領域が広い人ほど幸福な人が多いことを示す棒グラフ"><div class="tx"><div class="k"><b>新作</b>レポート　2026年12月</div><h2>感じる広さが、幸福をつくる</h2><p>日本4,000人と、日本・米国・インドネシア各1,000人の幸福調査レポート。</p></div></a>
-<a class="it" data-pulse="lab-happiness" href="/happiness/?from=lab"><img src="img/happiness.jpg" width="960" height="540" alt="広福診断の入口の画面"><div class="tx"><div class="k"><b>新版</b>診断　2026年12月</div><h2>広福診断</h2><p>約5分。自分の幸福のかたちが、地形として出ます。</p></div></a>
-<a class="it" data-pulse="lab-jewels" href="/plurality/jewels.html?from=lab"><img src="img/jewels.jpg" width="960" height="540" loading="lazy" alt="暗い画面に五色の筆文字が光る壁"><div class="tx"><div class="k"><b>プロトタイプ</b>作品　2026年12月</div><h2>Jewels of Happiness</h2><p>The Plurality of Happiness の、光る字の版。AIによる解説つき。</p></div></a>
-<a class="it" data-pulse="lab-plurality" href="/plurality/?from=lab"><img src="img/plurality.jpg" width="960" height="540" loading="lazy" alt="暗い画面に五色の筆文字が並ぶ壁"><div class="tx"><div class="k"><b>プロトタイプ</b>作品　2026年12月</div><h2>The Plurality of Happiness</h2><p>広福診断の25マスを五色の筆文字で描いた作品と、AIによる解説。</p></div></a>
-</div>
-<p class="ft"><a href="/societalstrategy/">社会戦略フォーラム ライブラリ →</a></p>
+<a class="it w" data-pulse="lab-model" href="https://claude.ai/artifact/6dxaZbMcjjgTva5G9bQqeM"><img src="img/model.jpg" width="1200" height="652" alt="低熱の渦の図。無意味、無難、無縁が循環している"><div class="tx"><div class="k"><b>作業中</b>考察</div><h3>低熱の渦と好転のモデル図</h3><p>無意味・無難・無縁が循環する日本社会の構造と、好転への道筋。言葉を押すと、国際比較や推移のデータに移ります。</p></div></a>
+<a class="it" data-pulse="lab-report" href="/happiness-report/?from=lab"><img src="img/report.jpg" width="960" height="540" alt="レポートの冒頭。感じる領域が広い人ほど幸福な人が多いことを示す棒グラフ"><div class="tx"><div class="k"><b>新作</b>レポート　2026年12月</div><h3>感じる広さが、幸福をつくる</h3><p>日本4,000人と、日本・米国・インドネシア各1,000人の幸福調査レポート。</p></div></a>
+<a class="it" data-pulse="lab-happiness" href="/happiness/?from=lab"><img src="img/happiness.jpg" width="960" height="540" alt="広福診断の入口の画面"><div class="tx"><div class="k"><b>新版</b>診断　2026年12月</div><h3>広福診断</h3><p>約5分。自分の幸福のかたちが、地形として出ます。</p></div></a>
+<a class="it" data-pulse="lab-jewels" href="/plurality/jewels.html?from=lab"><img src="img/jewels.jpg" width="960" height="540" loading="lazy" alt="暗い画面に五色の筆文字が光る壁"><div class="tx"><div class="k"><b>プロトタイプ</b>作品　2026年12月</div><h3>Jewels of Happiness</h3><p>The Plurality of Happiness の、光る字の版。AIによる解説つき。</p></div></a>
+<a class="it" data-pulse="lab-plurality" href="/plurality/?from=lab"><img src="img/plurality.jpg" width="960" height="540" loading="lazy" alt="暗い画面に五色の筆文字が並ぶ壁"><div class="tx"><div class="k"><b>プロトタイプ</b>作品　2026年12月</div><h3>The Plurality of Happiness</h3><p>広福診断の25マスを五色の筆文字で描いた作品と、AIによる解説。</p></div></a>
+</div></section>
+<section class="sec"><h2>アーカイブ</h2><p class="lead">以前の版です。新しい版へのリンクを添えています。</p>
+<div class="rows">
+<a class="row" data-pulse="meta-oldreport" href="/happiness-map/happiness-report.html"><b>幸福調査レポート（2025年12月の版）</b><span>日本4,000人の調査の最初のレポート。新しい版は、アトリエの「感じる広さが、幸福をつくる」。</span></a>
+<a class="row" data-pulse="meta-oldmap" href="/happiness-20261216/"><b>幸福の地図（2026年12月16日の版）</b><span>七つのタイプで結果を出していたころの診断。新しい版は、アトリエの「広福診断」。</span></a>
+</div></section>
+
 </main></div>
 </body>
 </html>
