@@ -650,12 +650,12 @@ a{color:inherit!important}
   <canvas id="lw" role="img" aria-label="25の字のタイルが、一つずつ灯っては消える"></canvas>
   <div class="wrap lw-t">
     <h1 class="land-title">あなたの幸福は<br>どこにある？</h1>
-    <p class="land-lead">幸福は一種類ではない。39の問いを通じて、あなただけの幸福の地形を描き出します。</p>
+    <p class="land-lead">幸福は一種類ではない。あなただけの幸福の地形を描き出します。</p>
     <div class="lw-f">
       <p id="hf-from" hidden></p>
       <div id="t-resume" hidden><button class="btn-s" type="button" onclick="resumeQuiz()">途中から続ける</button></div>
       <div class="lw-go"><input type="text" id="user-name" placeholder="お名前（任意）" aria-label="お名前（任意）" maxlength="20"><button class="btn" id="start-btn" onclick="startQuiz()">はじめる</button></div>
-      <p class="tst">39問、約5分<br>回答は、診断の改良と研究のために保存します。</p>
+      <p class="tst">約5分<br>回答は、診断の改良と研究のために保存します。</p>
       <div id="hf-back" hidden></div>
     </div>
   </div>
@@ -1126,7 +1126,7 @@ var HFRoom=(function(){
   function setMine(v){var j=get('hf-joined')||{};if(v)j[room]=v;else delete j[room];put('hf-joined',j);}
   function sig(){var s='';for(var k=0;k<5;k++)for(var i=0;i<5;i++)s+=scores[k][i];return s;}
   function el(t,a,x){var e=document.createElement(t);for(var k in a||{})e[k]=a[k];if(x!=null)e.textContent=x;return e;}
-  function banner(){var f=document.getElementById('hf-from');if(!f)return;f.hidden=!title||isViewingOther;f.textContent='「'+title+'」のハッピーウォールに参加します。39問に答えると、結果をのせられます。';}
+  function banner(){var f=document.getElementById('hf-from');if(!f)return;f.hidden=!title||isViewingOther;f.textContent='「'+title+'」のハッピーウォールに参加します。5分ほどの診断に答えると、結果をのせられます。';}
   function use(r,t,x){room=r;title=t;closed=!!x;put('hf-next-room',{r:r,t:t,at:Date.now()});banner();}
   function draw(){
     var a=document.getElementById('room-top');if(!a)return;a.hidden=true;a.textContent='';
@@ -1193,7 +1193,7 @@ function renderScreen(idx){
   window.scrollTo(0,0);keep();
   document.getElementById('prog').style.width=(idx/N*100)+'%';
   document.getElementById('q-warn').style.display='none';
-  var lead=pg.t==='g'?'あてはまるものを<wbr>選んでください':(idx===0||(pg.t==='c'&&pages[idx-1].t!=='c')?'<span class="lg">これまでの人生の中から、そんな場面を思い浮かべてみてください。まだ経験したことがなくても、そんな場面を想像してみてください。</span>':'')+'あなたはそこに、<wbr>どのくらい幸福を<wbr>感じるでしょうか';
+  var lead=pg.t==='g'?'<span class="lg">この4問は任意です。統計分析による研究の目的でうかがいます。答えなくても結果は変わりません。</span>あてはまるものを<wbr>選んでください':(idx===0||(pg.t==='c'&&pages[idx-1].t!=='c')?'<span class="lg">これまでの人生の中から、そんな場面を思い浮かべてみてください。まだ経験したことがなくても、そんな場面を想像してみてください。</span>':'')+'あなたはそこに、<wbr>どのくらい幸福を<wbr>感じるでしょうか';
   var segs='',i;for(i=0;i<N;i++)segs+='<div class="scr-seg'+(i<=idx?' on':'')+'"></div>';
   var from=0,tot=0;for(i=0;i<N;i++){if(i<idx)from+=pages[i].q.length;tot+=pages[i].q.length;}
   var h='';
@@ -1205,7 +1205,7 @@ function renderScreen(idx){
     }else{var o='',k;
       if(q.n)for(k=0;k<q.n;k++)o+='<button type="button" class="scale-btn'+(ext[q.id]===k?' on':'')+'" onclick="setExt(\''+q.id+'\','+k+')">'+k+'</button>';
       else for(k=0;k<q.o.length;k++)o+='<button type="button" class="scale-btn'+(ext[q.id]===k+1?' on':'')+'" onclick="setExt(\''+q.id+'\','+(k+1)+')">'+q.o[k]+'</button>';
-      h+='<div class="q-item wide"><div class="q-item-row"><div class="q-item-text">'+q.t+(q.cand?'<span class="cand">答えなくても進めます</span>':'')+'</div></div><div class="scale-wrap '+(q.n?'n11':'n7')+'" id="sw-'+q.id+'">'+o+'</div>'+(q.n?'<div class="ends"><span>'+q.lo+'</span><span>'+q.hi+'</span></div>':'')+'</div>';
+      h+='<div class="q-item wide"><div class="q-item-row"><div class="q-item-text">'+q.t+'</div></div><div class="scale-wrap '+(q.n?'n11':'n7')+'" id="sw-'+q.id+'">'+o+'</div>'+(q.n?'<div class="ends"><span>'+q.lo+'</span><span>'+q.hi+'</span></div>':'')+'</div>';
     }
   });
   var qb=document.getElementById('q-body');
@@ -1220,7 +1220,8 @@ function renderScreen(idx){
 function toLand(){HFSave.land();landState();}
 function landState(){var r=lget('-run');document.getElementById('t-resume').hidden=!(r&&r.tv===TV);}
 function setExt(id,val){
-  ext[id]=val;var b=document.getElementById('sw-'+id).querySelectorAll('.scale-btn'),five=id.charAt(0)!=='g',base=id==='g2'?1:0;
+  if(id.charAt(0)==='g'&&ext[id]===val){delete ext[id];val=-1;}else ext[id]=val; /* 任意の設問は、同じ答えをもう一度押すと取り消せる */
+  var b=document.getElementById('sw-'+id).querySelectorAll('.scale-btn'),five=id.charAt(0)!=='g',base=id==='g2'?1:0;
   for(var i=0;i<b.length;i++)b[i].className='scale-btn'+(five?(i+1===val?' v'+val:''):(i+base===val?' on':''));
   document.getElementById('q-warn').style.display='none';keep();
 }
@@ -1234,7 +1235,7 @@ function validateScreen(idx){
   if(demo||!pages.length)return true;
   var pg=pages[idx],ok=true,first=null;
   pg.q.forEach(function(q){
-    var u=pg.t==='c'?q.ki+'-'+q.ji:q.id,miss=pg.t==='c'?scores[q.ki][q.ji]===0:(ext[q.id]===undefined&&!q.cand);
+    var u=pg.t==='c'?q.ki+'-'+q.ji:q.id,miss=pg.t==='c'?scores[q.ki][q.ji]===0:(pg.t==='p'&&ext[q.id]===undefined);
     if(miss){ok=false;var sw=document.getElementById('sw-'+u);if(sw){if(!first)first=sw;var b=sw.querySelectorAll('.scale-btn');for(var i=0;i<b.length;i++)b[i].classList.add('warn');}}
   });
   if(!ok){document.getElementById('q-warn').style.display='block';if(first)first.parentNode.scrollIntoView({block:'center'});}

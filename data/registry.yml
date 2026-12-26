@@ -24,7 +24,7 @@ app-happiness:
   legacy_url: https://kuniakimat.github.io/happiness/
   repo: kuniakimat/happiness
   concepts: [広福観, 幸福25相, 幸福タイプ, 幸福の重心]
-  summary: 39問・約5分の診断。関係相5×時間相5の25マスを、幸福の地形として描く
+  summary: 約5分の診断。関係相5×時間相5の25マスを、幸福の地形として描く
   version: 2026.12.25
   status: public
 
