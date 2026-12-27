@@ -2124,12 +2124,12 @@ var HFPair=(function(){
       var q=c.getContext('2d'),m=W*.09,G=W-m,s=G/5,w=s*.9,px=Math.round(w*R),MA=mapCv(A,Math.round(G*R)),MB=mapCv(B,Math.round(G*R)),TM=M_HOLD+M_MOVE,g0=W*.455,t0=0,on=false,sd=11,n,TA=[],TB=[],PH=[],BL=[],
         tmp=document.createElement('canvas'),tq=tmp.getContext('2d'),mk=document.createElement('canvas'),mq=mk.getContext('2d'),NS=14;tmp.width=tmp.height=mk.width=mk.height=px;
       function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
-      for(n=0;n<25;n++){TA[n]=one(n,A[n],px);TB[n]=A[n]===B[n]?null:one(n,B[n],px);PH[n]=[rnd(),5.6+rnd()*2.4,rnd()*6.3,rnd()*6.3]}
+      for(n=0;n<25;n++){TA[n]=one(n,A[n],px);TB[n]=A[n]===B[n]?null:one(n,B[n],px);PH[n]=[rnd(),4.4+rnd()*1.8,rnd()*6.3,rnd()*6.3]}
       for(n=0;n<0;n++)BL.push([m+G*(.12+.76*rnd()),G*(.12+.76*rnd()),G*(.34+.2*rnd()),.55+rnd()*.9,(rnd()-.5)*G*.05,(rnd()-.5)*G*.04]);
       function labels(al){if(al<=0)return;q.globalAlpha=al;q.fillStyle='#d6d3c9';q.textAlign='center';q.textBaseline='middle';q.font=Math.max(12,W*.04)+"px 'Shippori Mincho','Hiragino Mincho ProN',serif";for(var i=0;i<5;i++){q.fillText('理共他合自'[i],m*.42,(i+.5)*s);q.fillText('瞬進頂回久'[i],m+(i+.5)*s,5*s+m*.5)}q.globalAlpha=1}
       /* 一マス：右の人の面を敷き、左の人の面を、にじんだ縁で重ねる。縁は明るい側から暗い側へ、ゆっくり寄せて返す */
       function tile(n,x,y,u,w){if(!TB[n]){q.drawImage(TA[n],x,y,w,w);return}
-        var a=A[n],b=B[n],dir=a>b?1:-1,d=Math.abs(a-b),P=PH[n],sw=.68*swell(u/P[1]+P[0])+.32*swell(u/(P[1]*1.9)+P[0]*2.7),base=.5+dir*(.02+(.085+.03*d)*sw),soft=.16+.05*sw,h=px/NS;
+        var a=A[n],b=B[n],dir=a>b?1:-1,d=Math.abs(a-b),P=PH[n],sw=.68*swell(u/P[1]+P[0])+.32*swell(u/(P[1]*1.9)+P[0]*2.7),base=.5+dir*(-.03+(.15+.045*d)*sw),soft=.16+.05*sw,h=px/NS;
         mq.clearRect(0,0,px,px);
         for(var i=0;i<NS;i++){var yy=(i+.5)/NS,bx=base+.045*Math.sin(yy*2.3+u*.42+P[2])+.026*Math.sin(yy*5.1-u*.3+P[3]),g=mq.createLinearGradient((bx-soft)*px,0,(bx+soft)*px,0);
           g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.5,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');mq.fillStyle=g;var y0=Math.floor(i*h),y1=Math.floor((i+1)*h);mq.fillRect(0,y0,px,(i===NS-1?px:y1)-y0)}
