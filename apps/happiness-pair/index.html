@@ -713,13 +713,13 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 <div id="pg-res" class="scr">
   <div class="wrap">
     <div class="mx"><p>縦軸は、何との関わりに幸福を感じるか。<br>横軸は、どのような時間のあり方に幸福を感じるか。</p><p>左下には自分自身の今この瞬間の幸福があり、右上には時を超えて変わらない原理に触れる幸福があります。</p><p>明るいマスほど、<span id="mx-w">あなた</span>が強く幸福を感じる領域です。</p></div>
-    <h2 class="res-h res-s" id="res-h" style="margin-bottom:0">あなたの幸福マップ</h2>
+    <h2 class="res-h res-s" id="res-h" style="margin-bottom:0">あなたの幸福地図</h2>
         <div class="vg"><div class="ay"><b>世界の原理</b>関係相<b>自分自身</b></div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax"><b>今この瞬間</b>時間相<b>時を超えて</b></div></div>
     <div class="hf-room" id="room-top" hidden></div>
     <div id="summary-block" style="margin-top:20px"></div>
     <div class="kp" id="kp"><button type="button" onclick="keepMap(this)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>この地図を画像で残す</button><p>次に受けたとき、二枚を並べて変化を見られます。</p></div>
     <div id="pair-top" hidden></div>
-    <button type="button" class="pr-go" id="pr-jump" hidden>あの人のマップと、くらべる</button>
+    <button type="button" class="pr-go" id="pr-jump" hidden>あの人の地図と、くらべる</button>
     <div class="tabs" id="tabs" role="tablist" aria-label="結果の内容"><button type="button" role="tab" id="tab-read" aria-controls="ch-read">読み解く</button><button type="button" role="tab" id="tab-next" aria-controls="ch-next">地図とヒント</button><button type="button" role="tab" id="tab-share" aria-controls="ch-share">保存・共有</button><button type="button" role="tab" id="tab-more" aria-controls="ch-more">もっと知る</button></div>
     <section class="ch" id="ch-read" role="tabpanel" aria-labelledby="tab-read">
       <h2>あなたの幸福を読み解く</h2>
@@ -733,12 +733,12 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
     </section>
     <!-- 友人向けバナー（他者の結果を見ているとき） -->
     <div id="friend-cta" style="display:none;margin:24px 0;padding:20px;background:#141414;border:1px solid #222;border-left:3px solid #aaa;text-align:center">
-      <p style="font-size:13px;color:#bbb;margin-bottom:14px;line-height:1.8;font-weight:400">あなた自身の幸福マップを描いてみませんか？</p>
+      <p style="font-size:13px;color:#bbb;margin-bottom:14px;line-height:1.8;font-weight:400">あなた自身の幸福地図を描いてみませんか？</p>
       <button onclick="startOwnQuiz()" style="background:#111;color:#fff;border:none;padding:12px 28px;font-size:13px;letter-spacing:.1em;cursor:pointer;font-family:'Noto Sans JP',sans-serif">自分の地図を作る →</button>
     </div>
     <section class="ch" id="ch-share" role="tabpanel" aria-labelledby="tab-share">
-      <div class="snd"><span class="snd-to">自分に</span><h2>あとで、もう一度見る</h2><p class="snd-w">届くもの：いまの結果がそのまま開く、自分用のリンク</p><button type="button" class="snd-main" onclick="sendSelf()">自分に送る<small id="self-note">LINEやメールを選ぶ</small></button><div class="snd-sub"><button type="button" id="own-copy" onclick="_copy(buildOwnURL(),'own-copy')">コピーする</button><button type="button" onclick="readyBookmark()">ブックマークする</button><button type="button" onclick="keepMap(this)">マップを画像で保存</button></div><p id="bm-note" role="status"></p></div>
-      <div class="snd"><span class="snd-to">あの人に</span><h2 id="pr-h">あの人のマップと、くらべる</h2><p class="pr-who">同僚、家族、友達、パートナーと。</p><p class="snd-w">相手に届けるもの：あなたのマップと名前。あの人が診断に答えると、二人の「幸福相性レポート」ができます</p><div id="pr-inv"></div></div>
+      <div class="snd"><span class="snd-to">自分に</span><h2>あとで、もう一度見る</h2><p class="snd-w">届くもの：いまの結果がそのまま開く、自分用のリンク</p><button type="button" class="snd-main" onclick="sendSelf()">自分に送る<small id="self-note">LINEやメールを選ぶ</small></button><div class="snd-sub"><button type="button" id="own-copy" onclick="_copy(buildOwnURL(),'own-copy')">コピーする</button><button type="button" onclick="readyBookmark()">ブックマークする</button><button type="button" onclick="keepMap(this)">地図を画像で保存</button></div><p id="bm-note" role="status"></p></div>
+      <div class="snd"><span class="snd-to">あの人に</span><h2 id="pr-h">あの人の地図と、くらべる</h2><p class="pr-who">同僚、家族、友達、パートナーと。</p><p class="snd-w">相手に届けるもの：あなたの地図と名前。あの人が診断に答えると、二人の「幸福相性レポート」ができます</p><div id="pr-inv"></div></div>
       <div class="snd"><span class="snd-to">だれにでも</span><h2>診断だけを、すすめる</h2><p class="snd-w">相手に届けるもの：診断のはじまりの画面。あなたの結果は届きません</p><button type="button" class="snd-main" onclick="_copy(buildInviteURL(),'inv-copy')"><span id="inv-copy">リンクをコピー</span><small>メッセージに貼る</small></button><div class="snd-sub"><button type="button" onclick="showShareQR('invite')">QRを見せる</button></div></div>
       <div class="ask" id="ask"></div>
       <div hidden><div id="share-section" style="display:none">
@@ -837,7 +837,7 @@ window.addEventListener('DOMContentLoaded',function(){
     // 他者のUUIDで開かれた場合：トップに通知バーを出す
     var bar=document.createElement('div');
     bar.style.cssText='position:fixed;top:0;left:0;right:0;z-index:999;background:#111;color:#fff;text-align:center;padding:10px 16px;font-size:12px;letter-spacing:.08em;font-family:"Noto Sans JP",sans-serif';
-    bar.innerHTML='<span style="opacity:.7">他の人の幸福マップを閲覧中</span>　<button onclick="startOwnQuiz()" style="background:#e8e8e8;color:#111;border:none;padding:4px 14px;font-size:11px;cursor:pointer;font-family:inherit;margin-left:12px;font-weight:500">自分の地図を作る →</button>';
+    bar.innerHTML='<span style="opacity:.7">他の人の幸福地図を閲覧中</span>　<button onclick="startOwnQuiz()" style="background:#e8e8e8;color:#111;border:none;padding:4px 14px;font-size:11px;cursor:pointer;font-family:inherit;margin-left:12px;font-weight:500">自分の地図を作る →</button>';
     document.body.insertBefore(bar,document.body.firstChild);
     document.getElementById('prog').style.marginTop='44px';var resWrap=document.querySelector('#pg-res .wrap');if(resWrap)resWrap.style.paddingTop='52px';
   }
@@ -905,7 +905,7 @@ function showShareQR(kind){
   var q=window.__qrsLib(0,'M');q.addData(url);q.make();
   document.getElementById('shqr-code').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true});
   document.getElementById('shqr-ttl').textContent=kind==='invite'?'診断をすすめるQR':'あなたの結果のQR';
-  document.getElementById('shqr-sub').textContent=kind==='invite'?'読み取ると診断のはじまりの画面が開きます':'読み取ると、あなたの幸福マップが開きます';
+  document.getElementById('shqr-sub').textContent=kind==='invite'?'読み取ると診断のはじまりの画面が開きます':'読み取ると、あなたの幸福地図が開きます';
   document.getElementById('shqr-copy').onclick=function(){_copy(url,'shqr-copy');};
   document.getElementById('shqr').style.display='flex';
 }
@@ -1767,9 +1767,9 @@ function showResults(){
   // 他者閲覧モード：タイトルを変える
   if(isViewingOther){
     var dispName=userName?userName+'さん':'この人';
-    document.getElementById('res-h').textContent=dispName+'の幸福マップ';document.getElementById('mx-w').textContent=dispName;
+    document.getElementById('res-h').textContent=dispName+'の幸福地図';document.getElementById('mx-w').textContent=dispName;
   }else{
-    document.getElementById('res-h').textContent=(userName?userName+'さん':'あなた')+'の幸福マップ';document.getElementById('mx-w').textContent='あなた';
+    document.getElementById('res-h').textContent=(userName?userName+'さん':'あなた')+'の幸福地図';document.getElementById('mx-w').textContent='あなた';
   }
 
   buildMatrix();
@@ -2024,16 +2024,16 @@ var HFPair=(function(){
   function repURL(r){return origin()+'#rep='+enc(r.a)+'_'+enc(r.b)+(r.a.n?'&an='+encodeURIComponent(r.a.n):'')+(r.b.n?'&bn='+encodeURIComponent(r.b.n):'')}
   /* 相手の結果を、閲覧用として開くリンク。名前は「#」の後ろ */
   function viewURL(p){return origin()+'?uuid=pair&v=7&s='+p.s.join(',')+(p.n?'#n='+encodeURIComponent(p.n):'')}
-  function viewA(p,alt){return '<a class="pr-go pr-a" target="_blank" rel="noopener" href="'+esc(viewURL(p))+'">'+san(p,alt)+'のマップを見る</a>'}
+  function viewA(p,alt){return '<a class="pr-go pr-a" target="_blank" rel="noopener" href="'+esc(viewURL(p))+'">'+san(p,alt)+'の地図を見る</a>'}
   function reps(){var l=get('hf-reps');return Array.isArray(l)?l.filter(function(r){return r&&r.a&&r.b&&r.a.s&&r.b.s}):[]}
   function keep(r){var l=reps().filter(function(q){return !(same(q.a,r.a)&&same(q.b,r.b))});l.unshift({a:{n:r.a.n,s:r.a.s,x:r.a.x},b:{n:r.b.n,s:r.b.s,x:r.b.x},at:Date.now()});put('hf-reps',l.slice(0,20))}
   function san(p,alt){return p.n?esc(p.n)+'さん':alt}
   function rgb(k,z){return 'rgb('+COL[k].map(function(x){return Math.round(20+(x-20)*z)})+')'}
   function Z(v){return [.07,.1,.17,.36,.72,1][v]}
   function cells(f){return ROW.map(function(k){return [0,1,2,3,4].map(function(j){return f(k*5+j,k)}).join('')}).join('')}
-  function cv(p){return '<canvas data-s="'+p.s.join('')+'" role="img" aria-label="幸福マップ"></canvas>'}
+  function cv(p){return '<canvas data-s="'+p.s.join('')+'" role="img" aria-label="幸福地図"></canvas>'}
   function paint(box){[].forEach.call(box.querySelectorAll('canvas[data-s]'),function(c){var s=c.dataset.s.split('').map(Number),m=[0,1,2,3,4].map(function(k){return s.slice(k*5,k*5+5)});try{HFDyn.still(c,m,Math.min(260,Math.max(120,Math.round(c.parentNode.clientWidth||160))))}catch(e){}})}
-  function quiz(){var h='';for(var i=0;i<25;i++)h+='<u></u>';return '<div class="pr-q" role="img" aria-label="まだ見えないマップ">'+h+'<span aria-hidden="true">？</span></div>'}
+  function quiz(){var h='';for(var i=0;i<25;i++)h+='<u></u>';return '<div class="pr-q" role="img" aria-label="まだ見えない地図">'+h+'<span aria-hidden="true">？</span></div>'}
 
   /* 二人の重なりと違い。点数や％で良し悪しを付けない */
   function calc(a,b,la,lb){
@@ -2053,17 +2053,17 @@ var HFPair=(function(){
     var a=full(r.a),b=full(r.b),mm=fromRes?me():null,c=calc(a,b,mm&&same(a,mm)?'あなた':(mm?'あの人':''),mm&&same(b,mm)?'あなた':(mm?'あの人':'')),A=c.A,B=c.B,top=c.both.slice(0,3),ga=c.ga[0],gb=c.gb[0],lo=c.lo[0],h='';
     h+='<p class="pr-s">'+A+'と'+B+'の、幸福相性レポート</p><h1>「'+c.n[0]+'」</h1><p>'+c.n[1]+'</p>';
     h+='<div class="pr-two"><figure>'+cv(a)+'<figcaption>'+A+'<small>「'+a.S+'」</small></figcaption></figure><i>×</i><figure>'+cv(b)+'<figcaption>'+B+'<small>「'+b.S+'」</small></figcaption></figure></div>';
-    h+='<h2>二人のマップを重ねる</h2><p class="pr-s">一つのマスの左が'+A+'、右が'+B+'。白い枠は、二人とも強く感じている幸福です。</p><div class="pr-big" role="img" aria-label="重ねたマップ">'+cells(function(i,k){var hi=a.s[i]>3&&b.s[i]>3;return '<b class="'+(hi?'hi':'')+'" style="background:linear-gradient(90deg,'+rgb(k,Z(a.s[i]))+' 50%,'+rgb(k,Z(b.s[i]))+' 50%);color:'+(hi?'#111':'#fff')+';'+(hi?'':'text-shadow:0 0 4px #000,0 0 4px #000,0 0 2px #000')+'">'+CH[i]+'</b>'})+'</div>';
+    h+='<h2>二人の地図を重ねる</h2><p class="pr-s">一つのマスの左が'+A+'、右が'+B+'。白い枠は、二人とも強く感じている幸福です。</p><div class="pr-big" role="img" aria-label="重ねた地図">'+cells(function(i,k){var hi=a.s[i]>3&&b.s[i]>3;return '<b class="'+(hi?'hi':'')+'" style="background:linear-gradient(90deg,'+rgb(k,Z(a.s[i]))+' 50%,'+rgb(k,Z(b.s[i]))+' 50%);color:'+(hi?'#111':'#fff')+';'+(hi?'':'text-shadow:0 0 4px #000,0 0 4px #000,0 0 2px #000')+'">'+CH[i]+'</b>'})+'</div>';
     if(top.length)h+='<h2>一緒に味わえる幸福</h2><p class="pr-s">二人とも、よく知っている喜びです。</p>'+top.map(function(i,n){return card(i,['いちばん重なる','二つめ','三つめ'][n])}).join('');
     if(ga!=null||gb!=null)h+='<h2>教え合える幸福</h2><p class="pr-s">片方がよく知っていて、もう片方にはこれからの喜びです。</p>'+(ga!=null?card(ga,A+'が案内する'):'')+(gb!=null?card(gb,B+'が案内する'):'');
     h+='<h2>大切にするもの</h2><p class="pr-s">関係タイプから</p><p>'+c.k+'</p><h2>満たされる時間</h2><p class="pr-s">時間タイプから</p><p>'+c.j+'</p>';
-    if(lo!=null)h+='<h2>二人ではじめる、新しい幸福</h2><p class="pr-s">どちらのマップでも、まだ静かなところです。</p>'+card(lo,'二人の、これから');
+    if(lo!=null)h+='<h2>二人ではじめる、新しい幸福</h2><p class="pr-s">どちらの地図でも、まだ静かなところです。</p>'+card(lo,'二人の、これから');
     h+='<h2>今日、聞いてみる</h2><ul class="pr-tk">'+(ga!=null?'<li><small>'+B+'から、'+A+'へ</small>'+PRD.R[ga]+'</li>':'')+(gb!=null?'<li><small>'+A+'から、'+B+'へ</small>'+PRD.R[gb]+'</li>':'')+(top.length?'<li><small>二人で</small>'+PRD.R[top[0]]+'</li>':'')+'</ul>';
     /* 結びの操作 */
     h+='<div class="pr-end">';
     if(fromRes){var o=same(r.b,me())?r.a:r.b;
-      h+='<button type="button" class="pr-main" id="pr-back">'+san(o,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st" role="status">このリンクを持つ人は、二人のマップと名前、それぞれの結果、このレポートを見られます。</p>'+viewA(o,'相手')+'<button type="button" class="pr-go" id="pr-more">ほかの人とも、マップをくらべる</button><button type="button" class="pr-go" id="pr-res">自分のマップにもどる</button>';
-    }else h+='<button type="button" class="pr-main" id="pr-own">自分のマップをひらく</button><p class="pr-s">診断は約5分。前に答えた端末なら、前回の結果から開けます。</p>'+viewA(a,'Aさん')+viewA(b,'Bさん');
+      h+='<button type="button" class="pr-main" id="pr-back">'+san(o,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st" role="status">このリンクを持つ人は、二人の地図と名前、それぞれの結果、このレポートを見られます。</p>'+viewA(o,'相手')+'<button type="button" class="pr-go" id="pr-more">ほかの人とも、地図をくらべる</button><button type="button" class="pr-go" id="pr-res">自分の地図にもどる</button>';
+    }else h+='<button type="button" class="pr-main" id="pr-own">自分の地図をひらく</button><p class="pr-s">診断は約5分。前に答えた端末なら、前回の結果から開けます。</p>'+viewA(a,'Aさん')+viewA(b,'Bさん');
     h+='</div>';
     return h}
   function open(r,res){cur=r;fromRes=!!res;var w=$('pair-body');w.innerHTML=report(r);showScreen('pg-pair');paint(w);
@@ -2076,7 +2076,7 @@ var HFPair=(function(){
     if(navigator.share)navigator.share({title:title,url:url}).catch(function(){});else copy(url,done)}
   function copy(url,done){var fb=function(){var ta=document.createElement('textarea');ta.value=url;ta.style.cssText='position:fixed;top:-9999px;left:-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(fb);else fb()}
-  function qr(url){if(typeof window.__qrsLib!=='function'){copy(url,function(){});return}var q=window.__qrsLib(0,'L');q.addData(url);q.make();$('shqr-code').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true});$('shqr-ttl').textContent='マップをくらべるQR';$('shqr-sub').textContent='読み取った人が診断に答えると、二人の相性レポートができます';$('shqr-copy').onclick=function(){_copy(url,'shqr-copy')};$('shqr').style.display='flex'}
+  function qr(url){if(typeof window.__qrsLib!=='function'){copy(url,function(){});return}var q=window.__qrsLib(0,'L');q.addData(url);q.make();$('shqr-code').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true});$('shqr-ttl').textContent='地図をくらべるQR';$('shqr-sub').textContent='読み取った人が診断に答えると、二人の相性レポートができます';$('shqr-copy').onclick=function(){_copy(url,'shqr-copy')};$('shqr').style.display='flex'}
 
   /* 誘われた人：届いた地図（hf-pair）。自分のリンクを自分で開いたときは使わない */
   function pairs(){var l=get('hf-pairs'),o=get('hf-pair');l=Array.isArray(l)?l:[];if(o&&o.s)l.push(o);return l.filter(function(p){return p&&p.s&&p.s.length===25&&p.u!==myUUID.slice(-9)})}
@@ -2086,8 +2086,8 @@ var HFPair=(function(){
     l.forEach(function(q){if(p.u&&q.u===p.u&&!same(q,p))put('hf-reps',reps().filter(function(r){return !same(r.a,q)}))});
     l=l.filter(function(q){return !(same(q,p)&&q.n===p.n)&&!(p.u&&q.u===p.u)});l.unshift(p);put('hf-pairs',l.slice(0,10));try{localStorage.removeItem('hf-pair')}catch(e){}}
   function landing(){var done=reps(),p=pairs().filter(function(q){return !done.some(function(r){return same(r.a,q)})})[0]||null,box=$('hf-pair');if(!box)return;if(!p||isViewingOther){box.parentNode.hidden=true;return}
-    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><p class="pr-who">同僚、家族、友達、パートナーと、マップをくらべてみる機能です。</p><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div>';
-    var prev=document.querySelector('#hf-back .btn-s'),h=prev?'<p>前に答えた結果が、この端末に残っています。答え直さずに、二人の「幸福相性レポート」を見られます。</p>':'<p>診断に答えると、あなたのマップができ、二人の「幸福相性レポート」が見られます。</p>';
+    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福地図が届いています</b><p class="pr-who">同僚、家族、友達、パートナーと、地図をくらべてみる機能です。</p><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div>';
+    var prev=document.querySelector('#hf-back .btn-s'),h=prev?'<p>前に答えた結果が、この端末に残っています。答え直さずに、二人の「幸福相性レポート」を見られます。</p>':'<p>診断に答えると、あなたの地図ができ、二人の「幸福相性レポート」が見られます。</p>';
     if(prev)h+='<button type="button" class="snd-main hot" id="pr-prev" style="margin-top:16px">前回の結果で、相性レポートを見る</button>';
     h+='<details class="pr-ex"><summary>前に答えたことがある方へ</summary><p>前に答えたブラウザ（SafariやChromeなど）でこのページを開くと、前回の結果から進めます。</p><button type="button" class="pr-go" id="pr-cp" style="margin-top:8px">このページのリンクをコピー</button><p style="margin-top:18px">自分用リンクをお持ちなら、貼りつけると、答え直さずに進めます。</p><div class="pr-name" style="margin-top:8px"><input type="url" id="pr-own-in" placeholder="自分用リンクを貼る" aria-label="自分用リンク"><button type="button" class="pr-go" id="pr-own-go" style="width:auto;margin:0;padding:0 20px">進む</button></div><p id="pr-ex-st" role="status"></p></details>';
     h+='<button type="button" class="pr-del" id="pr-ld" style="padding:0;margin-top:4px">この案内を削除</button>';
@@ -2104,7 +2104,7 @@ var HFPair=(function(){
   function onResult(){var top=$('pair-top'),inv=$('pr-inv');if(!top||!$('pg-res').classList.contains('on'))return;
     var jp=$('pr-jump');if(isViewingOther||_demo){top.hidden=true;if(jp)jp.hidden=true;
       /* 相性レポートから開いた相手の結果には、名前を出す */
-      if(isViewingOther){var vn=VN,rh=$('res-h');if(vn&&rh)rh.textContent=vn+'さんの幸福マップ'}return}
+      if(isViewingOther){var vn=VN,rh=$('res-h');if(vn&&rh)rh.textContent=vn+'さんの幸福地図'}return}
     if(jp){jp.hidden=false;jp.onclick=function(){try{hfTab(_tabs.indexOf($('tab-share')),0);setTimeout(function(){paint($('pr-inv'));var t=$('pr-h');scrollTo(0,t.getBoundingClientRect().top+scrollY-70)},30)}catch(e){}}}
     var m=me(),p=pair();pairs().reverse().forEach(function(q){if(!same(q,m))keep({a:q,b:m})});if(p&&!same(p,m)&&!fromLink()&&!_restored)put('hf-pair-gen',(+p.g||0)+1)
     var l=reps().filter(function(r){return same(r.a,m)||same(r.b,m)});top.hidden=!l.length;
@@ -2113,9 +2113,9 @@ var HFPair=(function(){
     [].forEach.call(top.querySelectorAll('.pr-del'),function(b){b.onclick=function(){if(!b._a){b._a=1;b.textContent='もう一度押す';setTimeout(function(){b._a=0;b.textContent='削除'},4000);return}
       var r=l[+b.dataset.d],o=same(r.b,m)?r.a:r.b;put('hf-reps',reps().filter(function(q){return !(same(q.a,r.a)&&same(q.b,r.b))}));put('hf-pairs',pairs().filter(function(q){return !same(q,o)}));try{localStorage.removeItem('hf-pair')}catch(e){}onResult()}});
     [].forEach.call(top.querySelectorAll('.pr-row'),function(b){b.onclick=function(){var r=l[+b.dataset.i];open({a:r.a,b:same(r.b,m)?{n:m.n||r.b.n,s:r.b.s,x:r.b.x}:r.b},true)}});
-    if(inv){inv.innerHTML='<div class="pr-two"><figure>'+cv(m)+'<figcaption>あなた</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あの人</figcaption></figure></div><ul class="pr-pre"><li><span>二人の相性の名前</span><span>「？？？」</span></li><li><span>一緒に味わえる幸福</span><span>？ ？ ？</span></li><li><span>教え合える幸福</span><span>？ ⇄ ？</span></li><li><span>二人ではじめる、新しい幸福</span><span>？</span></li></ul><label class="pr-name"><span>あなたの名前（相手に見えます）</span><input type="text" id="pr-n" maxlength="20" placeholder="お名前（任意）"></label><div style="height:16px"></div><button type="button" class="snd-main hot" data-a="send">'+(navigator.share?'あの人に送る<small>LINEやメールを選ぶ</small>':'リンクをコピー<small>メッセージに貼る</small>')+'</button><div class="snd-sub"><button type="button" data-a="copy"'+(navigator.share?'':' hidden')+'>リンクをコピー</button><button type="button" data-a="qr">QRを見せる</button></div><p class="pr-s" style="margin-top:10px">このリンクを持つ人は、あなたのマップと名前、結果の読み解きを見られます。</p><p id="pr-is" role="status"></p>';
+    if(inv){inv.innerHTML='<div class="pr-two"><figure>'+cv(m)+'<figcaption>あなた</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あの人</figcaption></figure></div><ul class="pr-pre"><li><span>二人の相性の名前</span><span>「？？？」</span></li><li><span>一緒に味わえる幸福</span><span>？ ？ ？</span></li><li><span>教え合える幸福</span><span>？ ⇄ ？</span></li><li><span>二人ではじめる、新しい幸福</span><span>？</span></li></ul><label class="pr-name"><span>あなたの名前（相手に見えます）</span><input type="text" id="pr-n" maxlength="20" placeholder="お名前（任意）"></label><div style="height:16px"></div><button type="button" class="snd-main hot" data-a="send">'+(navigator.share?'あの人に送る<small>LINEやメールを選ぶ</small>':'リンクをコピー<small>メッセージに貼る</small>')+'</button><div class="snd-sub"><button type="button" data-a="copy"'+(navigator.share?'':' hidden')+'>リンクをコピー</button><button type="button" data-a="qr">QRを見せる</button></div><p class="pr-s" style="margin-top:10px">このリンクを持つ人は、あなたの地図と名前、結果の読み解きを見られます。</p><p id="pr-is" role="status"></p>';
       var n=$('pr-n');n.value=userName||'';n.oninput=function(){userName=n.value.trim()};
-      [].forEach.call(inv.querySelectorAll('[data-a]'),function(b){b.onclick=function(){var u=inviteURL(),a=b.dataset.a;if(a==='qr')qr(u);else if(a==='send'&&navigator.share)navigator.share({title:'幸福マップをくらべる',text:'幸福マップをくらべませんか。5分の診断に答えると、二人の相性レポートができます。',url:u}).catch(function(){});else copy(u,function(){$('pr-is').textContent='リンクをコピーしました。メッセージに貼って送れます。'})}});
+      [].forEach.call(inv.querySelectorAll('[data-a]'),function(b){b.onclick=function(){var u=inviteURL(),a=b.dataset.a;if(a==='qr')qr(u);else if(a==='send'&&navigator.share)navigator.share({title:'幸福地図をくらべる',text:'幸福地図をくらべませんか。5分の診断に答えると、二人の相性レポートができます。',url:u}).catch(function(){});else copy(u,function(){$('pr-is').textContent='リンクをコピーしました。メッセージに貼って送れます。'})}});
       setTimeout(function(){paint(inv)},0)}
     if(direct()&&p&&!same(p,m)){open({a:p,b:m},true)}
     /* タブが開いたときに地図を描き直す（隠れているあいだは幅が測れない） */
