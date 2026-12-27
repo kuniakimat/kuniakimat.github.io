@@ -650,6 +650,8 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 /* 二人のアート */
 .pr-duo{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:1;margin:18px auto 0;cursor:pointer}.pr-duon{text-align:center;margin:0 0 6px!important}.pr-duon i{font-style:normal;margin:0 .6em;color:#a9a9b0}.pr-duol{text-align:center;margin:26px 0 0!important}.pr-duol .pr-lnk{margin-left:.8em;padding:6px 0}
 .pr-duot{text-align:center;margin:6px 0 0!important;color:#a9a9b0!important}.pr-duot .pr-lnk{margin-left:1em;padding:6px 0}
+/* まだ見ていない相性レポートの知らせ（結果のいちばん上） */
+.pr-new{margin:0 0 34px;padding:20px 18px 16px;border:1px solid #8a8c95;border-radius:12px;background:#141416}.pr-new[hidden]{display:none}.pr-new b{display:block;font-size:17px;font-weight:500;color:#f3f0e6;margin:0 0 14px;line-height:1.6}.pr-new .pr-s{margin-top:2px}.pr-back2{margin:26px 0 4px!important}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -717,6 +719,7 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 
 <div id="pg-res" class="scr">
   <div class="wrap">
+    <div class="pr-new" id="pair-new" hidden></div>
     <div class="mx"><p>縦軸は、何との関わりに幸福を感じるか。<br>横軸は、どのような時間のあり方に幸福を感じるか。</p><p>左下には自分自身の今この瞬間の幸福があり、右上には時を超えて変わらない原理に触れる幸福があります。</p><p>明るいマスほど、<span id="mx-w">あなた</span>が強く幸福を感じる領域です。</p></div>
     <h2 class="res-h res-s" id="res-h" style="margin-bottom:0">あなたの幸福地図</h2>
         <div class="vg"><div class="ay"><b>世界の原理</b>関係相<b>自分自身</b></div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax"><b>今この瞬間</b>時間相<b>時を超えて</b></div></div>
@@ -2034,7 +2037,7 @@ var HFPair=(function(){
   function viewURL(p){return origin()+'?uuid=pair&v=7&s='+p.s.join(',')+(p.n?'#n='+encodeURIComponent(p.n):'')}
   function viewA(p,alt){return '<a class="pr-go pr-a" target="_blank" rel="noopener" href="'+esc(viewURL(p))+'">'+san(p,alt)+'の地図を見る</a>'}
   function reps(){var l=get('hf-reps');return Array.isArray(l)?l.filter(function(r){return r&&r.a&&r.b&&r.a.s&&r.b.s}):[]}
-  function keep(r){var l=reps().filter(function(q){return !(same(q.a,r.a)&&same(q.b,r.b))});l.unshift({a:{n:r.a.n,s:r.a.s,x:r.a.x},b:{n:r.b.n,s:r.b.s,x:r.b.x},at:Date.now()});put('hf-reps',l.slice(0,20))}
+  function keep(r,seen){var old=reps().filter(function(q){return same(q.a,r.a)&&same(q.b,r.b)})[0],l=reps().filter(function(q){return !(same(q.a,r.a)&&same(q.b,r.b))});l.unshift({a:{n:r.a.n,s:r.a.s,x:r.a.x},b:{n:r.b.n,s:r.b.s,x:r.b.x},at:old?old.at:Date.now(),seen:!!(seen||(old&&old.seen))});put('hf-reps',l.slice(0,20))}
   function san(p,alt){return p.n?esc(p.n)+'さん':alt}
   function rgb(k,z){return 'rgb('+COL[k].map(function(x){return Math.round(20+(x-20)*z)})+')'}
   function Z(v){return [.07,.1,.17,.36,.72,1][v]}
@@ -2119,7 +2122,7 @@ var HFPair=(function(){
     var a=full(r.a),b=full(r.b),mm=fromRes?me():null,c=calc(a,b,mm&&same(a,mm)?'あなた':(mm?'あの人':''),mm&&same(b,mm)?'あなた':(mm?'あの人':'')),A=c.A,B=c.B,top=c.both.slice(0,3),ga=c.ga[0],gb=c.gb[0],lo=c.lo[0],h='';
     h+='<p class="pr-s">'+A+'と'+B+'の、幸福相性レポート</p><h1>「'+c.n[0]+'」</h1><p>'+c.n[1]+'</p>';
     h+='<canvas class="pr-duo" id="pr-duo" role="img" aria-label="二人の地図が近づいて重なり、一枚になる"></canvas>';
-    h+='<p class="pr-s pr-duon">'+A+'「'+a.S+'」<i>×</i>'+B+'「'+b.S+'」</p><p class="pr-s pr-duol">輝く字は、二人とも強く感じている幸福。鼓動を打つ字は、片方が強く感じている幸福で、左側は'+A+'、右側は'+B+'です。<button type="button" class="pr-lnk" id="pr-again">もう一度</button></p><p class="pr-s pr-duot">試し中の見せ方：<button type="button" class="pr-lnk" data-ds="beat">寄って鼓動</button><button type="button" class="pr-lnk" data-ds="half">片側が光る</button></p>';
+    h+='<p class="pr-s pr-duon">'+A+'「'+a.S+'」<i>×</i>'+B+'「'+b.S+'」</p><p class="pr-s pr-duol">輝く字は、二人とも強く感じている幸福。鼓動を打つ字は、片方が強く感じている幸福で、左側は'+A+'、右側は'+B+'です。<button type="button" class="pr-lnk" id="pr-again">もう一度</button></p>'+(fromRes?'<button type="button" class="pr-main pr-back2" id="pr-back2">'+san(same(r.b,me())?r.a:r.b,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>':'')+'<p class="pr-s pr-duot">試し中の見せ方：<button type="button" class="pr-lnk" data-ds="beat">寄って鼓動</button><button type="button" class="pr-lnk" data-ds="half">片側が光る</button></p>';
     if(top.length)h+='<h2>一緒に味わえる幸福</h2><p class="pr-s">二人とも、よく知っている喜びです。</p>'+top.map(function(i,n){return card(i,['いちばん重なる','二つめ','三つめ'][n],a,b)}).join('');
     if(ga!=null||gb!=null)h+='<h2>教え合える幸福</h2><p class="pr-s">片方がよく知っていて、もう片方にはこれからの喜びです。</p>'+(ga!=null?card(ga,A+'が案内する',a,b):'')+(gb!=null?card(gb,B+'が案内する',a,b):'');
     h+='<h2>大切にするもの</h2><p class="pr-s">関係タイプから</p><p>'+c.k+'</p><h2>満たされる時間</h2><p class="pr-s">時間タイプから</p><p>'+c.j+'</p>';
@@ -2132,11 +2135,12 @@ var HFPair=(function(){
     }else h+='<button type="button" class="pr-main" id="pr-own">自分の地図をひらく</button><p class="pr-s">診断は約5分。前に答えた端末なら、前回の結果から開けます。</p>'+viewA(a,'Aさん')+viewA(b,'Bさん');
     h+='</div>';
     return h}
-  function open(r,res){cur=r;fromRes=!!res;var w=$('pair-body');w.innerHTML=report(r);showScreen('pg-pair');paint(w);
+  function open(r,res){cur=r;fromRes=!!res;if(res&&reps().some(function(q){return same(q.a,r.a)&&same(q.b,r.b)}))keep(r,true);var w=$('pair-body');w.innerHTML=report(r);showScreen('pg-pair');paint(w);
     DUO.icons(w);var dc=$('pr-duo');if(dc){DUO.play(dc,r.a.s,r.b.s,dname(r.a,r,0),dname(r.b,r,1));var ag=$('pr-again');if(ag)ag.onclick=function(){DUO.again(dc);scrollTo(0,Math.max(0,dc.getBoundingClientRect().top+scrollY-70))};
       var ds=w.querySelectorAll('[data-ds]'),mark=function(){[].forEach.call(ds,function(b){b.style.color=b.dataset.ds===DUO.style()?'#f3f0e6':'';b.style.fontWeight=b.dataset.ds===DUO.style()?'600':''})};[].forEach.call(ds,function(b){b.onclick=function(){DUO.style(b.dataset.ds);mark()}});mark()}
     var q=function(i,f){var e=$(i);if(e)e.onclick=f};
     q('pr-back',function(){send(repURL(r),'幸福相性レポート','pr-st')});
+    q('pr-back2',function(){send(repURL(r),'幸福相性レポート','pr-st2')});
     q('pr-res',function(){showScreen('pg-res')});
     q('pr-more',function(){showScreen('pg-res');try{hfTab(_tabs.indexOf($('tab-share')),0);setTimeout(function(){paint($('pr-inv'));var t=$('pr-h');scrollTo(0,t.getBoundingClientRect().top+scrollY-70)},30)}catch(e){}});
     q('pr-own',function(){location.href=location.pathname})}
@@ -2194,12 +2198,13 @@ var HFPair=(function(){
     paint(box)}
   /* 結果画面：届いた地図があれば二人のレポートをつくり、この端末に残す。自分が入っているレポートを並べる */
   function onResult(){var top=$('pair-top'),inv=$('pr-inv');if(!top||!$('pg-res').classList.contains('on'))return;
-    var jp=$('pr-jump');if(isViewingOther||_demo){top.hidden=true;if(jp)jp.hidden=true;
+    var jp=$('pr-jump');if(isViewingOther||_demo){top.hidden=true;if(jp)jp.hidden=true;var pn0=$('pair-new');if(pn0)pn0.hidden=true;
       /* 相性レポートから開いた相手の結果には、名前を出す */
       if(isViewingOther){var vn=VN,rh=$('res-h');if(vn&&rh)rh.textContent=vn+'さんの幸福地図'}return}
     if(jp){jp.hidden=false;jp.onclick=function(){try{hfTab(_tabs.indexOf($('tab-share')),0);setTimeout(function(){paint($('pr-inv'));var t=$('pr-h');scrollTo(0,t.getBoundingClientRect().top+scrollY-70)},30)}catch(e){}}}
     var m=me(),p=pair();pairs().reverse().forEach(function(q){if(!same(q,m))keep({a:q,b:m})});if(p&&!same(p,m)&&!fromLink()&&!_restored)put('hf-pair-gen',(+p.g||0)+1)
     var l=reps().filter(function(r){return same(r.a,m)||same(r.b,m)});top.hidden=!l.length;
+    var nw=$('pair-new'),un=l.filter(function(r){return !r.seen})[0];if(nw){nw.hidden=!un;if(un){var uo=same(un.b,m)?un.a:un.b;nw.innerHTML='<b>'+san(uo,'あの人')+'との相性レポートができました</b><button type="button" class="pr-main" id="pr-newgo">相性レポートを見る</button><p class="pr-s">読んだあと、'+san(uo,'あの人')+'に送り返せます。</p>';$('pr-newgo').onclick=function(){open({a:un.a,b:same(un.b,m)?{n:m.n||un.b.n,s:un.b.s,x:un.b.x}:un.b},true)}}}
     top.innerHTML='<h3>幸福相性レポート</h3>'+l.map(function(r,i){var o=same(r.b,m)?r.a:r.b;return '<div class="pr-rw"><button type="button" class="pr-row" data-i="'+i+'"><span>'+san(o,'あの人')+'との相性レポート</span><small>見る →</small></button><button type="button" class="pr-del" data-d="'+i+'">削除</button></div>'}).join('');
     /* 削除：この端末からレポートと、届いたマップを消す。二度押しで実行 */
     [].forEach.call(top.querySelectorAll('.pr-del'),function(b){b.onclick=function(){if(!b._a){b._a=1;b.textContent='もう一度押す';setTimeout(function(){b._a=0;b.textContent='削除'},4000);return}
