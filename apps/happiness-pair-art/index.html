@@ -654,6 +654,8 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 .pr-new{margin:0 0 34px;padding:20px 18px 16px;border:1px solid #8a8c95;border-radius:12px;background:#141416}.pr-new[hidden]{display:none}.pr-new b{display:block;font-size:17px;font-weight:500;color:#f3f0e6;margin:0 0 14px;line-height:1.6}.pr-new .pr-s{margin-top:2px}.pr-back2{margin:26px 0 4px!important}
 /* 個人の結果と同じ描き方（毛筆とマスの光） */
 .pr-ov{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1;margin:0 auto 6px}.pr-k .h>canvas.pr-gi{flex:none;width:52px;height:52px}
+/* アート版の札：黒地に、光り方の違う毛筆の字 */
+.pr-kb{background:#0a0a0b;border:1px solid #2c2c31}.pr-kb .h{gap:16px;margin-bottom:12px}.pr-kb .h>canvas.pr-gib{flex:none;width:84px;height:84px}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -2118,7 +2120,7 @@ var HFPair=(function(){
   /* アートの中に出す名前（calc と同じ決まり） */
   function dname(p,r,side){if(p.n)return p.n+'さん';var mm=fromRes?me():null;return mm?(same(p,mm)?'あなた':'あの人'):(side?'Bさん':'Aさん')}
   /* 札の字：色の四角に一字（昼の版）。左半分が一人め、右半分が二人めの明るさ。片方だけが強い字は、その人の側だけが明るい */
-  function card(i,sub,pa,pb){var k=i/5|0,x=pa.s[i],y=pb.s[i],hi=x>3&&y>3;return '<div class="pr-k"><div class="h"><b style="background:linear-gradient(90deg,'+rgb(k,Z(x))+' 50%,'+rgb(k,Z(y))+' 50%);'+(hi?'':'color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 0 2px #000')+'">'+CH[i]+'</b><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
+  function card(i,sub,pa,pb){return '<div class="pr-k pr-kb"><div class="h"><canvas class="pr-gi pr-gib" data-n="'+i+'" data-a="'+pa.s[i]+'" data-b="'+pb.s[i]+'" role="img" aria-label="'+CH[i]+'"></canvas><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
 
   function report(r){
     var a=full(r.a),b=full(r.b),mm=fromRes?me():null,c=calc(a,b,mm&&same(a,mm)?'あなた':(mm?'あの人':''),mm&&same(b,mm)?'あなた':(mm?'あの人':'')),A=c.A,B=c.B,top=c.both.slice(0,3),ga=c.ga[0],gb=c.gb[0],lo=c.lo[0],h='';
