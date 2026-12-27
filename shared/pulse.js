@@ -1,6 +1,6 @@
 /* pulse.js: 閲覧の基本数値（閲覧数・滞在時間・読了）と、試作版ページの感想欄。
    build.mjs が site/<name>/ の各ページへ自動で差し込む。Cookie は使わない。端末内（localStorage / sessionStorage）に匿名の乱数ID（vid=端末、ss=訪問）だけを保存する。個人を特定する情報は取らない。
-   data-fb="1" で感想欄を出す（ページ末尾）。data-end="sel:CSS" / "text:文言" で、その条件が成り立つ最終画面にだけ出す。data-book="1" は絵本（#ending が見えた時だけ感想ボタンを出す）。
+   data-fb="1" で感想欄を出す（ページ末尾）。data-fb="lab" はアトリエのページ用で、不具合の報告も受け付ける文面になる。ページに [data-fb-item] があれば、どれについてかを選べる。data-end="sel:CSS" / "text:文言" で、その条件が成り立つ最終画面にだけ出す。data-book="1" は絵本（#ending が見えた時だけ感想ボタンを出す）。
    自分の端末では、URL に ?me=1 を付けて一度開く。以後その端末の記録は sid が "me-" で始まる（集計から外せる。記録は残る）。?me=0 で解除。
    経路（ref 列）: ?from= / ?src= / ?utm_source=（+ utm_campaign）があればその値、なければ参照元ホスト、サイト内の移動は internal:<直前のページ>、参照元が無くアプリ内ブラウザ（LINE / Facebook / Instagram / X など）と判る場合は app:<名前>、どれも無ければ direct。
    追加項目: vid（端末ID）/ ss（訪問ID）/ vs（new=初来訪, ret=再訪）/ z（タイムゾーン）/ w（画面幅）/ x（pv=アプリ名, click=押した先, sc=スクロール到達 25・50・75・100）。
@@ -9,7 +9,7 @@
 !function(){
   if(window.__pulseLoaded)return;window.__pulseLoaded=!0;
   var EP='https://script.google.com/macros/s/AKfycbwHLV-JUWhJBRUuOBBFRwWafRCzEpHFSLCZGSaJVKbDdpmOG6cVsIotH1AMWc3AzDc1/exec';
-  var sc=document.currentScript,FB=sc&&sc.getAttribute('data-fb')==='1',BOOK=sc&&sc.getAttribute('data-book')==='1',END=(sc&&sc.getAttribute('data-end'))||'',LIB=sc&&sc.getAttribute('data-lib')==='1';
+  var sc=document.currentScript,FB=!!(sc&&sc.getAttribute('data-fb')),LAB=!!(sc&&sc.getAttribute('data-fb')==='lab'),BOOK=sc&&sc.getAttribute('data-book')==='1',END=(sc&&sc.getAttribute('data-end'))||'',LIB=sc&&sc.getAttribute('data-lib')==='1';
   var off=!1,me=!1,q=new URLSearchParams(location.search);
   try{
     if(q.get('me')==='1'||q.get('nopulse')==='1'){localStorage.setItem('pulse_me','1');localStorage.removeItem('pulse_off')}
@@ -103,6 +103,7 @@
   '.pl-stars button.on{color:var(--pl-on)}'+
   '.pl-stars button:focus-visible,.pl-send:focus-visible{outline:2px solid var(--pl-on);outline-offset:2px}'+
   '.pl-card textarea{box-sizing:border-box;display:block;width:100%;min-height:76px;resize:vertical;border:1px solid var(--pl-bd);border-radius:10px;background:var(--pl-in);color:var(--pl-fg);padding:9px 11px;font:inherit;font-size:16px;line-height:1.6}'+
+  '.pl-sel{box-sizing:border-box;display:block;width:100%;height:46px;margin:0 0 10px;border:1px solid var(--pl-bd);border-radius:10px;background:var(--pl-in);color:var(--pl-fg);padding:0 10px;font:inherit;font-size:16px}'+
   '.pl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}'+
   '.pl-note{font-size:11px;color:var(--pl-sub);line-height:1.5}'+
   '.pl-send{all:unset;box-sizing:border-box;cursor:pointer;flex:none;background:var(--pl-ac);color:var(--pl-acfg);font-weight:600;font-size:13px;line-height:1;padding:11px 18px;border-radius:10px}'+
@@ -118,18 +119,21 @@
 
   function card(){
     var c=document.createElement('div');c.className='pl-card';
-    c.innerHTML='<p>試作版をご覧いただき、ありがとうございます。感想をひとこといただけると、改善の助けになります。</p>'+
+    var items=LAB?[].map.call(document.querySelectorAll('[data-fb-item]'),function(x){return x.getAttribute('data-fb-item')}):[];
+    if(LAB)c.id='fb';
+    c.innerHTML='<p>'+(LAB?'制作中のものです。感想や、動かないところ、表示のおかしなところをお知らせください。':'試作版をご覧いただき、ありがとうございます。感想をひとこといただけると、改善の助けになります。')+'</p>'+
+      (items.length?'<select class="pl-sel" aria-label="どれについてか"><option value="">どれについてですか（任意）</option>'+items.map(function(n){return '<option>'+n+'</option>'}).join('')+'</select>':'')+
       '<div class="pl-stars" role="radiogroup" aria-label="評価（5段階）"></div>'+
-      '<textarea aria-label="感想" maxlength="2000" placeholder="よかった点、わかりにくかった点など"></textarea>'+
+      '<textarea aria-label="感想" maxlength="2000" placeholder="'+(LAB?'感想、不具合、わかりにくかった点など':'よかった点、わかりにくかった点など')+'"></textarea>'+
       '<div class="pl-row"><span class="pl-note">匿名で届きます。</span><button type="button" class="pl-send" disabled>送る</button></div>';
-    var stars=c.querySelector('.pl-stars'),ta=c.querySelector('textarea'),btn=c.querySelector('.pl-send'),r=0;
+    var stars=c.querySelector('.pl-stars'),ta=c.querySelector('textarea'),btn=c.querySelector('.pl-send'),sel=c.querySelector('.pl-sel'),r=0;
     function paint(){[].forEach.call(stars.children,function(b,i){b.className=i<r?'on':'';b.setAttribute('aria-checked',i+1===r?'true':'false')});btn.disabled=!(r||ta.value.trim())}
     for(var i=1;i<=5;i++)(function(n){var b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',n+' / 5');b.addEventListener('click',function(e){e.stopPropagation();r=r===n?0:n;paint()});stars.appendChild(b)})(i);
     ta.addEventListener('input',paint);
     ['click','keydown','keyup','touchstart','touchend','pointerdown','pointerup','mousedown','mouseup'].forEach(function(ev){c.addEventListener(ev,function(e){e.stopPropagation()})});
     btn.addEventListener('click',function(){
       if(btn.disabled)return;
-      var was=off;off=!1;send({t:'fb',r:r,c:ta.value.trim()});off=was;
+      var was=off;off=!1;send({t:'fb',r:r,c:(sel&&sel.value?'['+sel.value+'] ':'')+ta.value.trim()});off=was;
       c.innerHTML='<p style="margin:0">ありがとうございます。受け取りました。</p>';
     });
     paint();return c;
@@ -170,6 +174,7 @@
           if(foot&&foot.parentNode){foot.style.paddingBottom='10px';foot.parentNode.insertBefore(x,foot.nextSibling)}else document.body.appendChild(x);
         }else if(foot&&foot.parentNode)foot.parentNode.insertBefore(x,foot);else document.body.appendChild(x);
       });
+      if(LAB&&location.hash==='#fb'){var t=document.getElementById('fb');if(t)t.scrollIntoView({block:'center'})}
     }
   }
   if(document.readyState==='complete')setTimeout(mount,0);else addEventListener('load',function(){setTimeout(mount,0)});
