@@ -707,9 +707,9 @@ a{color:inherit!important}
       <button onclick="startOwnQuiz()" style="background:#111;color:#fff;border:none;padding:12px 28px;font-size:13px;letter-spacing:.1em;cursor:pointer;font-family:'Noto Sans JP',sans-serif">自分の地図を作る →</button>
     </div>
     <section class="ch" id="ch-share" role="tabpanel" aria-labelledby="tab-share">
-      <h2>この結果を残す</h2>
-      <div class="shr ks sf"><h3>リンクで残す</h3><p>この結果をもう一度開くための、自分用のリンクです。残し方を一つ選んでください。</p><div class="sfl"><button type="button" onclick="sendSelf()"><b>自分に送る</b><small id="self-note">LINEやメールを選ぶ</small></button><button type="button" onclick="_copy(buildOwnURL(),'own-copy')"><b id="own-copy">コピーする</b><small>メモなどに貼る</small></button><button type="button" onclick="readyBookmark()"><b>ブックマークする</b><small>このブラウザに残す</small></button></div><p id="bm-note" role="status"></p></div>
-      <div class="shr ks"><h3>画像で残す</h3><p>次に受けたとき、二枚を並べて変化を見られます。</p><div class="kp ks"><button type="button" onclick="keepMap(this)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>地図を画像で残す</button></div></div>
+      <h2>あとで、もう一度見る</h2>
+      <div class="shr ks sf"><h3>リンクから開く</h3><p>自分用のリンクです。開くと、いまの結果がそのまま出ます。</p><div class="sfl"><button type="button" onclick="sendSelf()"><b>自分に送る</b><small id="self-note">LINEやメールを選ぶ</small></button><button type="button" onclick="_copy(buildOwnURL(),'own-copy')"><b id="own-copy">コピーする</b><small>メモなどに貼る</small></button><button type="button" onclick="readyBookmark()"><b>ブックマークする</b><small>ブラウザに登録する</small></button></div><p id="bm-note" role="status"></p></div>
+      <div class="shr ks"><h3>画像で見る</h3><p>次に受けたとき、二枚を並べて変化を見られます。</p><div class="kp ks"><button type="button" onclick="keepMap(this)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>地図を画像で保存</button></div></div>
       <h2 class="ks2">誰かと見比べる</h2>
       <p class="pt-l cmp">この地図を誰かと見比べてみると、自分の「当たり前」が揺らぎます。人によって幸福の地形はまったく異なる。その事実が、自分の地図を新しく照らし直します。</p>
       <p class="pt-l cmp">「自分の結果も見せる」を選んで送ると、あなたの地図が届きます。相手も診断を受けて結果を送り返してくれたら、2つの地図を見比べながら話せます。</p>
