@@ -652,6 +652,8 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 .pr-duot{text-align:center;margin:6px 0 0!important;color:#a9a9b0!important}.pr-duot .pr-lnk{margin-left:1em;padding:6px 0}
 /* まだ見ていない相性レポートの知らせ（結果のいちばん上） */
 .pr-new{margin:0 0 34px;padding:20px 18px 16px;border:1px solid #8a8c95;border-radius:12px;background:#141416}.pr-new[hidden]{display:none}.pr-new b{display:block;font-size:17px;font-weight:500;color:#f3f0e6;margin:0 0 14px;line-height:1.6}.pr-new .pr-s{margin-top:2px}.pr-back2{margin:26px 0 4px!important}
+/* 個人の結果と同じ描き方（毛筆とマスの光） */
+.pr-ov{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1;margin:0 auto 6px}.pr-k .h>canvas.pr-gi{flex:none;width:52px;height:52px}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -2093,13 +2095,22 @@ var HFPair=(function(){
           for(var i=0;i<5;i++){txt('理共他合自'[i],gx-lp*1.1,gy+(i+.5)*S5,lp,ax);txt('瞬進頂回久'[i],gx+(i+.5)*S5,gy+S5*5+lp*1.2,lp,ax)}}
         g.globalAlpha=1;if(!RM||!ok)requestAnimationFrame(frame)}
       requestAnimationFrame(frame)}
-    function icons(root){load();var cs=root.querySelectorAll('canvas.pr-gi'),tries=0;(function go(){if(!ok){if(tries++<200)setTimeout(go,50);return}
-      [].forEach.call(cs,function(c){var n=+c.dataset.n,a=+c.dataset.a,b=+c.dataset.b,S=c.width=c.height=216,q=c.getContext('2d'),dr=function(im,al){if(al<.004)return;q.globalAlpha=Math.min(1,al);var e=S*.8*(im.f||1);q.drawImage(im,S/2-e/2,S/2-e/2,e,e)};q.clearRect(0,0,S,S);q.globalCompositeOperation='lighter';
-        /* 二人とも強い＝全体が輝く。片方だけ強い＝その人の側の半分が光り、反対の半分はもう一人の明るさ。どちらも静か＝二人の明るさの平均 */
-        if(a>=4&&b>=4){var gr=q.createRadialGradient(S/2,S/2,0,S/2,S/2,S*.5);gr.addColorStop(0,'rgba('+COL[n/5|0]+',.16)');gr.addColorStop(1,'rgba('+COL[n/5|0]+',0)');q.globalAlpha=1;q.fillStyle=gr;q.fillRect(0,0,S,S);dr(SPL[n],1)}
-        else if((a>=4)!==(b>=4)){var bs=a>=4?0:1;dr(HL[n][1-bs],LT[(bs?a:b)-1]*.85);dr(HLL[n][bs],1)}
-        else dr(SP[n],(LT[a-1]+LT[b-1])/2)})})()}
-    return {play:play,icons:icons,again:function(cv){if(cv&&cv.onclick)cv.onclick()},style:function(v){if(v)style=v;return style}}
+    /* 個人の結果と同じ描き方：色のマスに毛筆の字。マスの明るさが点。左半分が一人め、右半分が二人め */
+    var PC=[.05,.13,.28,.58,1],GA=[.28,.3,.34,.34,.34],INK=[];
+    function ink(n){if(INK[n])return INK[n];var o=document.createElement('canvas');o.width=o.height=240;var q=o.getContext('2d');q.drawImage(SP[n],0,0);q.globalCompositeOperation='source-in';q.fillStyle='#07080c';q.fillRect(0,0,240,240);return INK[n]=o}
+    function rr(q,x,y,w,h,rad){q.beginPath();q.moveTo(x+rad,y);q.arcTo(x+w,y,x+w,y+h,rad);q.arcTo(x+w,y+h,x,y+h,rad);q.arcTo(x,y+h,x,y,rad);q.arcTo(x,y,x+rad,y,rad);q.closePath()}
+    function tileAt(q,n,x,y,w,a,b,ring){var k=n/5|0,C=COL[k],dg=w*.84;q.save();rr(q,x,y,w,w,w*.09);q.clip();
+      [a,b].forEach(function(sc,side){var L=PC[sc-1],hx=x+(side?w/2:0);q.save();q.beginPath();q.rect(hx,y,w/2,w);q.clip();q.globalAlpha=1;q.fillStyle='rgb('+C.map(function(v){return Math.round(11+(v-11)*L)})+')';q.fillRect(x,y,w,w);
+        if(sc>=4){q.globalAlpha=1;q.drawImage(ink(n),x+(w-dg)/2,y+(w-dg)/2,dg,dg)}else{q.globalAlpha=GA[sc-1];q.drawImage(SP[n],x+(w-dg)/2,y+(w-dg)/2,dg,dg)}q.restore()});
+      q.restore();if(ring){q.globalAlpha=1;q.strokeStyle='#fff';q.lineWidth=Math.max(1.5,w*.035);rr(q,x-w*.03,y-w*.03,w*1.06,w*1.06,w*.11);q.stroke()}}
+    function whenReady(f){load();var tries=0;(function go(){if(!ok){if(tries++<200)setTimeout(go,50);return}f()})()}
+    function icons(root){var cs=root.querySelectorAll('canvas.pr-gi');whenReady(function(){[].forEach.call(cs,function(c){var S=c.width=c.height=144,q=c.getContext('2d');q.clearRect(0,0,S,S);tileAt(q,+c.dataset.n,0,0,S,+c.dataset.a,+c.dataset.b)})})}
+    /* 二人の地図を重ねる：25マスを半分ずつ。左に 理・共・他・合・自、下に 瞬・進・頂・回・久 */
+    function grid(c,A,B){whenReady(function(){var W=c.clientWidth||340,R=Math.min(2,window.devicePixelRatio||1);c.width=c.height=Math.round(W*R);var q=c.getContext('2d');q.setTransform(R,0,0,R,0,0);q.clearRect(0,0,W,W);
+      var m=W*.09,s=(W-m)/5,w=s*.9;for(var k=0;k<5;k++)for(var jj=0;jj<5;jj++){var n=k*5+jj;tileAt(q,n,m+jj*s+(s-w)/2,(4-POS[k])*s+(s-w)/2,w,A[n],B[n],A[n]>=4&&B[n]>=4)}
+      q.globalAlpha=1;q.fillStyle='#d6d3c9';q.textAlign='center';q.textBaseline='middle';q.font=Math.max(12,W*.04)+"px 'Shippori Mincho','Hiragino Mincho ProN',serif";
+      for(var i=0;i<5;i++){q.fillText('理共他合自'[i],m*.42,(i+.5)*s);q.fillText('瞬進頂回久'[i],m+(i+.5)*s,5*s+m*.5)}})}
+    return {play:play,icons:icons,grid:grid,again:function(cv){if(cv&&cv.onclick)cv.onclick()},style:function(v){if(v)style=v;return style}}
   })();
   /* 二人の重なりと違い。点数や％で良し悪しを付けない */
   function calc(a,b,la,lb){
@@ -2116,13 +2127,14 @@ var HFPair=(function(){
   /* アートの中に出す名前（calc と同じ決まり） */
   function dname(p,r,side){if(p.n)return p.n+'さん';var mm=fromRes?me():null;return mm?(same(p,mm)?'あなた':'あの人'):(side?'Bさん':'Aさん')}
   /* 札の字：色の四角に一字（昼の版）。左半分が一人め、右半分が二人めの明るさ。片方だけが強い字は、その人の側だけが明るい */
-  function card(i,sub,pa,pb){var k=i/5|0,x=pa.s[i],y=pb.s[i],hi=x>3&&y>3;return '<div class="pr-k"><div class="h"><b style="background:linear-gradient(90deg,'+rgb(k,Z(x))+' 50%,'+rgb(k,Z(y))+' 50%);'+(hi?'':'color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 0 2px #000')+'">'+CH[i]+'</b><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
+  function card(i,sub,pa,pb){return '<div class="pr-k"><div class="h"><canvas class="pr-gi" data-n="'+i+'" data-a="'+pa.s[i]+'" data-b="'+pb.s[i]+'" role="img" aria-label="'+CH[i]+'"></canvas><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
 
   function report(r){
     var a=full(r.a),b=full(r.b),mm=fromRes?me():null,c=calc(a,b,mm&&same(a,mm)?'あなた':(mm?'あの人':''),mm&&same(b,mm)?'あなた':(mm?'あの人':'')),A=c.A,B=c.B,top=c.both.slice(0,3),ga=c.ga[0],gb=c.gb[0],lo=c.lo[0],h='';
     h+='<p class="pr-s">'+A+'と'+B+'の、幸福相性レポート</p><h1>「'+c.n[0]+'」</h1><p>'+c.n[1]+'</p>';
-    h+='<canvas class="pr-duo" id="pr-duo" role="img" aria-label="二人の地図が近づいて重なり、一枚になる"></canvas>';
-    h+='<p class="pr-s pr-duon">'+A+'「'+a.S+'」<i>×</i>'+B+'「'+b.S+'」</p><p class="pr-s pr-duol">輝く字は、二人とも強く感じている幸福。鼓動を打つ字は、片方が強く感じている幸福で、左側は'+A+'、右側は'+B+'です。<button type="button" class="pr-lnk" id="pr-again">もう一度</button></p>'+(fromRes?'<button type="button" class="pr-main pr-back2" id="pr-back2">'+san(same(r.b,me())?r.a:r.b,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>':'')+'<p class="pr-s pr-duot">試し中の見せ方：<button type="button" class="pr-lnk" data-ds="beat">寄って鼓動</button><button type="button" class="pr-lnk" data-ds="half">片側が光る</button></p>';
+    h+='<div class="pr-two"><figure>'+cv(a)+'<figcaption>'+A+'<small>「'+a.S+'」</small></figcaption></figure><i>×</i><figure>'+cv(b)+'<figcaption>'+B+'<small>「'+b.S+'」</small></figcaption></figure></div>';
+    h+='<h2>二人の地図を重ねる</h2><p class="pr-s">一つのマスの左が'+A+'、右が'+B+'。白い枠は、二人とも強く感じている幸福です。</p><canvas class="pr-ov" id="pr-ov" role="img" aria-label="重ねた地図"></canvas>';
+    if(fromRes)h+='<button type="button" class="pr-main pr-back2" id="pr-back2">'+san(same(r.b,me())?r.a:r.b,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';
     if(top.length)h+='<h2>一緒に味わえる幸福</h2><p class="pr-s">二人とも、よく知っている喜びです。</p>'+top.map(function(i,n){return card(i,['いちばん重なる','二つめ','三つめ'][n],a,b)}).join('');
     if(ga!=null||gb!=null)h+='<h2>教え合える幸福</h2><p class="pr-s">片方がよく知っていて、もう片方にはこれからの喜びです。</p>'+(ga!=null?card(ga,A+'が案内する',a,b):'')+(gb!=null?card(gb,B+'が案内する',a,b):'');
     h+='<h2>大切にするもの</h2><p class="pr-s">関係タイプから</p><p>'+c.k+'</p><h2>満たされる時間</h2><p class="pr-s">時間タイプから</p><p>'+c.j+'</p>';
@@ -2136,8 +2148,7 @@ var HFPair=(function(){
     h+='</div>';
     return h}
   function open(r,res){cur=r;fromRes=!!res;if(res&&reps().some(function(q){return same(q.a,r.a)&&same(q.b,r.b)}))keep(r,true);var w=$('pair-body');w.innerHTML=report(r);showScreen('pg-pair');paint(w);
-    DUO.icons(w);var dc=$('pr-duo');if(dc){DUO.play(dc,r.a.s,r.b.s,dname(r.a,r,0),dname(r.b,r,1));var ag=$('pr-again');if(ag)ag.onclick=function(){DUO.again(dc);scrollTo(0,Math.max(0,dc.getBoundingClientRect().top+scrollY-70))};
-      var ds=w.querySelectorAll('[data-ds]'),mark=function(){[].forEach.call(ds,function(b){b.style.color=b.dataset.ds===DUO.style()?'#f3f0e6':'';b.style.fontWeight=b.dataset.ds===DUO.style()?'600':''})};[].forEach.call(ds,function(b){b.onclick=function(){DUO.style(b.dataset.ds);mark()}});mark()}
+    DUO.icons(w);var ov=$('pr-ov');if(ov)DUO.grid(ov,r.a.s,r.b.s);
     var q=function(i,f){var e=$(i);if(e)e.onclick=f};
     q('pr-back',function(){send(repURL(r),'幸福相性レポート','pr-st')});
     q('pr-back2',function(){send(repURL(r),'幸福相性レポート','pr-st2')});
