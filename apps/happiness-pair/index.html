@@ -641,6 +641,7 @@ a{color:inherit!important}
 .snd{margin:0 0 44px;padding:22px 18px 20px;border:1px solid #4a4c55;border-radius:12px}.snd-to{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.1em;color:#111;background:#d9d6cc;border-radius:99px;padding:3px 12px;margin:0 0 12px}.snd h2{margin:0 0 6px!important;padding:0!important;border:0!important}.snd-w{font-size:13px;line-height:1.75;color:#c6c6ca;margin:0 0 16px}
 .snd-main{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 18px;border:1px solid #8a8c95;border-radius:8px;background:none;color:#f3f0e6;font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer}.snd-main small{font-size:12px;font-weight:400;color:#bdbdbd}.snd-main.hot{background:#f3f0e6;border-color:#f3f0e6;color:#111}.snd-main.hot small{color:#444}
 .snd-sub{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:6px 0 0;font-size:13px;color:#a9a9b0}.snd-sub button{min-height:44px;padding:0;border:0;background:none;color:#d6d3c9;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.snd-sub button[hidden]{display:none}.snd [role=status]{font-size:13px;line-height:1.7;color:#c6c6ca;margin:4px 0 0;min-height:0}.snd [role=status]:empty{display:none}
+.pr-ex{margin-top:14px;font-size:13px;color:#c6c6ca}.pr-ex summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#d6d3c9;text-decoration:underline;text-underline-offset:4px;list-style:none}.pr-ex summary::-webkit-details-marker{display:none}.pr-ex [role=status]:empty{display:none}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -2063,14 +2064,26 @@ var HFPair=(function(){
   function qr(url){if(typeof window.__qrsLib!=='function'){copy(url,function(){});return}var q=window.__qrsLib(0,'L');q.addData(url);q.make();$('shqr-code').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true});$('shqr-ttl').textContent='マップをくらべるQR';$('shqr-sub').textContent='読み取った人が診断に答えると、二人の相性レポートができます';$('shqr-copy').onclick=function(){_copy(url,'shqr-copy')};$('shqr').style.display='flex'}
 
   /* 誘われた人：届いた地図（hf-pair）。自分のリンクを自分で開いたときは使わない */
-  function pair(){var p=get('hf-pair');if(!p||!p.s||p.u===myUUID.slice(-9))return null;return p}
+  function pairs(){var l=get('hf-pairs'),o=get('hf-pair');l=Array.isArray(l)?l:[];if(o&&o.s)l.push(o);return l.filter(function(p){return p&&p.s&&p.s.length===25&&p.u!==myUUID.slice(-9)})}
+  function pair(){return pairs()[0]||null}
+  function addPair(p){var l=pairs().filter(function(q){return !(same(q,p)&&q.n===p.n)});l.unshift(p);put('hf-pairs',l.slice(0,10));try{localStorage.removeItem('hf-pair')}catch(e){}}
   function landing(){var p=pair(),box=$('hf-pair');if(!box)return;if(!p||isViewingOther){box.parentNode.hidden=true;return}
-    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div><p>診断に答えると、あなたのマップができ、二人の「幸福相性レポート」が見られます。</p>';paint(box)}
+    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div><p>診断に答えると、あなたのマップができ、二人の「幸福相性レポート」が見られます。</p>';
+    var prev=document.querySelector('#hf-back .btn-s'),h='';
+    if(prev)h+='<button type="button" class="snd-main hot" id="pr-prev" style="margin-top:16px">前回の結果で、相性レポートを見る<small>診断なし</small></button>';
+    h+='<details class="pr-ex"><summary>前に答えたことがある方へ</summary><p>前に答えたブラウザ（SafariやChromeなど）でこのページを開くと、前回の結果から進めます。</p><button type="button" class="pr-go" id="pr-cp" style="margin-top:8px">このページのリンクをコピー</button><p style="margin-top:18px">自分用リンクをお持ちなら、貼りつけると診断なしで進めます。</p><div class="pr-name" style="margin-top:8px"><input type="url" id="pr-own-in" placeholder="自分用リンクを貼る" aria-label="自分用リンク"><button type="button" class="pr-go" id="pr-own-go" style="width:auto;margin:0;padding:0 20px">進む</button></div><p id="pr-ex-st" role="status"></p></details>';
+    box.insertAdjacentHTML('beforeend',h);
+    if(prev)$('pr-prev').onclick=function(){prev.click()};
+    $('pr-cp').onclick=function(){copy(location.href,function(){$('pr-ex-st').textContent='リンクをコピーしました。前に答えたブラウザに貼って開いてください。'})};
+    $('pr-own-go').onclick=function(){var t=($('pr-own-in').value||'').trim(),q=t.indexOf('?')>=0?t.slice(t.indexOf('?')+1).split('#')[0]:'',u;try{u=new URLSearchParams(q)}catch(e){u=null}
+      var s=u&&(u.get('s')||'');if(!s||!/^[1-5](,[1-5]){24}$/.test(s)){$('pr-ex-st').textContent='自分用リンクとして読めませんでした。結果の「保存・共有」で残したリンクを貼ってください。';return}
+      u.set('mine','1');location.href=location.pathname+'?'+u.toString().replace(/%2C/gi,',')};
+    paint(box)}
   /* 結果画面：届いた地図があれば二人のレポートをつくり、この端末に残す。自分が入っているレポートを並べる */
   function onResult(){var top=$('pair-top'),inv=$('pr-inv');if(!top||!$('pg-res').classList.contains('on'))return;
     var jp=$('pr-jump');if(isViewingOther||_demo){top.hidden=true;if(jp)jp.hidden=true;return}
     if(jp){jp.hidden=false;jp.onclick=function(){try{hfTab(_tabs.indexOf($('tab-share')),0);setTimeout(function(){paint($('pr-inv'));var t=$('pr-h');scrollTo(0,t.getBoundingClientRect().top+scrollY-70)},30)}catch(e){}}}
-    var m=me(),p=pair();if(p&&!same(p,m)){keep({a:p,b:m});if(!fromLink()&&!_restored)put('hf-pair-gen',(+p.g||0)+1)}
+    var m=me(),p=pair();pairs().reverse().forEach(function(q){if(!same(q,m))keep({a:q,b:m})});if(p&&!same(p,m)&&!fromLink()&&!_restored)put('hf-pair-gen',(+p.g||0)+1)
     var l=reps().filter(function(r){return same(r.a,m)||same(r.b,m)});top.hidden=!l.length;
     top.innerHTML='<h3>幸福相性レポート</h3>'+l.map(function(r,i){var o=same(r.b,m)?r.a:r.b;return '<button type="button" class="pr-row" data-i="'+i+'"><span>'+san(o,'あの人')+'との相性レポート</span><small>見る →</small></button>'}).join('');
     [].forEach.call(top.querySelectorAll('.pr-row'),function(b){b.onclick=function(){var r=l[+b.dataset.i];open({a:r.a,b:same(r.b,m)?{n:m.n||r.b.n,s:r.b.s,x:r.b.x}:r.b},true)}});
@@ -2084,7 +2097,7 @@ var HFPair=(function(){
   function tag(){var p=pair();return p&&p.u?' pr'+p.u+'.'+((+p.g||0)+1):''}
   function boot(){
     var rep=qp('rep'),pr=qp('pr');
-    if(pr){var p=dec(pr,qp('pn'));if(p){p.u=(qp('pu')||'').replace(/[^0-9a-zA-Z]/g,'').slice(0,9);p.g=Math.max(0,Math.min(99,parseInt(qp('pg'),10)||0));p.at=Date.now();if(p.u!==myUUID.slice(-9))put('hf-pair',p)}}
+    if(pr){var p=dec(pr,qp('pn'));if(p){p.u=(qp('pu')||'').replace(/[^0-9a-zA-Z]/g,'').slice(0,9);p.g=Math.max(0,Math.min(99,parseInt(qp('pg'),10)||0));p.at=Date.now();if(p.u!==myUUID.slice(-9))addPair(p)}}
     landing();
     if(rep){var t=rep.split('_'),a=dec(t[0],qp('an')),b=dec(t[1],qp('bn'));if(a&&b){var r={a:a,b:b};
       /* 自分が入っているレポートなら、この端末に残す */
