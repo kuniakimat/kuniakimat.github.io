@@ -2068,10 +2068,10 @@ var HFPair=(function(){
   function pair(){return pairs()[0]||null}
   function addPair(p){var l=pairs().filter(function(q){return !(same(q,p)&&q.n===p.n)});l.unshift(p);put('hf-pairs',l.slice(0,10));try{localStorage.removeItem('hf-pair')}catch(e){}}
   function landing(){var p=pair(),box=$('hf-pair');if(!box)return;if(!p||isViewingOther){box.parentNode.hidden=true;return}
-    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div><p>診断に答えると、あなたのマップができ、二人の「幸福相性レポート」が見られます。</p>';
-    var prev=document.querySelector('#hf-back .btn-s'),h='';
-    if(prev)h+='<button type="button" class="snd-main hot" id="pr-prev" style="margin-top:16px">前回の結果で、相性レポートを見る<small>診断なし</small></button>';
-    h+='<details class="pr-ex"><summary>前に答えたことがある方へ</summary><p>前に答えたブラウザ（SafariやChromeなど）でこのページを開くと、前回の結果から進めます。</p><button type="button" class="pr-go" id="pr-cp" style="margin-top:8px">このページのリンクをコピー</button><p style="margin-top:18px">自分用リンクをお持ちなら、貼りつけると診断なしで進めます。</p><div class="pr-name" style="margin-top:8px"><input type="url" id="pr-own-in" placeholder="自分用リンクを貼る" aria-label="自分用リンク"><button type="button" class="pr-go" id="pr-own-go" style="width:auto;margin:0;padding:0 20px">進む</button></div><p id="pr-ex-st" role="status"></p></details>';
+    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div>';
+    var prev=document.querySelector('#hf-back .btn-s'),h=prev?'<p>前に答えた結果が、この端末に残っています。答え直さずに、二人の「幸福相性レポート」を見られます。</p>':'<p>診断に答えると、あなたのマップができ、二人の「幸福相性レポート」が見られます。</p>';
+    if(prev)h+='<button type="button" class="snd-main hot" id="pr-prev" style="margin-top:16px">前回の結果で、相性レポートを見る</button>';
+    h+='<details class="pr-ex"><summary>前に答えたことがある方へ</summary><p>前に答えたブラウザ（SafariやChromeなど）でこのページを開くと、前回の結果から進めます。</p><button type="button" class="pr-go" id="pr-cp" style="margin-top:8px">このページのリンクをコピー</button><p style="margin-top:18px">自分用リンクをお持ちなら、貼りつけると、答え直さずに進めます。</p><div class="pr-name" style="margin-top:8px"><input type="url" id="pr-own-in" placeholder="自分用リンクを貼る" aria-label="自分用リンク"><button type="button" class="pr-go" id="pr-own-go" style="width:auto;margin:0;padding:0 20px">進む</button></div><p id="pr-ex-st" role="status"></p></details>';
     box.insertAdjacentHTML('beforeend',h);
     if(prev)$('pr-prev').onclick=function(){prev.click()};
     $('pr-cp').onclick=function(){copy(location.href,function(){$('pr-ex-st').textContent='リンクをコピーしました。前に答えたブラウザに貼って開いてください。'})};
