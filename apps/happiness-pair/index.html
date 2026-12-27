@@ -2047,7 +2047,7 @@ var HFPair=(function(){
   /* ── 二人のアート：別々の二枚が近づいて重なり、一枚になる。二人とも強い字は輝き、片方だけが強い字は重なりきらずにふるえる。
      重なったあと、軸の字（縦：理・共・他・合・自、横：瞬・進・頂・回・久）が出る。押すと、はじめから ── */
   var DUO=(function(){
-    var POS=[0,2,3,4,1],LT=[.17,.26,.4,.62,1],SP=[],SPL=[],HL=[],HLL=[],style='beat',ok=false,started=false,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var POS=[0,2,3,4,1],LT=[.17,.26,.4,.62,1],SP=[],SPL=[],HL=[],HLL=[],style='half',ok=false,started=false,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
     var sm=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},cl=function(x){return Math.max(0,Math.min(1,x))},lerp=function(a,b,f){return a+(b-a)*f};
     function lit(src,k,size){var m=Math.round(size*.16),S=size+2*m,o=document.createElement('canvas');o.width=o.height=S;o.f=S/size;var q=o.getContext('2d');
       q.save();q.shadowColor='rgba('+COL[k]+',.6)';q.shadowBlur=size*.05;q.shadowOffsetX=S*2;q.drawImage(src,m-S*2,m);q.restore();q.drawImage(src,m,m);q.globalCompositeOperation='lighter';
