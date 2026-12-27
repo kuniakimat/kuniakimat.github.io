@@ -156,7 +156,7 @@ body .pl-wrap{background:#0d0d0d;padding-top:28px}body .pl-card{font-size:12px;p
 #pg-q .scale-btn[class*=" v"]{outline:2px solid #f3f0e6;outline-offset:-1px;font-weight:600}#pg-q .scale-btn.v1,#pg-q .scale-btn.v2,#pg-q .scale-btn.v3{color:#fff!important}
 #pg-q .q-item{padding:22px 0}#pg-q .q-item-row{gap:14px;margin-bottom:14px}#pg-q .q-item-k{font-size:30px;min-width:34px}#pg-q .q-item-text{font-size:16px;line-height:1.7;color:#e8e8e8!important}
 #pg-q .scale-wrap{padding-left:0;gap:4px}#pg-q .scale-btn{min-width:0;min-height:54px;font-size:clamp(11px,3.2vw,13px);padding:6px 0;border-radius:5px;letter-spacing:0}#pg-q .q-warn{font-size:14px}
-.end-n{font-size:12px;line-height:1.9;color:#a5a5a5;margin:56px 0 0}
+.end-n p{margin:0}.end-n .ws{font-size:15px;color:#e4e1d8;margin:0 0 6px}.end-n a{color:inherit;text-underline-offset:4px;display:inline-block;padding:4px 0}.sv{margin:64px 0 0;padding:34px 0 0;border-top:1px solid #3a3c45}.sv h2{font:700 22px/1.5 'Shippori Mincho','Hiragino Mincho ProN',serif;color:#f3f0e6;margin:0 0 4px}.sv-n{font-size:14px;line-height:1.7;color:#c4c4c8;margin:0 0 10px}.sv fieldset{border:0;margin:0;padding:18px 0 0;min-width:0}.sv legend{font-size:16px;line-height:1.7;color:#efeff1;padding:0;float:left;width:100%;margin-bottom:8px}.sv-r{clear:both;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sv-r button{min-height:46px;border:1px solid #6d6d74;border-radius:8px;background:none;color:#f0f0f0;font:500 16px/1 'Noto Sans JP',sans-serif;cursor:pointer}.sv-r button[aria-pressed=true]{background:#f3f0e6;color:#111;border-color:#f3f0e6}.sv-r button:focus-visible,.sv textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}.sv-e{display:flex;justify-content:space-between;font-size:12px;color:#b9b9be;margin-top:5px}.sv label{display:block;font-size:14px;color:#d6d6da;margin:26px 0 6px}.sv textarea{display:block;width:100%;min-height:84px;box-sizing:border-box;background:#17171a;color:#efeff1;border:1px solid #6d6d74;border-radius:8px;padding:10px 12px;font:16px/1.7 'Noto Sans JP',sans-serif}.sv-go{margin-top:14px}.sv-go:disabled{opacity:.45;cursor:default}.sv-ok{font-size:15px;color:#e4e1d8;margin:0}.end-n{font-size:13px;line-height:1.9;color:#a5a5a5;margin:56px 0 0}
 .toc a:focus-visible,.tc:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 .vk{font-size:12px;color:#b5b2a8;margin:80px 0 0}#pg-res .vd{margin-top:4px}#pg-res .summary-block{margin-top:32px}
 .hf-map{margin:14px 0 0;font-size:13px}.hf-map a{color:#ddd;text-underline-offset:5px;display:inline-block;padding:10px 0}
@@ -733,7 +733,8 @@ a{color:inherit!important}
     <div id="shqr" class="shqr" style="display:none" role="dialog" aria-modal="true" onclick="if(event.target===this)closeShareQR()">
       <div class="shqr-card"><p class="shqr-ttl" id="shqr-ttl"></p><div class="shqr-code" id="shqr-code"></div><p class="shqr-sub" id="shqr-sub"></p><div class="shb-row" style="justify-content:center"><button type="button" class="shb-main" id="shqr-copy">URLをコピー</button><button type="button" class="shb-sub" onclick="closeShareQR()">閉じる</button></div></div>
     </div>
-    <p class="end-n">ご意見・ご感想：kuniakimat1&#64;gmail&#46;com<br>広福診断 2026.12.27</p>
+    <section class="sv" id="sv" aria-labelledby="sv-h" hidden></section>
+    <div class="end-n"><p class="ws">チームワークショップのご相談も承っております。</p><p>ご相談・ご意見：<a id="end-m">kuniakimat1&#64;gmail&#46;com</a><br>広福診断 2026.12.27</p></div>
     <div class="foot"><button class="btn-s" id="btn-restart" onclick="restart();window.scrollTo(0,0)">← トップへ戻る</button></div>
   </div>
 </div>
@@ -1624,6 +1625,25 @@ function buildNextHappiness(keep){
 }
 /* シェア用リンク（?s=）に入っている点数と同じか。本人が自分のリンクをひらいたときに、もう一度送ったり記録したりしない */
 function fromLink(){var q=getURLParam('s');if(!q)return false;var a=[];for(var i=0;i<25;i++)a.push(scores[i/5|0][i%5]);return q===a.join(',');}
+/* 診断後アンケート（2026-12-27）。感想と同じ受け取り口（shared/pulse.js）へ、名前も25マスの点も付けずに送る。
+   本文の形：［診断後1］q=5,4,x,3,5 総合7 尾根｜自由記述（x＝無回答。並びは SVQ の順） */
+var SVQ=['自分の幸福の感じ方を、よく表している','これまで気づかなかった自分の一面を発見した','結果を誰かに見せたいと思った','大切な人の結果も知りたいと思った','新しい幸福を試してみたいと思った'];
+function svDraw(){
+  var b=document.getElementById('sv'),a=[0,0,0,0,0],sg=[].concat.apply([],scores).join('');
+  try{var m=document.getElementById('end-m');if(!m.href)m.href='mailto:'+m.textContent.trim();}catch(e){}
+  b.hidden=isViewingOther||_demo;if(b.hidden)return;
+  function thanks(){b.innerHTML='<p class="sv-ok" role="status">アンケートへのご協力、ありがとうございました。</p>';}
+  try{if(localStorage.getItem('hf-sv')===sg){thanks();return;}}catch(e){}
+  b.innerHTML='<h2 id="sv-h">結果を見て、どう感じましたか</h2><p class="sv-n">診断の改良に使います。名前は付けずに届きます。</p>'+SVQ.map(function(q,i){return '<fieldset><legend>'+q+'</legend><div class="sv-r" data-q="'+i+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-pulse="アンケート" aria-pressed="false" aria-label="'+n+(n===1?' そう思わない':n===5?' とてもそう思う':'')+'">'+n+'</button>';}).join('')+'</div><div class="sv-e" aria-hidden="true"><span>そう思わない</span><span>とてもそう思う</span></div></fieldset>';}).join('')+'<label for="sv-t">ひとこと（なくてもかまいません）</label><textarea id="sv-t" maxlength="1000"></textarea><button type="button" class="btn sv-go" id="sv-go" disabled>送る</button>';
+  var go=document.getElementById('sv-go'),t=document.getElementById('sv-t');
+  function ok(){go.disabled=!(a.some(Boolean)||t.value.trim());}
+  [].forEach.call(b.querySelectorAll('.sv-r'),function(r){r.onclick=function(e){var x=e.target.closest('button');if(!x)return;var q=+r.dataset.q,n=+x.textContent;a[q]=a[q]===n?0:n;[].forEach.call(r.children,function(y){y.setAttribute('aria-pressed',+y.textContent===a[q]);});ok();};});
+  t.oninput=ok;
+  go.onclick=function(){if(go.disabled)return;
+    if(typeof window.pulseFeedback!=='function'){go.textContent='送れませんでした。もう一度押してください';return;}
+    window.pulseFeedback(a[0],'［診断後1］q='+a.map(function(v){return v||'x';}).join(',')+' 総合'+_rel().S.no+' '+TR.nm(TR.of([].concat.apply([],scores)))+'｜'+t.value.trim());
+    try{localStorage.setItem('hf-sv',sg);}catch(e){}thanks();};
+}
 function sendResults(typeNum){
   if(_demo||_restored||fromLink())return; /* 見本と、端末から開き直した結果は送らない */
   try{
@@ -1742,7 +1762,7 @@ function showResults(){
     sendResults(typeNum);
   }
   document.querySelector('#kp p').hidden=isViewingOther;
-  HFRoom.draw();
+  HFRoom.draw();svDraw();
   try{var uj=document.getElementById('dyn-join');uj.hidden=isViewingOther||_demo;document.getElementById('tab-share').hidden=isViewingOther;document.getElementById('tabs').style.top=isViewingOther?'44px':'';hfTab(0);var us=[];for(var uk=0;uk<5;uk++)for(var ui=0;ui<5;ui++)us.push(scores[uk][ui]);document.getElementById('dyn-ok').checked=localStorage.getItem('hm_wall_sig')===us.join('-');}catch(e){}
 }
 

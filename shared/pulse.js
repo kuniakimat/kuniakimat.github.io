@@ -62,6 +62,8 @@
   function scPct(){var h=document.documentElement,H=Math.max(h.scrollHeight,document.body?document.body.scrollHeight:0)-innerHeight;return H<=40?0:Math.min(100,Math.round((window.scrollY||h.scrollTop)/H*100))}
   function markDone(){if(done)return;done=!0;tick();send({t:'done',dur:Math.round(vis/1000),sc:maxSc})}
   window.pulseDone=markDone;
+  /* ページ独自のアンケートから送る口。t:'fb'（r=評価 0〜5、c=本文）だけを受けつける */
+  window.pulseFeedback=function(r,c){send({t:'fb',r:r,c:String(c).slice(0,2000)})};
   var marks={25:0,50:0,75:0,100:0};
   function onScroll(){
     var v=scPct();if(v>maxSc)maxSc=v;
