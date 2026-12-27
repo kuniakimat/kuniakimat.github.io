@@ -2136,7 +2136,7 @@ var HFPair=(function(){
     h+='<div class="pr-end">';
     if(fromRes){var o=same(r.b,me())?r.a:r.b;
       h+='<button type="button" class="pr-main" id="pr-back">'+san(o,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st" role="status">このリンクを持つ人は、二人の地図と名前、それぞれの結果、このレポートを見られます。</p>'+viewA(o,'相手')+'<button type="button" class="pr-go" id="pr-more">ほかの人とも、地図をくらべる</button><button type="button" class="pr-go" id="pr-res">自分の地図にもどる</button>';
-    }else h+='<button type="button" class="pr-main" id="pr-own">自分の地図をひらく</button><p class="pr-s">診断は約5分。前に答えた端末なら、前回の結果から開けます。</p>'+viewA(a,'Aさん')+viewA(b,'Bさん');
+    }else h+='<button type="button" class="pr-main" id="pr-back">このレポートを、相手に送る</button><p class="pr-s" id="pr-st" role="status">このリンクを持つ人は、二人の地図と名前、それぞれの結果、このレポートを見られます。</p><button type="button" class="pr-go" id="pr-own">自分の地図をひらく</button><p class="pr-s">診断は約5分。前に答えた端末なら、前回の結果から開けます。</p>'+viewA(a,'Aさん')+viewA(b,'Bさん');
     h+='</div>';
     return h}
   function open(r,res){cur=r;fromRes=!!res;if(res&&reps().some(function(q){return same(q.a,r.a)&&same(q.b,r.b)}))keep(r,true);var w=$('pair-body');w.innerHTML=report(r);showScreen('pg-pair');paint(w);
