@@ -650,7 +650,8 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 /* 二人のアート */
 .pr-duo{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:1;margin:18px auto 0;cursor:pointer}.pr-duon{text-align:center;margin:0 0 6px!important}.pr-duon i{font-style:normal;margin:0 .6em;color:#a9a9b0}.pr-duol{text-align:center;margin:26px 0 0!important}.pr-duol .pr-lnk{margin-left:.8em;padding:6px 0}
 .pr-duot{text-align:center;margin:6px 0 0!important;color:#a9a9b0!important}.pr-duot .pr-lnk{margin-left:1em;padding:6px 0}
-.pr-k .h>canvas.pr-gi{flex:none;width:56px;height:56px;border-radius:6px;background:#0d0d0d}
+/* 一字ずつの札：黒地に、アートと同じ光り方の筆文字 */
+.pr-k{background:#0a0a0b!important;border:1px solid #2c2c31}.pr-k .h{gap:16px!important;margin-bottom:12px!important}.pr-k .h>canvas.pr-gi{flex:none;width:84px;height:84px}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -2092,8 +2093,11 @@ var HFPair=(function(){
         g.globalAlpha=1;if(!RM||!ok)requestAnimationFrame(frame)}
       requestAnimationFrame(frame)}
     function icons(root){load();var cs=root.querySelectorAll('canvas.pr-gi'),tries=0;(function go(){if(!ok){if(tries++<200)setTimeout(go,50);return}
-      [].forEach.call(cs,function(c){var n=+c.dataset.n,m=c.dataset.m,S=c.width=c.height=168,q=c.getContext('2d'),dr=function(im,al){q.globalAlpha=al;var e=S*.86*(im.f||1);q.drawImage(im,S/2-e/2,S/2-e/2,e,e)};q.clearRect(0,0,S,S);
-        if(m==='full')dr(SPL[n],1);else if(m==='dim')dr(SP[n],.4);else{var b=m==='L'?0:1;dr(HL[n][1-b],.3);dr(HLL[n][b],1)}})})()}
+      [].forEach.call(cs,function(c){var n=+c.dataset.n,a=+c.dataset.a,b=+c.dataset.b,S=c.width=c.height=216,q=c.getContext('2d'),dr=function(im,al){if(al<.004)return;q.globalAlpha=Math.min(1,al);var e=S*.8*(im.f||1);q.drawImage(im,S/2-e/2,S/2-e/2,e,e)};q.clearRect(0,0,S,S);q.globalCompositeOperation='lighter';
+        /* 二人とも強い＝全体が輝く。片方だけ強い＝その人の側の半分が光り、反対の半分はもう一人の明るさ。どちらも静か＝二人の明るさの平均 */
+        if(a>=4&&b>=4){var gr=q.createRadialGradient(S/2,S/2,0,S/2,S/2,S*.5);gr.addColorStop(0,'rgba('+COL[n/5|0]+',.16)');gr.addColorStop(1,'rgba('+COL[n/5|0]+',0)');q.globalAlpha=1;q.fillStyle=gr;q.fillRect(0,0,S,S);dr(SPL[n],1)}
+        else if((a>=4)!==(b>=4)){var bs=a>=4?0:1;dr(HL[n][1-bs],LT[(bs?a:b)-1]*.85);dr(HLL[n][bs],1)}
+        else dr(SP[n],(LT[a-1]+LT[b-1])/2)})})()}
     return {play:play,icons:icons,again:function(cv){if(cv&&cv.onclick)cv.onclick()},style:function(v){if(v)style=v;return style}}
   })();
   /* 二人の重なりと違い。点数や％で良し悪しを付けない */
@@ -2110,17 +2114,17 @@ var HFPair=(function(){
     return {both:both,ga:ga,gb:gb,lo:lo,n:PRD.N[(hk>=0?1:0)+''+(hj>=0?1:0)],k:tx(PRD.K,hk,a.rk,b.rk),j:tx(PRD.J,hj,a.rj,b.rj),A:A,B:B}}
   /* アートの中に出す名前（calc と同じ決まり） */
   function dname(p,r,side){if(p.n)return p.n+'さん';var mm=fromRes?me():null;return mm?(same(p,mm)?'あなた':'あの人'):(side?'Bさん':'Aさん')}
-  function card(i,sub,m){return '<div class="pr-k"><div class="h"><canvas class="pr-gi" data-n="'+i+'" data-m="'+(m||'full')+'" role="img" aria-label="'+CH[i]+'"></canvas><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
+  function card(i,sub,pa,pb){return '<div class="pr-k"><div class="h"><canvas class="pr-gi" data-n="'+i+'" data-a="'+pa.s[i]+'" data-b="'+pb.s[i]+'" role="img" aria-label="'+CH[i]+'"></canvas><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
 
   function report(r){
     var a=full(r.a),b=full(r.b),mm=fromRes?me():null,c=calc(a,b,mm&&same(a,mm)?'あなた':(mm?'あの人':''),mm&&same(b,mm)?'あなた':(mm?'あの人':'')),A=c.A,B=c.B,top=c.both.slice(0,3),ga=c.ga[0],gb=c.gb[0],lo=c.lo[0],h='';
     h+='<p class="pr-s">'+A+'と'+B+'の、幸福相性レポート</p><h1>「'+c.n[0]+'」</h1><p>'+c.n[1]+'</p>';
     h+='<canvas class="pr-duo" id="pr-duo" role="img" aria-label="二人の地図が近づいて重なり、一枚になる"></canvas>';
     h+='<p class="pr-s pr-duon">'+A+'「'+a.S+'」<i>×</i>'+B+'「'+b.S+'」</p><p class="pr-s pr-duol">輝く字は、二人とも強く感じている幸福。鼓動を打つ字は、片方が強く感じている幸福で、左側は'+A+'、右側は'+B+'です。<button type="button" class="pr-lnk" id="pr-again">もう一度</button></p><p class="pr-s pr-duot">試し中の見せ方：<button type="button" class="pr-lnk" data-ds="beat">寄って鼓動</button><button type="button" class="pr-lnk" data-ds="half">片側が光る</button></p>';
-    if(top.length)h+='<h2>一緒に味わえる幸福</h2><p class="pr-s">二人とも、よく知っている喜びです。</p>'+top.map(function(i,n){return card(i,['いちばん重なる','二つめ','三つめ'][n])}).join('');
-    if(ga!=null||gb!=null)h+='<h2>教え合える幸福</h2><p class="pr-s">片方がよく知っていて、もう片方にはこれからの喜びです。</p>'+(ga!=null?card(ga,A+'が案内する','L'):'')+(gb!=null?card(gb,B+'が案内する','R'):'');
+    if(top.length)h+='<h2>一緒に味わえる幸福</h2><p class="pr-s">二人とも、よく知っている喜びです。</p>'+top.map(function(i,n){return card(i,['いちばん重なる','二つめ','三つめ'][n],a,b)}).join('');
+    if(ga!=null||gb!=null)h+='<h2>教え合える幸福</h2><p class="pr-s">片方がよく知っていて、もう片方にはこれからの喜びです。</p>'+(ga!=null?card(ga,A+'が案内する',a,b):'')+(gb!=null?card(gb,B+'が案内する',a,b):'');
     h+='<h2>大切にするもの</h2><p class="pr-s">関係タイプから</p><p>'+c.k+'</p><h2>満たされる時間</h2><p class="pr-s">時間タイプから</p><p>'+c.j+'</p>';
-    if(lo!=null)h+='<h2>二人ではじめる、新しい幸福</h2><p class="pr-s">どちらの地図でも、まだ静かなところです。</p>'+card(lo,'二人の、これから','dim');
+    if(lo!=null)h+='<h2>二人ではじめる、新しい幸福</h2><p class="pr-s">どちらの地図でも、まだ静かなところです。</p>'+card(lo,'二人の、これから',a,b);
     h+='<h2>今日、聞いてみる</h2><ul class="pr-tk">'+(ga!=null?'<li><small>'+B+'から、'+A+'へ</small>'+PRD.R[ga]+'</li>':'')+(gb!=null?'<li><small>'+A+'から、'+B+'へ</small>'+PRD.R[gb]+'</li>':'')+(top.length?'<li><small>二人で</small>'+PRD.R[top[0]]+'</li>':'')+'</ul>';
     /* 結びの操作 */
     h+='<div class="pr-end">';
