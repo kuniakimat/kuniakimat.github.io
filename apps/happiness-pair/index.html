@@ -2074,11 +2074,11 @@ var HFPair=(function(){
     if(prev)h+='<button type="button" class="snd-main hot" id="pr-prev" style="margin-top:16px">前回の結果で、相性レポートを見る</button>';
     h+='<details class="pr-ex"><summary>前に答えたことがある方へ</summary><p>前に答えたブラウザ（SafariやChromeなど）でこのページを開くと、前回の結果から進めます。</p><button type="button" class="pr-go" id="pr-cp" style="margin-top:8px">このページのリンクをコピー</button><p style="margin-top:18px">自分用リンクをお持ちなら、貼りつけると、答え直さずに進めます。</p><div class="pr-name" style="margin-top:8px"><input type="url" id="pr-own-in" placeholder="自分用リンクを貼る" aria-label="自分用リンク"><button type="button" class="pr-go" id="pr-own-go" style="width:auto;margin:0;padding:0 20px">進む</button></div><p id="pr-ex-st" role="status"></p></details>';
     box.insertAdjacentHTML('beforeend',h);
-    if(prev)$('pr-prev').onclick=function(){prev.click()};
+    if(prev)$('pr-prev').onclick=function(){direct(1);prev.click()};
     $('pr-cp').onclick=function(){copy(location.href,function(){$('pr-ex-st').textContent='リンクをコピーしました。前に答えたブラウザに貼って開いてください。'})};
     $('pr-own-go').onclick=function(){var t=($('pr-own-in').value||'').trim(),q=t.indexOf('?')>=0?t.slice(t.indexOf('?')+1).split('#')[0]:'',u;try{u=new URLSearchParams(q)}catch(e){u=null}
       var s=u&&(u.get('s')||'');if(!s||!/^[1-5](,[1-5]){24}$/.test(s)){$('pr-ex-st').textContent='自分用リンクとして読めませんでした。結果の「保存・共有」で残したリンクを貼ってください。';return}
-      u.set('mine','1');location.href=location.pathname+'?'+u.toString().replace(/%2C/gi,',')};
+      u.set('mine','1');direct(1);location.href=location.pathname+'?'+u.toString().replace(/%2C/gi,',')};
     paint(box)}
   /* 結果画面：届いた地図があれば二人のレポートをつくり、この端末に残す。自分が入っているレポートを並べる */
   function onResult(){var top=$('pair-top'),inv=$('pr-inv');if(!top||!$('pg-res').classList.contains('on'))return;
@@ -2092,8 +2092,11 @@ var HFPair=(function(){
       var n=$('pr-n');n.value=userName||'';n.oninput=function(){userName=n.value.trim()};
       [].forEach.call(inv.querySelectorAll('[data-a]'),function(b){b.onclick=function(){var u=inviteURL(),a=b.dataset.a;if(a==='qr')qr(u);else if(a==='send'&&navigator.share)navigator.share({title:'幸福マップをくらべる',text:'幸福マップをくらべませんか。5分の診断に答えると、二人の相性レポートができます。',url:u}).catch(function(){});else copy(u,function(){$('pr-is').textContent='リンクをコピーしました。メッセージに貼って送れます。'})}});
       setTimeout(function(){paint(inv)},0)}
+    if(direct()&&p&&!same(p,m)){open({a:p,b:m},true)}
     /* タブが開いたときに地図を描き直す（隠れているあいだは幅が測れない） */
     var ts=$('tab-share');if(ts&&!ts._pr){ts._pr=1;ts.addEventListener('click',function(){setTimeout(function(){paint($('pr-inv'))},30)})}}
+  /* 前の結果を使って来た人は、結果画面を経ずにレポートを開く */
+  function direct(v){try{if(v)sessionStorage.setItem('pr-direct','1');else{var d=sessionStorage.getItem('pr-direct');sessionStorage.removeItem('pr-direct');return !!d}}catch(e){}return false}
   /* 回答の記録に付ける印：誘った人の番号の末尾9字と、何人目の輪か */
   function tag(){var p=pair();return p&&p.u?' pr'+p.u+'.'+((+p.g||0)+1):''}
   function boot(){
