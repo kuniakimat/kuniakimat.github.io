@@ -642,6 +642,7 @@ a{color:inherit!important}
 .snd-main{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 18px;border:1px solid #8a8c95;border-radius:8px;background:none;color:#f3f0e6;font:inherit;font-size:16px;font-weight:500;text-align:left;cursor:pointer}.snd-main small{font-size:12px;font-weight:400;color:#bdbdbd}.snd-main.hot{background:#f3f0e6;border-color:#f3f0e6;color:#111}.snd-main.hot small{color:#444}
 .snd-sub{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:6px 0 0;font-size:13px;color:#a9a9b0}.snd-sub button{min-height:44px;padding:0;border:0;background:none;color:#d6d3c9;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.snd-sub button[hidden]{display:none}.snd [role=status]{font-size:13px;line-height:1.7;color:#c6c6ca;margin:4px 0 0;min-height:0}.snd [role=status]:empty{display:none}
 .pr-ex{margin-top:14px;font-size:13px;color:#c6c6ca}.pr-ex summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#d6d3c9;text-decoration:underline;text-underline-offset:4px;list-style:none}.pr-ex summary::-webkit-details-marker{display:none}.pr-ex [role=status]:empty{display:none}
+.pr-who{font-size:15px!important;line-height:1.7!important;color:#efeff1!important;margin:4px 0 10px!important}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -735,7 +736,7 @@ a{color:inherit!important}
     </div>
     <section class="ch" id="ch-share" role="tabpanel" aria-labelledby="tab-share">
       <div class="snd"><span class="snd-to">自分に</span><h2>あとで、もう一度見る</h2><p class="snd-w">届くもの：いまの結果がそのまま開く、自分用のリンク</p><button type="button" class="snd-main" onclick="sendSelf()">自分に送る<small id="self-note">LINEやメールを選ぶ</small></button><div class="snd-sub"><button type="button" id="own-copy" onclick="_copy(buildOwnURL(),'own-copy')">コピーする</button><button type="button" onclick="readyBookmark()">ブックマークする</button><button type="button" onclick="keepMap(this)">マップを画像で保存</button></div><p id="bm-note" role="status"></p></div>
-      <div class="snd"><span class="snd-to">あの人に</span><h2 id="pr-h">あの人のマップと、くらべる</h2><p class="snd-w">届くもの：あなたのマップと名前。あの人が診断に答えると、二人の「幸福相性レポート」ができます</p><div id="pr-inv"></div></div>
+      <div class="snd"><span class="snd-to">あの人に</span><h2 id="pr-h">あの人のマップと、くらべる</h2><p class="pr-who">同僚、家族、友達、パートナーと。</p><p class="snd-w">届くもの：あなたのマップと名前。あの人が診断に答えると、二人の「幸福相性レポート」ができます</p><div id="pr-inv"></div></div>
       <div class="snd"><span class="snd-to">だれにでも</span><h2>診断だけを、すすめる</h2><p class="snd-w">届くもの：診断のはじまりの画面。あなたの結果は届きません</p><button type="button" class="snd-main" onclick="_copy(buildInviteURL(),'inv-copy')"><span id="inv-copy">リンクをコピー</span><small>メッセージに貼る</small></button><div class="snd-sub"><button type="button" onclick="showShareQR('invite')">QRを見せる</button></div></div>
       <div class="ask" id="ask"></div>
       <div hidden><div id="share-section" style="display:none">
@@ -2068,7 +2069,7 @@ var HFPair=(function(){
   function pair(){return pairs()[0]||null}
   function addPair(p){var l=pairs().filter(function(q){return !(same(q,p)&&q.n===p.n)});l.unshift(p);put('hf-pairs',l.slice(0,10));try{localStorage.removeItem('hf-pair')}catch(e){}}
   function landing(){var p=pair(),box=$('hf-pair');if(!box)return;if(!p||isViewingOther){box.parentNode.hidden=true;return}
-    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div>';
+    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><p class="pr-who">同僚、家族、友達、パートナーと、マップをくらべられます。</p><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div>';
     var prev=document.querySelector('#hf-back .btn-s'),h=prev?'<p>前に答えた結果が、この端末に残っています。答え直さずに、二人の「幸福相性レポート」を見られます。</p>':'<p>診断に答えると、あなたのマップができ、二人の「幸福相性レポート」が見られます。</p>';
     if(prev)h+='<button type="button" class="snd-main hot" id="pr-prev" style="margin-top:16px">前回の結果で、相性レポートを見る</button>';
     h+='<details class="pr-ex"><summary>前に答えたことがある方へ</summary><p>前に答えたブラウザ（SafariやChromeなど）でこのページを開くと、前回の結果から進めます。</p><button type="button" class="pr-go" id="pr-cp" style="margin-top:8px">このページのリンクをコピー</button><p style="margin-top:18px">自分用リンクをお持ちなら、貼りつけると、答え直さずに進めます。</p><div class="pr-name" style="margin-top:8px"><input type="url" id="pr-own-in" placeholder="自分用リンクを貼る" aria-label="自分用リンク"><button type="button" class="pr-go" id="pr-own-go" style="width:auto;margin:0;padding:0 20px">進む</button></div><p id="pr-ex-st" role="status"></p></details>';
