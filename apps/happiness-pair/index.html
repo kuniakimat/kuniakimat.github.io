@@ -647,6 +647,8 @@ a{color:inherit!important}
 a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
 /* 地図ID */
 .pr-idb{margin:26px 0 0;padding-top:22px;border-top:1px solid #3a3c45}.pr-idb[hidden]{display:none}.pr-idb h3{font-size:16px;font-weight:500;color:#f3f0e6;margin:0 0 4px}.pr-idl{display:flex;align-items:baseline;gap:14px;font-size:13px;color:#c6c6ca;margin:22px 0 0}.pr-idl b{font:500 26px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#f3f0e6}.pr-idl span{color:#a9a9b0}#pr-idin{font-size:18px;letter-spacing:.06em}
+/* 二人のアート */
+.pr-duo{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:1;margin:18px auto 0;cursor:pointer}.pr-duon{text-align:center;margin:0 0 6px!important}.pr-duon i{font-style:normal;margin:0 .6em;color:#a9a9b0}.pr-duol{text-align:center;margin:26px 0 0!important}.pr-duol .pr-lnk{margin-left:.8em;padding:6px 0}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -2040,6 +2042,47 @@ var HFPair=(function(){
   function paint(box){[].forEach.call(box.querySelectorAll('canvas[data-s]'),function(c){var s=c.dataset.s.split('').map(Number),m=[0,1,2,3,4].map(function(k){return s.slice(k*5,k*5+5)});try{HFDyn.still(c,m,Math.min(260,Math.max(120,Math.round(c.parentNode.clientWidth||160))))}catch(e){}})}
   function quiz(){var h='';for(var i=0;i<25;i++)h+='<u></u>';return '<div class="pr-q" role="img" aria-label="まだ見えない地図">'+h+'<span aria-hidden="true">？</span></div>'}
 
+
+  /* ── 二人のアート：別々の二枚が近づいて重なり、一枚になる。二人とも強い字は輝き、片方だけが強い字は重なりきらずにふるえる。
+     重なったあと、軸の字（縦：理・共・他・合・自、横：瞬・進・頂・回・久）が出る。押すと、はじめから ── */
+  var DUO=(function(){
+    var POS=[0,2,3,4,1],LT=[.17,.26,.4,.62,1],SP=[],SPL=[],ok=false,started=false,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var sm=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},cl=function(x){return Math.max(0,Math.min(1,x))},lerp=function(a,b,f){return a+(b-a)*f};
+    function lit(src,k,size){var m=Math.round(size*.16),S=size+2*m,o=document.createElement('canvas');o.width=o.height=S;o.f=S/size;var q=o.getContext('2d');
+      q.save();q.shadowColor='rgba('+COL[k]+',.6)';q.shadowBlur=size*.05;q.shadowOffsetX=S*2;q.drawImage(src,m-S*2,m);q.restore();q.drawImage(src,m,m);q.globalCompositeOperation='lighter';
+      var w=document.createElement('canvas');w.width=w.height=size;var wq=w.getContext('2d');wq.drawImage(src,0,0);var im=wq.getImageData(0,0,size,size),d=im.data;
+      for(var i=0;i<d.length;i+=4){var a=Math.max(0,d[i+3]/255*2.2-1.2);d[i]=d[i+1]=d[i+2]=255;d[i+3]=255*Math.pow(a,1.5)*.22}wq.putImageData(im,0,0);q.drawImage(w,m,m);return o}
+    function load(){if(started)return;started=true;var sheet=new Image();sheet.onload=function(){for(var n=0;n<25;n++){var k=n/5|0,jj=n%5,o=document.createElement('canvas');o.width=o.height=240;var q=o.getContext('2d');q.drawImage(sheet,jj*200,(4-POS[k])*200,200,200,10,10,220,220);q.globalCompositeOperation='source-in';q.fillStyle='rgb('+COL[k]+')';q.fillRect(0,0,240,240);SP[n]=o;SPL[n]=lit(o,k,240)}ok=true};sheet.src=window.HFSRC||''}
+    var T_HOLD=2.2,T_MOVE=5,cur=0;
+    function play(cv,A,B,na,nb){load();var id=++cur,g=cv.getContext('2d'),t0=performance.now(),W=0,R=1;
+      function size(){R=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth||320;cv.width=cv.height=Math.round(W*R)}
+      function gl(n,x,y,d,a,L){if(a<.004)return;g.globalAlpha=Math.min(1,a);if(L){var e=d*SPL[n].f;g.drawImage(SPL[n],x-e/2,y-e/2,e,e)}else g.drawImage(SP[n],x-d/2,y-d/2,d,d)}
+      function halo(x,y,rad,a,k){if(a<.01)return;var gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'rgba('+COL[k]+','+a*.55+')');gr.addColorStop(.5,'rgba('+COL[k]+','+a*.16+')');gr.addColorStop(1,'rgba('+COL[k]+',0)');g.globalAlpha=1;g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}
+      function txt(s,x,y,px,a,al){if(a<.01)return;g.globalAlpha=a;g.fillStyle='#d6d3c9';g.font=px+"px 'Shippori Mincho','Hiragino Mincho ProN',serif";g.textAlign=al||'center';g.textBaseline='middle';g.fillText(s,x,y)}
+      cv.onclick=function(){t0=performance.now()};
+      function frame(now){if(id!==cur||!cv.isConnected)return;if(!cv.clientWidth){requestAnimationFrame(frame);return}
+        if(!W||Math.abs(cv.clientWidth-W)>1)size();var t=(now-t0)/1000;if(RM)t=T_HOLD+T_MOVE+6;
+        g.setTransform(R,0,0,R,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#0d0d0d';g.fillRect(0,0,W,W);
+        if(ok){var m=sm((t-T_HOLD)/T_MOVE),tm=t-T_HOLD-T_MOVE;
+          /* 別々のとき：左右に二枚。重なったあと：左と下に軸の字を置くぶん、右上へ寄せる */
+          var s=lerp(W*.46,W*.82,m)/5,cxA=lerp(W*.255,W*.55,m),cxB=lerp(W*.745,W*.55,m),cy=lerp(W*.44,W*.45,m),y0=cy-s*2.5,wgt=lerp(1,.62,m)*(1-.6*Math.pow(Math.sin(Math.PI*m),2));
+          g.globalCompositeOperation='lighter';
+          for(var k=0;k<5;k++)for(var jj=0;jj<5;jj++){var n=k*5+jj,a=A[n],b=B[n],row=4-POS[k],ph=((k*13+jj*29+5)*.6180339)%1,dg=(POS[k]+jj)/8;
+            var y=y0+(row+.5)*s,xa=cxA+(jj-2)*s,xb=cxB+(jj-2)*s,d=s*.84,la=LT[a-1],lb=LT[b-1],gap=Math.abs(a-b),res=a>=4&&b>=4,dif=(a>=4)!==(b>=4),e=sm((tm-dg*1.1)/1.2);
+            if(res){var fl=Math.exp(-Math.pow((tm-dg*1.1-.5)/.55,2)),br=.5+.5*Math.sin(t*.9-dg*2.2);
+              halo((xa+xb)/2,y,s*(.5+.2*fl),e*(.1+.75*fl+.06*br),k);gl(n,xa,y,d*(1+.05*e+.06*fl),la*wgt*(1-e*.5));gl(n,xb,y,d*(1+.05*e+.06*fl),lb*wgt*(1-e*.5));gl(n,(xa+xb)/2,y,d*(1+.05*e+.06*fl),e*(.86+.14*br),true)}
+            else if(dif&&e>0){var amp=Math.max(.4,gap/4),env=Math.pow(.5+.5*Math.sin(t*.8+ph*6.283),3),q=t*38+ph*40,dx=s*.03*amp*env*e*(Math.sin(q)+.5*Math.sin(q*1.7+1)),dy=s*.03*amp*env*e*(Math.cos(q*1.3)+.5*Math.sin(q*2.1)),off=s*.022*amp*e;
+              gl(n,xa-off+dx,y+dy,d,la*lerp(wgt,.8,e));gl(n,xb+off-dx,y-dy,d,lb*lerp(wgt,.8,e))}
+            else{var lv=(la+lb)/2;gl(n,xa,y,d,la*wgt*(1-e));gl(n,xb,y,d,lb*wgt*(1-e));gl(n,(xa+xb)/2,y,d,lv*e,lv>.8)}}
+          g.globalCompositeOperation='source-over';
+          /* 名前（別々のあいだ）と、軸の字（重なったあと） */
+          var an=1-sm(m*3),px=Math.max(12,W*.034);txt(na,W*.255,W*.44+W*.23+px*1.4,px,an);txt(nb,W*.745,W*.44+W*.23+px*1.4,px,an);
+          var ax=sm((tm-1.6)/1.4)*.8,S5=W*.82/5,gx=W*.55-S5*2.5,gy=W*.45-S5*2.5,lp=Math.max(11,W*.03);
+          for(var i=0;i<5;i++){txt('理共他合自'[i],gx-lp*1.1,gy+(i+.5)*S5,lp,ax);txt('瞬進頂回久'[i],gx+(i+.5)*S5,gy+S5*5+lp*1.2,lp,ax)}}
+        g.globalAlpha=1;if(!RM||!ok)requestAnimationFrame(frame)}
+      requestAnimationFrame(frame)}
+    return {play:play,again:function(cv){if(cv&&cv.onclick)cv.onclick()}}
+  })();
   /* 二人の重なりと違い。点数や％で良し悪しを付けない */
   function calc(a,b,la,lb){
     var z=function(q){var m=q.s.reduce(function(x,y){return x+y})/25,d=Math.sqrt(q.s.reduce(function(x,y){return x+(y-m)*(y-m)},0)/25)||1;return q.s.map(function(v){return (v-m)/d})},x=z(a),y=z(b),I=[],i;for(i=0;i<25;i++)I.push(i);
@@ -2052,13 +2095,15 @@ var HFPair=(function(){
     var A=san(a,la||'Aさん'),B=san(b,lb||'Bさん');
     var tx=function(V,h,p,q){if(h>=0)return V[h+''+h];var f=p.a<q.a,t=V[Math.min(p.a,q.a)+''+Math.max(p.a,q.a)];return t.split('{a}').join(f?A:B).split('{b}').join(f?B:A)};
     return {both:both,ga:ga,gb:gb,lo:lo,n:PRD.N[(hk>=0?1:0)+''+(hj>=0?1:0)],k:tx(PRD.K,hk,a.rk,b.rk),j:tx(PRD.J,hj,a.rj,b.rj),A:A,B:B}}
+  /* アートの中に出す名前（calc と同じ決まり） */
+  function dname(p,r,side){if(p.n)return p.n+'さん';var mm=fromRes?me():null;return mm?(same(p,mm)?'あなた':'あの人'):(side?'Bさん':'Aさん')}
   function card(i,sub){return '<div class="pr-k"><div class="h"><b style="background:'+rgb(i/5|0,1)+'">'+CH[i]+'</b><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
 
   function report(r){
     var a=full(r.a),b=full(r.b),mm=fromRes?me():null,c=calc(a,b,mm&&same(a,mm)?'あなた':(mm?'あの人':''),mm&&same(b,mm)?'あなた':(mm?'あの人':'')),A=c.A,B=c.B,top=c.both.slice(0,3),ga=c.ga[0],gb=c.gb[0],lo=c.lo[0],h='';
     h+='<p class="pr-s">'+A+'と'+B+'の、幸福相性レポート</p><h1>「'+c.n[0]+'」</h1><p>'+c.n[1]+'</p>';
-    h+='<div class="pr-two"><figure>'+cv(a)+'<figcaption>'+A+'<small>「'+a.S+'」</small></figcaption></figure><i>×</i><figure>'+cv(b)+'<figcaption>'+B+'<small>「'+b.S+'」</small></figcaption></figure></div>';
-    h+='<h2>二人の地図を重ねる</h2><p class="pr-s">一つのマスの左が'+A+'、右が'+B+'。白い枠は、二人とも強く感じている幸福です。</p><div class="pr-big" role="img" aria-label="重ねた地図">'+cells(function(i,k){var hi=a.s[i]>3&&b.s[i]>3;return '<b class="'+(hi?'hi':'')+'" style="background:linear-gradient(90deg,'+rgb(k,Z(a.s[i]))+' 50%,'+rgb(k,Z(b.s[i]))+' 50%);color:'+(hi?'#111':'#fff')+';'+(hi?'':'text-shadow:0 0 4px #000,0 0 4px #000,0 0 2px #000')+'">'+CH[i]+'</b>'})+'</div>';
+    h+='<canvas class="pr-duo" id="pr-duo" role="img" aria-label="二人の地図が近づいて重なり、一枚になる"></canvas>';
+    h+='<p class="pr-s pr-duon">'+A+'「'+a.S+'」<i>×</i>'+B+'「'+b.S+'」</p><p class="pr-s pr-duol">輝く字は、二人とも強く感じている幸福。ふるえる字は、片方が強く感じている幸福です。<button type="button" class="pr-lnk" id="pr-again">もう一度</button></p>';
     if(top.length)h+='<h2>一緒に味わえる幸福</h2><p class="pr-s">二人とも、よく知っている喜びです。</p>'+top.map(function(i,n){return card(i,['いちばん重なる','二つめ','三つめ'][n])}).join('');
     if(ga!=null||gb!=null)h+='<h2>教え合える幸福</h2><p class="pr-s">片方がよく知っていて、もう片方にはこれからの喜びです。</p>'+(ga!=null?card(ga,A+'が案内する'):'')+(gb!=null?card(gb,B+'が案内する'):'');
     h+='<h2>大切にするもの</h2><p class="pr-s">関係タイプから</p><p>'+c.k+'</p><h2>満たされる時間</h2><p class="pr-s">時間タイプから</p><p>'+c.j+'</p>';
@@ -2072,6 +2117,7 @@ var HFPair=(function(){
     h+='</div>';
     return h}
   function open(r,res){cur=r;fromRes=!!res;var w=$('pair-body');w.innerHTML=report(r);showScreen('pg-pair');paint(w);
+    var dc=$('pr-duo');if(dc){DUO.play(dc,r.a.s,r.b.s,dname(r.a,r,0),dname(r.b,r,1));var ag=$('pr-again');if(ag)ag.onclick=function(){DUO.again(dc);scrollTo(0,Math.max(0,dc.getBoundingClientRect().top+scrollY-70))}}
     var q=function(i,f){var e=$(i);if(e)e.onclick=f};
     q('pr-back',function(){send(repURL(r),'幸福相性レポート','pr-st')});
     q('pr-res',function(){showScreen('pg-res')});
