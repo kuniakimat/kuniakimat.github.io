@@ -73,10 +73,10 @@ app-plurality:
   status: public
 
 app-lab:
-  title: ギャラリー・アトリエ・アーカイブ
+  title: アトリエ・ギャラリー・アーカイブ
   kind: app
   url: /lab/
-  summary: 公開中の案内（ギャラリー）、公開前の制作現場（アトリエ）、以前の版（アーカイブ）
+  summary: 公開前の制作現場（アトリエ）、公開中の案内（ギャラリー）、以前の版（アーカイブ）
   status: preview
 
 app-societalstrategy:
