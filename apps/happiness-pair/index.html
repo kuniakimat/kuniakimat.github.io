@@ -2080,12 +2080,15 @@ var HFPair=(function(){
     /* 同じ人から点の違うマップが届いたら、古いほうとそのレポートを外す */
     l.forEach(function(q){if(p.u&&q.u===p.u&&!same(q,p))put('hf-reps',reps().filter(function(r){return !same(r.a,q)}))});
     l=l.filter(function(q){return !(same(q,p)&&q.n===p.n)&&!(p.u&&q.u===p.u)});l.unshift(p);put('hf-pairs',l.slice(0,10));try{localStorage.removeItem('hf-pair')}catch(e){}}
-  function landing(){var p=pair(),box=$('hf-pair');if(!box)return;if(!p||isViewingOther){box.parentNode.hidden=true;return}
-    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><p class="pr-who">同僚、家族、友達、パートナーと、マップをくらべられます。</p><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div>';
+  function landing(){var done=reps(),p=pairs().filter(function(q){return !done.some(function(r){return same(r.a,q)})})[0]||null,box=$('hf-pair');if(!box)return;if(!p||isViewingOther){box.parentNode.hidden=true;return}
+    box.parentNode.hidden=false;box.innerHTML='<b>'+san(p,'あの人')+'から、幸福マップが届いています</b><p class="pr-who">同僚、家族、友達、パートナーと、マップをくらべてみる機能です。</p><div class="pr-two"><figure>'+cv(p)+'<figcaption>'+san(p,'あの人')+'</figcaption></figure><i>×</i><figure>'+quiz()+'<figcaption>あなた</figcaption></figure></div>';
     var prev=document.querySelector('#hf-back .btn-s'),h=prev?'<p>前に答えた結果が、この端末に残っています。答え直さずに、二人の「幸福相性レポート」を見られます。</p>':'<p>診断に答えると、あなたのマップができ、二人の「幸福相性レポート」が見られます。</p>';
     if(prev)h+='<button type="button" class="snd-main hot" id="pr-prev" style="margin-top:16px">前回の結果で、相性レポートを見る</button>';
     h+='<details class="pr-ex"><summary>前に答えたことがある方へ</summary><p>前に答えたブラウザ（SafariやChromeなど）でこのページを開くと、前回の結果から進めます。</p><button type="button" class="pr-go" id="pr-cp" style="margin-top:8px">このページのリンクをコピー</button><p style="margin-top:18px">自分用リンクをお持ちなら、貼りつけると、答え直さずに進めます。</p><div class="pr-name" style="margin-top:8px"><input type="url" id="pr-own-in" placeholder="自分用リンクを貼る" aria-label="自分用リンク"><button type="button" class="pr-go" id="pr-own-go" style="width:auto;margin:0;padding:0 20px">進む</button></div><p id="pr-ex-st" role="status"></p></details>';
+    h+='<button type="button" class="pr-del" id="pr-ld" style="padding:0;margin-top:4px">この案内を削除</button>';
     box.insertAdjacentHTML('beforeend',h);
+    $('pr-ld').onclick=function(){var b=this;if(!b._a){b._a=1;b.textContent='もう一度押す';setTimeout(function(){b._a=0;b.textContent='この案内を削除'},4000);return}
+      put('hf-pairs',pairs().filter(function(q){return !same(q,p)}));try{localStorage.removeItem('hf-pair')}catch(e){}landing()};
     if(prev)$('pr-prev').onclick=function(){direct(1);prev.click()};
     $('pr-cp').onclick=function(){copy(location.href,function(){$('pr-ex-st').textContent='リンクをコピーしました。前に答えたブラウザに貼って開いてください。'})};
     $('pr-own-go').onclick=function(){var t=($('pr-own-in').value||'').trim(),q=t.indexOf('?')>=0?t.slice(t.indexOf('?')+1).split('#')[0]:'',u;try{u=new URLSearchParams(q)}catch(e){u=null}
