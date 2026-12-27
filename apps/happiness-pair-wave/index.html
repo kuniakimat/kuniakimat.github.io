@@ -2107,7 +2107,13 @@ var HFPair=(function(){
         if(sc>=4){q.globalAlpha=1;q.drawImage(ink(n),x+(w-dg)/2,y+(w-dg)/2,dg,dg)}else{q.globalAlpha=GA[sc-1];q.drawImage(SP[n],x+(w-dg)/2,y+(w-dg)/2,dg,dg)}q.restore()});
       q.restore();if(ring){q.globalAlpha=1;q.strokeStyle='#fff';q.lineWidth=Math.max(1.5,w*.035);rr(q,x-w*.03,y-w*.03,w*1.06,w*1.06,w*.11);q.stroke()}}
     function whenReady(f){load();var tries=0;(function go(){if(!ok){if(tries++<200)setTimeout(go,50);return}f()})()}
-    function icons(root){var cs=root.querySelectorAll('canvas.pr-gi');whenReady(function(){[].forEach.call(cs,function(c){var S=c.width=c.height=144,q=c.getContext('2d');q.clearRect(0,0,S,S);tileAt(q,+c.dataset.n,0,0,S,+c.dataset.a,+c.dataset.b)})})}
+    function icons(root){var cs=root.querySelectorAll('canvas.pr-gi');whenReady(function(){var id=++icur,S=144,NS=14,tmp=document.createElement('canvas'),tq=tmp.getContext('2d'),mk=document.createElement('canvas'),mq=mk.getContext('2d'),L=[],sd=23,t0=0;tmp.width=tmp.height=mk.width=mk.height=S;
+      function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
+      [].forEach.call(cs,function(c){c.width=c.height=S;var n=+c.dataset.n,a=+c.dataset.a,b=+c.dataset.b,q=c.getContext('2d');if(a===b){q.clearRect(0,0,S,S);whole(q,n,0,0,S,a);return}L.push({q:q,a:a,b:b,TA:one(n,a,S),TB:one(n,b,S),P:[rnd(),4.4+rnd()*1.8,rnd()*6.3,rnd()*6.3]})});
+      function draw(u){L.forEach(function(o){var dir=o.a>o.b?1:-1,d=Math.abs(o.a-o.b),P=o.P,sw=.68*swell(u/P[1]+P[0])+.32*swell(u/(P[1]*1.9)+P[0]*2.7),base=.5+dir*(-.03+(.15+.045*d)*sw),soft=.16+.05*sw,h=S/NS;mq.clearRect(0,0,S,S);
+        for(var i=0;i<NS;i++){var yy=(i+.5)/NS,bx=base+.045*Math.sin(yy*2.3+u*.42+P[2])+.026*Math.sin(yy*5.1-u*.3+P[3]),g=mq.createLinearGradient((bx-soft)*S,0,(bx+soft)*S,0);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.5,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');mq.fillStyle=g;var y0=Math.floor(i*h),y1=Math.floor((i+1)*h);mq.fillRect(0,y0,S,(i===NS-1?S:y1)-y0)}
+        tq.globalCompositeOperation='source-over';tq.clearRect(0,0,S,S);tq.drawImage(o.TA,0,0);tq.globalCompositeOperation='destination-in';tq.drawImage(mk,0,0);o.q.clearRect(0,0,S,S);o.q.drawImage(o.TB,0,0);o.q.drawImage(tmp,0,0)})}
+      draw(1.5);if(RM||!L.length)return;(function frame(now){if(id!==icur||!root.isConnected)return;if(!t0)t0=now;if(root.offsetParent!==null)draw((now-t0)/1000+1.5);requestAnimationFrame(frame)})(0)})}
     /* 二人の地図を重ねる：25マスを半分ずつ。左に 理・共・他・合・自、下に 瞬・進・頂・回・久 */
     function grid(c,A,B){whenReady(function(){var W=c.clientWidth||340,R=Math.min(2,window.devicePixelRatio||1);c.width=c.height=Math.round(W*R);var q=c.getContext('2d');q.setTransform(R,0,0,R,0,0);q.clearRect(0,0,W,W);
       var m=W*.09,s=(W-m)/5,w=s*.9;for(var k=0;k<5;k++)for(var jj=0;jj<5;jj++){var n=k*5+jj;tileAt(q,n,m+jj*s+(s-w)/2,(4-POS[k])*s+(s-w)/2,w,A[n],B[n],A[n]>=4&&B[n]>=4)}
@@ -2119,7 +2125,7 @@ var HFPair=(function(){
     function whole(q,n,x,y,w,sc){var C=COL[n/5|0],L=PC[sc-1],dg=w*.84;q.save();rr(q,x,y,w,w,w*.09);q.clip();q.fillStyle='rgb('+C.map(function(v){return Math.round(11+(v-11)*L)})+')';q.fillRect(x,y,w,w);if(sc>=4)q.drawImage(ink(n),x+(w-dg)/2,y+(w-dg)/2,dg,dg);else{q.globalAlpha=GA[sc-1];q.drawImage(SP[n],x+(w-dg)/2,y+(w-dg)/2,dg,dg)}q.restore()}
     function one(n,sc,px){var o=document.createElement('canvas');o.width=o.height=px;whole(o.getContext('2d'),n,0,0,px,sc);return o}
     function swell(p){p=p-Math.floor(p);return p<.42?sm(p/.42):1-sm((p-.42)/.58)}
-    var M_HOLD=1.4,M_MOVE=3,M_ZW=.5,M_ZOOM=3,M_FOG=.7,M_STAY=.1,M_CLEAR=1.5;
+    var icur=0,M_HOLD=1.4,M_MOVE=3,M_ZW=.5,M_ZOOM=3,M_FOG=.7,M_STAY=.1,M_CLEAR=1.5;
     function movie(c,A,B,na,nb){whenReady(function(){var id=++cur,W=c.clientWidth||340,R=Math.min(2,window.devicePixelRatio||1);c.width=c.height=Math.round(W*R);
       var q=c.getContext('2d'),m=W*.09,G=W-m,s=G/5,w=s*.9,px=Math.round(w*R),MA=mapCv(A,Math.round(G*R)),MB=mapCv(B,Math.round(G*R)),TM=M_HOLD+M_MOVE,g0=W*.455,t0=0,on=false,sd=11,n,TA=[],TB=[],PH=[],BL=[],
         tmp=document.createElement('canvas'),tq=tmp.getContext('2d'),mk=document.createElement('canvas'),mq=mk.getContext('2d'),NS=14;tmp.width=tmp.height=mk.width=mk.height=px;
