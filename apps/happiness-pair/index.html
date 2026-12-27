@@ -650,8 +650,6 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 /* 二人のアート */
 .pr-duo{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:1;margin:18px auto 0;cursor:pointer}.pr-duon{text-align:center;margin:0 0 6px!important}.pr-duon i{font-style:normal;margin:0 .6em;color:#a9a9b0}.pr-duol{text-align:center;margin:26px 0 0!important}.pr-duol .pr-lnk{margin-left:.8em;padding:6px 0}
 .pr-duot{text-align:center;margin:6px 0 0!important;color:#a9a9b0!important}.pr-duot .pr-lnk{margin-left:1em;padding:6px 0}
-/* 一字ずつの札：黒地に、アートと同じ光り方の筆文字 */
-.pr-k{background:#0a0a0b!important;border:1px solid #2c2c31}.pr-k .h{gap:16px!important;margin-bottom:12px!important}.pr-k .h>canvas.pr-gi{flex:none;width:84px;height:84px}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -2114,7 +2112,8 @@ var HFPair=(function(){
     return {both:both,ga:ga,gb:gb,lo:lo,n:PRD.N[(hk>=0?1:0)+''+(hj>=0?1:0)],k:tx(PRD.K,hk,a.rk,b.rk),j:tx(PRD.J,hj,a.rj,b.rj),A:A,B:B}}
   /* アートの中に出す名前（calc と同じ決まり） */
   function dname(p,r,side){if(p.n)return p.n+'さん';var mm=fromRes?me():null;return mm?(same(p,mm)?'あなた':'あの人'):(side?'Bさん':'Aさん')}
-  function card(i,sub,pa,pb){return '<div class="pr-k"><div class="h"><canvas class="pr-gi" data-n="'+i+'" data-a="'+pa.s[i]+'" data-b="'+pb.s[i]+'" role="img" aria-label="'+CH[i]+'"></canvas><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
+  /* 札の字：色の四角に一字（昼の版）。左半分が一人め、右半分が二人めの明るさ。片方だけが強い字は、その人の側だけが明るい */
+  function card(i,sub,pa,pb){var k=i/5|0,x=pa.s[i],y=pb.s[i],hi=x>3&&y>3;return '<div class="pr-k"><div class="h"><b style="background:linear-gradient(90deg,'+rgb(k,Z(x))+' 50%,'+rgb(k,Z(y))+' 50%);'+(hi?'':'color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 0 2px #000')+'">'+CH[i]+'</b><div><small>'+sub+'</small><strong>'+PRD.P[i]+'</strong></div></div><p>'+PRD.T[i]+'</p></div>'}
 
   function report(r){
     var a=full(r.a),b=full(r.b),mm=fromRes?me():null,c=calc(a,b,mm&&same(a,mm)?'あなた':(mm?'あの人':''),mm&&same(b,mm)?'あなた':(mm?'あの人':'')),A=c.A,B=c.B,top=c.both.slice(0,3),ga=c.ga[0],gb=c.gb[0],lo=c.lo[0],h='';
