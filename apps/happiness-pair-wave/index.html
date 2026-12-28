@@ -657,7 +657,7 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 /* アート版の札：黒地に、光り方の違う毛筆の字 */
 .pr-kb{background:#0a0a0b;border:1px solid #2c2c31}.pr-kb .h{gap:16px;margin-bottom:12px}.pr-kb .h>canvas.pr-gib{flex:none;width:84px;height:84px}
 .pr-kp{margin:10px 0 18px}
-.pr-sum{margin:22px 0 6px;padding:18px 18px 6px;border:1px solid #2c2c31;border-radius:14px;background:#141416}#pg-pair .pr-sum h2{margin:0 0 10px;font-size:1.02rem;border:0;padding:0}#pg-pair .pr-sum h2::before,#pg-pair .pr-sum h2::after{content:none}.pr-sum p{margin:0 0 10px;line-height:1.85}.pr-sum b{font-weight:700;color:#fff}
+.pr-sum{margin:40px 0 0;padding:18px 18px 6px;border:1px solid #2c2c31;border-radius:14px;background:#141416}#pg-pair .pr-sum h2{margin:0 0 10px;font-size:1.02rem;border:0;padding:0}#pg-pair .pr-sum h2::before,#pg-pair .pr-sum h2::after{content:none}.pr-sum p{margin:0 0 10px;line-height:1.85}.pr-sum b{font-weight:700;color:#fff}
 .pr-sum .pr-sk{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.32rem;line-height:1.5;color:#f3f0e6;margin:0 0 8px}.pr-sum .pr-ct{margin-top:14px;letter-spacing:.02em}
 </style>
 <style id="share-css">
@@ -2205,6 +2205,9 @@ var HFPair=(function(){
     h+='<p class="pr-s">'+A+'と'+B+'の、幸福相性レポート</p><h1>「'+c.n[0]+'」</h1><p>'+c.n[1]+'</p>';
     h+='<div class="pr-two"><figure>'+cv(a)+'<figcaption>'+A+'<small>「'+a.S+'」</small></figcaption></figure><i>×</i><figure>'+cv(b)+'<figcaption>'+B+'<small>「'+b.S+'」</small></figcaption></figure></div>';
 
+    h+='<h2>二人の地図を重ねる</h2><p class="pr-s">一つのマスの左が'+A+'、右が'+B+'です。</p><canvas class="pr-ov" id="pr-ov" role="img" aria-label="二人の地図が重なっていく絵"></canvas><p class="pr-s" style="text-align:center"><a href="#" id="pr-re">もう一度</a></p>';
+    last={A:A.replace(/&amp;/g,'&'),B:B.replace(/&amp;/g,'&'),n:c.n[0]};h+='<div class="kp pr-kp"><button type="button" id="pr-shot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>重ねた地図を画像で残す</button></div>';
+    if(fromRes)h+='<button type="button" class="pr-main pr-back2" id="pr-back2">'+san(same(r.b,me())?r.a:r.b,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';else h+='<button type="button" class="pr-main pr-back2" id="pr-back2">このレポートを、相手に送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';
     /* 所感（総論）：二人の組み合わせの印象を、まず一言と数行で。具体のマスはこのあとの節で語る */
     var nb=c.both.length,na=c.ga.length,ng=c.gb.length,nl=c.lo.length,df=na+ng,gX=na>=5&&ng<=2?[A,B]:ng>=5&&na<=2?[B,A]:null,sk;
     if(df<=3&&nb>=6)sk=['ほとんど一心同体。','強く感じる幸福が、ほぼぴったり重なっています。ここまで近い相手は、とても貴重です。言葉を選ばなくても伝わる心地よさを、存分に味わえる二人です。'];
@@ -2215,9 +2218,6 @@ var HFPair=(function(){
     else if(nb<=3)sk=['隣で、別の星を見ている二人。','強く感じる幸福が、きれいに分かれています。相手の話は、いつも知らない国の旅行記のよう。聞くほどに、世界が広くなります。'];
     else sk=['似ていて、違う。ちょうどいい二人。','重なる幸福で盛り上がり、違う幸福で驚き合える。近さと新鮮さの両方がある組み合わせです。'];
     h+='<div class="pr-sum"><h2>所感</h2><p class="pr-sk">'+sk[0]+'</p><p>'+sk[1]+'</p><p class="pr-s pr-ct">重なる <b>'+nb+'</b> ・ 教え合える <b>'+df+'</b> ・ これから <b>'+nl+'</b></p></div>';
-    h+='<h2>二人の地図を重ねる</h2><p class="pr-s">一つのマスの左が'+A+'、右が'+B+'です。</p><canvas class="pr-ov" id="pr-ov" role="img" aria-label="二人の地図が重なっていく絵"></canvas><p class="pr-s" style="text-align:center"><a href="#" id="pr-re">もう一度</a></p>';
-    last={A:A.replace(/&amp;/g,'&'),B:B.replace(/&amp;/g,'&'),n:c.n[0]};h+='<div class="kp pr-kp"><button type="button" id="pr-shot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>重ねた地図を画像で残す</button></div>';
-    if(fromRes)h+='<button type="button" class="pr-main pr-back2" id="pr-back2">'+san(same(r.b,me())?r.a:r.b,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';else h+='<button type="button" class="pr-main pr-back2" id="pr-back2">このレポートを、相手に送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';
     if(top.length)h+='<h2>一緒に味わえる幸福</h2><p class="pr-s">二人とも、よく知っている喜びです。</p>'+top.map(function(i,n){return card(i,['いちばん重なる','二つめ','三つめ'][n],a,b)}).join('');
     if(ga!=null||gb!=null)h+='<h2>教え合える幸福</h2><p class="pr-s">片方がよく知っていて、もう片方にはこれからの喜びです。</p>'+(ga!=null?card(ga,A+'が案内する',a,b):'')+(gb!=null?card(gb,B+'が案内する',a,b):'');
     h+='<h2>大切にするもの</h2><p class="pr-s">関係タイプから</p><p>'+c.k+'</p><h2>満たされる時間</h2><p class="pr-s">時間タイプから</p><p>'+c.j+'</p>';
