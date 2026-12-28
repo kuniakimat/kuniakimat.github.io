@@ -658,6 +658,7 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 .pr-kb{background:#0a0a0b;border:1px solid #2c2c31}.pr-kb .h{gap:16px;margin-bottom:12px}.pr-kb .h>canvas.pr-gib{flex:none;width:84px;height:84px}
 .pr-kp{margin:10px 0 18px}
 .pr-sum{margin:22px 0 6px;padding:18px 18px 6px;border:1px solid #2c2c31;border-radius:14px;background:#141416}#pg-pair .pr-sum h2{margin:0 0 10px;font-size:1.02rem;border:0;padding:0}#pg-pair .pr-sum h2::before,#pg-pair .pr-sum h2::after{content:none}.pr-sum p{margin:0 0 10px;line-height:1.85}.pr-sum b{font-weight:700;color:#fff}
+.pr-sum .pr-sk{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.32rem;line-height:1.5;color:#f3f0e6;margin:0 0 8px}.pr-sum .pr-ct{margin-top:14px;letter-spacing:.02em}
 </style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -2204,12 +2205,16 @@ var HFPair=(function(){
     h+='<p class="pr-s">'+A+'と'+B+'の、幸福相性レポート</p><h1>「'+c.n[0]+'」</h1><p>'+c.n[1]+'</p>';
     h+='<div class="pr-two"><figure>'+cv(a)+'<figcaption>'+A+'<small>「'+a.S+'」</small></figcaption></figure><i>×</i><figure>'+cv(b)+'<figcaption>'+B+'<small>「'+b.S+'」</small></figcaption></figure></div>';
 
-    /* あらまし（総論）：タイプの一文ずつ、重なり・違い・余白の数 */
-    var cnt=function(n){return n<10?n+'つ':n+'個'},f1=function(t){return t.split('。')[0]+'。'},sm_='<div class="pr-sum"><h2>あらまし</h2><p>'+f1(c.k)+f1(c.j)+'</p>';
-    sm_+='<p>25の幸福のうち、二人とも強く感じているのは<b>'+cnt(c.both.length)+'</b>。'+(top.length?'いちばん重なるのは「'+PRD.P[top[0]]+'」です。':'')+'</p>';
-    if(c.ga.length||c.gb.length)sm_+='<p>'+(c.ga.length&&c.gb.length?A+'だけが強く感じているのは<b>'+cnt(c.ga.length)+'</b>、'+B+'だけは<b>'+cnt(c.gb.length)+'</b>。':(c.ga.length?A:B)+'だけが強く感じているのは<b>'+cnt(c.ga.length||c.gb.length)+'</b>。')+'ここが、教え合えるところです。</p>';
-    if(c.lo.length)sm_+='<p>どちらの地図でもまだ静かなのは<b>'+cnt(c.lo.length)+'</b>。一緒に試してみる余地です。</p>';
-    h+=sm_+'<p class="pr-s">このあと、重なるところ、教え合えるところ、これから試せるところの順に見ていきます。</p></div>';
+    /* 所感（総論）：二人の組み合わせの印象を、まず一言と数行で。具体のマスはこのあとの節で語る */
+    var nb=c.both.length,na=c.ga.length,ng=c.gb.length,nl=c.lo.length,df=na+ng,gX=na>=5&&ng<=2?[A,B]:ng>=5&&na<=2?[B,A]:null,sk;
+    if(df<=3&&nb>=6)sk=['ほとんど一心同体。','強く感じる幸福が、ほぼぴったり重なっています。ここまで近い相手は、とても貴重です。言葉を選ばなくても伝わる心地よさを、存分に味わえる二人です。'];
+    else if(nl>=13)sk=['これから灯していく二人。','二人の地図には、まだ静かな場所がたくさんあります。最初の一つを一緒に見つけたら、きっと忘れられない思い出になります。'];
+    else if(nb>=9&&df<=8)sk=['大親友になれそうな二人。','好きなものの話が、次から次へと重なります。そのうえ、相手だけが知っている幸福もちゃんとある。話し出したら時間を忘れる組み合わせです。'];
+    else if(gX)sk=[gX[0]+'が扉を開ける二人。',gX[0]+'は、'+gX[1]+'がまだ知らない幸福をたくさん持っています。会うたびに、'+gX[1]+'の地図に灯りが増えていきそうです。'+gX[1]+'の新鮮な驚きが、'+gX[0]+'の幸福も照らし直します。'];
+    else if(na>=3&&ng>=3)sk=['補い合う二人。','お互いに、相手の持っていない幸福を持っています。'+A+'の得意は'+B+'の発見に、'+B+'の得意は'+A+'の発見に。違いに魅力を感じる組み合わせです。'];
+    else if(nb<=3)sk=['隣で、別の星を見ている二人。','強く感じる幸福が、きれいに分かれています。相手の話は、いつも知らない国の旅行記のよう。聞くほどに、世界が広くなります。'];
+    else sk=['似ていて、違う。ちょうどいい二人。','重なる幸福で盛り上がり、違う幸福で驚き合える。近さと新鮮さの両方がある組み合わせです。'];
+    h+='<div class="pr-sum"><h2>所感</h2><p class="pr-sk">'+sk[0]+'</p><p>'+sk[1]+'</p><p class="pr-s pr-ct">重なる <b>'+nb+'</b> ・ 教え合える <b>'+df+'</b> ・ これから <b>'+nl+'</b></p></div>';
     h+='<h2>二人の地図を重ねる</h2><p class="pr-s">一つのマスの左が'+A+'、右が'+B+'です。</p><canvas class="pr-ov" id="pr-ov" role="img" aria-label="二人の地図が重なっていく絵"></canvas><p class="pr-s" style="text-align:center"><a href="#" id="pr-re">もう一度</a></p>';
     last={A:A.replace(/&amp;/g,'&'),B:B.replace(/&amp;/g,'&'),n:c.n[0]};h+='<div class="kp pr-kp"><button type="button" id="pr-shot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>重ねた地図を画像で残す</button></div>';
     if(fromRes)h+='<button type="button" class="pr-main pr-back2" id="pr-back2">'+san(same(r.b,me())?r.a:r.b,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';else h+='<button type="button" class="pr-main pr-back2" id="pr-back2">このレポートを、相手に送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';
