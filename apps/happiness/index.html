@@ -1472,11 +1472,16 @@ RN=['自分らしくいる喜び','人と心が通う喜び','人の輪のなか
 RG=['自分の時間','人との関わり','仲間との営み','世界を知ること','夢中になること'],
 RE=['自分の感覚から生まれる','身近な人とのあいだに生まれる','仲間や社会のなかで生まれる','世界の仕組みにふれる','境目がほどけていく'],CE=['その場でふいに訪れる','前へ進むなかで生まれる','何かが一つの高みに届く','くり返すほど味わいが増す','長い時間のなかで続いていく'],
 D=['好きなものを味わう。','できることが増えていく。','決めたことをやり切る。','いつもの楽しみがめぐってくる。','これで十分だと思える。','ふいに心が通う。','誰かが育っていく。','絆が深まる。','日々のやりとりがありがたい。','長く人を想う。','みんなで盛り上がる。','場が良くなっていく。','みんなの努力が実る。','持ち場を果たす。','場が受けつがれていく。','意外なつながりに驚く。','仕組みが見えてくる。','問いが解ける。','筋道どおりにめぐる。','変わらない原理にふれる。','我を忘れる。','新しいものが生まれていく。','高まりに包まれる。','季節とともにめぐる。','世界と根っこでつながる。'],
-RS=['自分の感覚で味わえるものが、いちばん明るい。','人とのあいだに生まれるものが、いちばん明るい。','仲間といる場に生まれるものが、いちばん明るい。','世界の仕組みにふれる時間が、いちばん明るい。','夢中になって溶けこむ時間が、いちばん明るい。'],
-CS=['ふいに訪れる瞬間が、いちばん明るい。','前へ進んでいる時間が、いちばん明るい。','一つの高みに届くときが、いちばん明るい。','くり返していく毎日が、いちばん明るい。','長く続いていくものが、いちばん明るい。'],
+RS=['どれも、自分の感覚だけが知っている喜び。ひとりで味わう時間が、いちばん明るい地図です。','どれも、目の前の一人とのあいだに生まれる喜び。その人がいてくれる時間が、いちばん明るい地図です。','どれも、ひとりでは生まれない喜び。みんなのなかにいる時間が、いちばん明るい地図です。','どれも、世界のほうから意味がひらいてくる喜び。わかる、という時間が、いちばん明るい地図です。','どれも、自分と世界の境目がほどける喜び。入りこんでいる時間が、いちばん明るい地図です。'],
+CS=['相手は違っても、どれも思いがけず向こうからやって来る。予定になかった一瞬が、いちばん明るい地図です。','相手は違っても、どれも昨日とは違う景色が見えてくる喜び。変わっていく途中が、いちばん明るい地図です。','相手は違っても、どれも長くかけてきたものが一つの形になる喜び。着いたときの手応えが、いちばん明るい地図です。','相手は違っても、どれも昨日もあって、今日もあるもの。くり返すほど味わいが増す時間が、いちばん明るい地図です。','相手は違っても、どれも年月がたっても消えないもの。長く続いていくつながりが、いちばん明るい地図です。'],
+F=['体がよろこぶ一瞬があれば、今日はいい日になります。','昨日の自分にはなかったものが、いまここにあります。','誰も見ていなくても、心のなかで「やった」と言えます。','同じことをするたびに、自分に戻っていけます。','そのままで、もう満ちています。','ほんの数秒で、一日の色が変わります。','その人の笑顔が、自分のことよりうれしい。','これまでの時間が、まるごと輝いて見えます。','ありふれた毎日が、贈りものに見えてきます。','会えない時間にも、あたたかさが続いています。','自分のうれしさと、みんなのうれしさが混ざりあいます。','ここにいてよかった、と思える瞬間です。','一人では見られなかった景色が、そこにあります。','自分の手から渡したものが、誰かの一日につながっていきます。','自分より長い物語の、一部になれた気がします。','見なれた世界が、急におもしろくなります。','知らなかったころには、もう戻れない。その感じがうれしい。','ばらばらだったものが、一本の線でつながります。','ぴたりと収まったとき、深く息がつけます。','遠い昔の人と、同じものを見ている気がします。','時計のことも、自分のことも、しばらく忘れています。','つくっているうちに、自分のほうが変わっていきます。','終わったあとも、体のどこかに熱が残ります。','今年の風の匂いに、去年の自分を思い出します。','ひとりでいるのに、ひとりではない気がします。'],
 RB=['自分のこと','人のこと','社会のこと','知ること','夢中になること'],
 KS=[0,4,1,2,3],NU=['','一つ','二つ','三つ','四つ','五つ'];
-var ord=function(a){return a.slice().sort(function(x,y){return KS.indexOf(x/5|0)-KS.indexOf(y/5|0)||x%5-y%5})},list=function(a){return ord(a).map(function(i){return D[i]}).join('')},also=function(a){return ord(a).map(function(i){return V[i]}).join('、')+'喜びも、同じ明るさです。'},rows=function(a){return KS.filter(function(k){return a.some(function(x){return (x/5|0)===k})}).map(function(k){return RB[k]})};
+var ord=function(a){return a.slice().sort(function(x,y){return KS.indexOf(x/5|0)-KS.indexOf(y/5|0)||x%5-y%5})},nat=function(a){return a.slice().sort(function(x,y){return x-y})},
+/* 場面は三つまで。四つ以上あるときは、端と真ん中から取る（残りは地図で見える） */
+pick=function(a){a=nat(a);return a.length<4?a:[a[0],a[a.length>>1],a[a.length-1]]},list=function(a){return a.map(function(i){return D[i]}).join('')},
+also=function(a){return a.map(function(i){return V[i]}).join('、')+(a.length>1?'。そんな喜びも、同じ明るさで並んでいます。':'喜びも、同じ明るさで並んでいます。')},
+kin=function(a,W){return [0,1,2,3,4].filter(function(k){return a.some(function(x){return (x/5|0)===k})}).map(function(k){return W[k]})};
 /* いちばん明るいマスが三つ以上そろう行と列を、多い順に二つまで */
 function groups(T,s){var L=[],i,o=[],left=T.slice();
   for(i=0;i<5;i++){L.push({r:1,i:i,c:T.filter(function(x){return (x/5|0)===i})});L.push({r:0,i:i,c:T.filter(function(x){return x%5===i})})}
@@ -1484,23 +1489,23 @@ function groups(T,s){var L=[],i,o=[],left=T.slice();
   while(o.length<2){var b=L.filter(function(g){return g.c.length>2&&o.indexOf(g)<0&&g.c.filter(function(x){return left.indexOf(x)>=0}).length>(o.length?1:2)}).sort(function(a,b){var f=function(g){return g.c.filter(function(x){return left.indexOf(x)>=0}).length};return f(b)-f(a)||b.t-a.t})[0];if(!b)break;o.push(b);left=left.filter(function(x){return b.c.indexOf(x)<0})}
   return {g:o,left:left}}
 /* いちばん明るいマスのほかに、明るさ（4以上）が三つ以上ある行 */
-function rest(T,s,used){var n=s.filter(function(v){return v>=4}).length-T.length;if(n<1)return '';
-  var R=[0,1,2,3,4].filter(function(k){return used.indexOf(k)<0}).map(function(k){return {k:k,n:s.slice(k*5,k*5+5).filter(function(v){return v>=4}).length,t:s.slice(k*5,k*5+5).reduce(function(a,b){return a+b},0)}}).filter(function(x){return x.n>2}).sort(function(a,b){return b.n-a.n||b.t-a.t}).slice(0,2).map(function(x){return RG[x.k]});
-  return R.length?R.join('や、')+'にも、明るさが広がっています。':'そのまわりにも、明るいマスが'+(NU[n]||n+'個')+'あります。'}
+function rest(T,s,used){var c=[0,1,2,3,4].map(function(k){return {k:k,n:s.slice(k*5,k*5+5).filter(function(v,j){return v>=4&&T.indexOf(k*5+j)<0}).length,t:s.slice(k*5,k*5+5).reduce(function(a,b){return a+b},0)}}).filter(function(x){return x.n});if(!c.length)return '';
+  var R=c.filter(function(x){return used.indexOf(x.k)<0});if(!R.length)return 'そのまわりにも、明るさが広がっています。';R=R.sort(function(a,b){return b.n-a.n||b.t-a.t}).slice(0,2).map(function(x){return RG[x.k]});
+  return 'そのつぎに明るいのは、'+R.join('と、')+'です。'}
 function of(s){var m=Math.max.apply(null,s),l=Math.min.apply(null,s),T=[],n=s.filter(function(v){return v>=4}).length,k,j;s.forEach(function(v,i){if(v===m)T.push(i)});T=ord(T);
   if(m===l)return m>=4?{h:'25の幸福が、同じ明るさで並ぶ',p:['ひとりの時間も、夢中になることも、人との関わりも、仲間との営みも、世界を知ることも。今回の地図では、25のどれもが同じ強さで明るくなっています。','いまの自分にとくに響くものを、地図から自由に選んでみるのも楽しみの一つです。']}
     :{h:'25の幸福が、静かに並ぶ',p:['今回の地図は、25のマスが同じ明るさで、おだやかに並んでいます。','地図は、暮らしや季節とともに変わっていきます。気になる字を押すと、その幸福の意味が読めます。']};
-  if(m<4)return {h:'おだやかな明るさの地図',p:['今回の地図は、全体におだやかな明るさです。'+(T.length<5?'そのなかで比較的明るいのは、'+T.map(function(i){return G[i]}).join('、')+'。':'比較的明るいマスが、'+T.length+'個あります。'),'地図は、暮らしや季節とともに変わっていきます。']};
-  if(T.length===1){k=T[0]/5|0;return {h:V[T[0]]+'喜び',p:[C[T[0]]+'その喜びが、今回の地図でいちばん明るくなっています。',rest(T,s,[k])||'ほかのマスは静かで、その一つがくっきりと浮かんでいます。']}}
+  if(m<4)return {h:'おだやかな明るさの地図',p:['今回の地図は、全体におだやかな明るさです。'+(T.length<5?'そのなかで比較的明るいのは、'+T.map(function(i){return V[i]+'喜び'}).join('、')+'。':'そのなかで比較的明るいマスは、'+kin(T,RB).join('や、')+'にあります。'),'地図は、暮らしや季節とともに変わっていきます。']};
+  if(T.length===1)return {h:V[T[0]]+'喜び',p:[C[T[0]]+F[T[0]]+'この喜びが、いちばん明るい地図です。',rest(T,s,[T[0]/5|0])||'ほかのマスは静かで、その一つがくっきりと浮かんでいます。']};
   if(T.length<4){var w=T.length<3?'どちらも':'どれも',sc=T.every(function(x){return x%5===T[0]%5}),sr=T.every(function(x){return (x/5|0)===(T[0]/5|0)});
-    return {h:T.length<3?V[T[0]]+'喜びと、'+V[T[1]]+'喜び':T.map(function(i){return V[i]}).join('、')+'喜び',p:[T.map(function(i){return C[i]}).join('')+(sc?w+'、'+CE[T[0]%5]+'喜びです。':sr?w+'、'+RE[T[0]/5|0]+'喜びです。':'向きの違う'+NU[T.length]+'の喜びが、同じ明るさで並んでいます。'),rest(T,s,sr?[T[0]/5|0]:[])||'ほかのマスは静かで、この'+NU[T.length]+'がくっきりと浮かんでいます。']}}
+    return {h:T.length<3?V[T[0]]+'喜びと、'+V[T[1]]+'喜び':T.map(function(i){return V[i]}).join('、')+'喜び',p:[T.map(function(i){return C[i]}).join('')+(sc?w+'、'+CE[T[0]%5]+'喜びです。':sr?w+'、'+RE[T[0]/5|0]+'喜びです。':kin(T,RB).join('と、')+'。向きの違う喜びが、同じ明るさで並ぶ地図です。'),rest(T,s,kin(T,[0,1,2,3,4]))||'ほかのマスは静かで、この'+NU[T.length]+'がくっきりと浮かんでいます。']}}
   var full=[0,1,2,3,4].filter(function(k){return s.slice(k*5,k*5+5).every(function(v){return v===m})});
-  if(T.length>14){var q=full.length&&full.length<3;return {h:q?KS.filter(function(k){return full.indexOf(k)>=0}).map(function(k){return RN[k]}).join('と、')+'から、地図いっぱいに':'幸福の入口が、地図じゅうにある',p:[q?list(T.filter(function(x){return (x/5|0)===full[0]}))+full.map(function(k){return RG[k]}).join('と、')+'は、五つすべてがいちばん明るい。':'25のうち'+T.length+'のマスが、いちばん明るくなっています。',(q?'ほかの場所と合わせると、25のうち'+T.length+'が同じ明るさです。':'ひとりの時間からも、人との時間からも、何かを知ることからも、喜びに入っていける地図です。')]}}
+  if(T.length>14){if(full.length&&full.length<3){var f=full[0];return {h:full.map(function(k){return RN[k]}).join('と、')+'から、地図いっぱいに',p:[list(pick([0,1,2,3,4].map(function(j){return f*5+j})))+full.map(function(k){return RG[k]}).join('と、')+'は、五つすべてがいちばん明るい。','そこから、25のうち'+T.length+'の喜びが、同じ明るさで広がっています。']}}
+    return {h:'幸福の入口が、地図じゅうにある',p:['ひとりの時間からも、人との時間からも、何かを知ることからも、喜びに入っていける。25のうち'+T.length+'が、いちばん明るい地図です。','今日はどこから入ろうかと、選べることも楽しみの一つです。']}}
   var X=groups(T,s),g=X.g,N=function(a){return a.r?RN[a.i]:CN[a.i]};
-  if(!g.length)return {h:'あちこちに、明るい喜びがある',p:[list(T),rows(T).join('にも、')+'にも。いちばん明るい喜びが、違う場所に散らばっています。']};
-  var p=[list(g[0].c)+(g[0].r?'':[0,1,2,3,4].filter(function(k){return g[0].c.some(function(x){return (x/5|0)===k})}).map(function(k){return RB[k]}).slice(0,3).join('でも、')+'でも、')+(g[0].r?RS:CS)[g[0].i]];
-  if(g[1]){var c2=g[1].c.filter(function(x){return g[0].c.indexOf(x)<0});p.push('もう一つ明るいのは、'+N(g[1])+'。'+list(c2)+(X.left.length&&X.left.length<3?also(X.left):''))}
-  else p.push(X.left.length&&X.left.length<4?also(X.left):X.left.length?'ほかの場所にも、同じ明るさのマスが'+(NU[X.left.length]||X.left.length+'個')+'あります。':rest(T,s,g[0].r?[g[0].i]:[])||'ほかのマスは静かで、そのつながりがくっきりと浮かんでいます。');
+  if(!g.length)return {h:'あちこちに、明るい喜びがある',p:[list(pick(T))+kin(T,RB).join('にも、')+'にも、いちばん明るい喜びがあります。','どれも向きが違います。心の動く場所がいくつもあることが、この地図のおもしろさです。']};
+  var p=[list(pick(g[0].c))+(g[0].r?RS:CS)[g[0].i]],c2=g[1]?g[1].c.filter(function(x){return g[0].c.indexOf(x)<0}):[],ex=nat(c2.concat(c2.length+X.left.length<4?X.left:[]));
+  p.push(ex.length&&ex.length<5?also(ex):X.left.length?also(pick(X.left)):rest(T,s,g[0].r?[g[0].i]:[])||'ほかのマスは静かで、そのつながりがくっきりと浮かんでいます。');
   return {h:g[1]?N(g[0])+'と、'+N(g[1]):N(g[0]),p:p}}
 return {of:of,V:V,G:G,C:C}})();
 function _rin(){var o=RK.of([].concat.apply([],scores).map(Number));return '<div class="ty-top"><span class="ty-c">'+(isViewingOther?'この人':'あなた')+'の幸福の輪郭</span><h3 class="ty-h rk-h">'+o.h+'</h3>'+o.p.map(function(x){return '<p class="ty-p">'+x+'</p>'}).join('')+'</div>'}
