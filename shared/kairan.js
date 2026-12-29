@@ -8,7 +8,7 @@
 (function(){
   if(window.__kairanLoaded)return;window.__kairanLoaded=true;
   var sc=document.currentScript,SET=(sc&&sc.getAttribute('data-set'))||'3charts';
-  var U={c:'https://kuniakimat.com/3charts/',r:'https://r10.to/socialstrategy',l:'https://kuniakimat.com/societalstrategy/',p:'https://kuniakimat.com/'};
+  var U={c:'https://kuniakimat.com/3charts/',r:'https://kuniakimat.com/report/',l:'https://kuniakimat.com/societalstrategy/',p:'https://kuniakimat.com/'};
   function tag(u,k,a){return u.indexOf('https://kuniakimat.com/')===0?u+'?from='+k+(a?'#'+a:''):u}
   var T=window.KAIRAN_TEXT||{
     head:'この問いを、誰かと。',
@@ -22,7 +22,7 @@
       {id:'agenda',k:'k4',label:'議題にする',hint:'勉強会や会合に出す誘い文と、話し合う三つの問い',link:'c',v:[
         {n:'議題',t:'次の集まりで、この3枚のチャートについて話してみませんか。約3分で読めます。\n{c}\n\n話し合う問い\n・成長と幸福は、両立できるのか\n・日本の熱意はなぜ下がり続けたのか\n・仕事観は、どうすれば変えられるのか'}]},
       {id:'intro',k:'k3',label:'レポート・著者を紹介',hint:'深く読みたい人へ。レポートやプロフィールの案内文',link:'r',v:[
-        {n:'レポート',link:'r',t:'日本の成長と幸福の現状から、再興に向けた道筋を考察した社会戦略レポートです。国際比較データで多角的に分析されています。\nレポート（160頁）：{r}\n3分の概要：{c}'},
+        {n:'レポート',link:'r',t:'日本の成長と幸福の現状から、再興に向けた道筋を考察した社会戦略レポートです。国際比較データで多角的に分析されています。\nレポート（163頁）：{r}\n3分の概要：{c}'},
         {n:'著者',link:'p',t:'社会戦略フォーラム発起人の松村有晃氏は、民間で培ったデータ分析を社会課題に適用し、日本の成長と幸福の道筋を考察しています。プロフィールと資料・動画はこちらです。\n{p}'}]}
     ]};
   var START={ '3charts':['one',0], library:['intro',0], profile:['intro',1] }[SET]||['one',0];

@@ -79,6 +79,14 @@ app-lab:
   summary: 公開前の制作現場（アトリエ）、公開中の案内（ギャラリー）、以前の版（アーカイブ）
   status: preview
 
+app-report:
+  title: 社会戦略レポート
+  kind: app
+  genre: レポート
+  url: /report/
+  summary: 世界のベンチマークデータをもとに、日本が好転するシナリオを描いたレポート（全163頁）
+  status: public
+
 app-societalstrategy:
   title: 社会戦略フォーラム ライブラリ
   kind: app
