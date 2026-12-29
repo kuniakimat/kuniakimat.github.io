@@ -138,7 +138,7 @@
     var t=e.target&&e.target.closest&&e.target.closest('[data-kairan]');
     if(t){e.preventDefault();open(t.getAttribute('data-kairan'),t.getAttribute('data-kairan-v'),t.getAttribute('data-kairan-anchor'));return}
     var q=e.target&&e.target.closest&&e.target.closest('.qrs-btn,.qrs-foot button,.qrs-book');
-    if(q){e.preventDefault();e.stopImmediatePropagation();open(START[0],START[1],'')}
+    if(q){e.preventDefault();e.stopImmediatePropagation();open(START[0],START[1],'');if(window.__qrsLib){qr.classList.add('on');qb.setAttribute('aria-expanded','true');drawQr();setTimeout(function(){qr.scrollIntoView({block:'nearest'})},60)}}
   },true);
   function mount(){document.body.appendChild(ov)}
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
