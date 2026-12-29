@@ -2387,6 +2387,12 @@ try{_lbl['inv-copy']='リンクをコピー'}catch(e){}
 window.addEventListener('DOMContentLoaded',function(){try{HFPair.boot()}catch(e){}});
 /* 開いたままのページに、別のリンクが届いたとき */
 window.addEventListener('hashchange',function(){if(/(^#|&)(rep|pr)=/.test(location.hash)){try{if(/(^#|&)pr=/.test(location.hash))showScreen('pg-land');HFPair.boot()}catch(e){}}});
+
+/* 計測（pulse）は、押したボタンの文字やリンク先を記録する。相性まわりは相手の名前が入るので、名前の入らない札を先に付けて、文字とリンク先を送らせない */
+(function(){var SEL='#pg-pair a,#pg-pair button,#pair-top a,#pair-top button,#pair-new a,#pair-new button,#hf-pair-w a,#hf-pair-w button,.snd a,.snd button,#pr-jump,.kpv a,.kpv button';
+function lab(){try{[].forEach.call(document.querySelectorAll(SEL),function(el){if(!el.hasAttribute('data-pulse'))el.setAttribute('data-pulse','pair:'+(el.id||(el.className+'').split(' ')[0]||el.tagName.toLowerCase()))})}catch(e){}}
+function go(){lab();try{new MutationObserver(lab).observe(document.body,{childList:true,subtree:true})}catch(e){}}
+if(document.body)go();else window.addEventListener('DOMContentLoaded',go)})();
 /*END-PAIR-JS*/</script>
 </body>
 </html>
