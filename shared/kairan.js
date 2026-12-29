@@ -1,9 +1,9 @@
 /* kairan.js: 紹介・回覧のモーダル（試作）。読んだ人が、紹介文とリンクを10秒で持ち出せるようにする。
    使い方: <script src="/shared/kairan.js" data-set="3charts|library|profile" defer></script>
-   開く: [data-kairan="one|group|intro"]（任意で data-kairan-v="0|1"、data-kairan-anchor="chart2"）を押す。
+   開く: [data-kairan="one|group|agenda|intro"]（任意で data-kairan-v="0|1"、data-kairan-anchor="chart2"）を押す。
         共通の共有ボタン（qr-share.js の .qrs-btn / .qrs-foot）も、このモーダルを開く。QRとURLコピーは中に残る。
    送信はしない。文面は端末の中で編集し、コピーか端末の共有シートへ渡すだけ。
-   計測: ボタンに data-pulse を付けてあり pulse.js が押下を数える。リンクには ?from=k1|k2|k3 を付ける（誰が誰に送ったかは記録しない）。
+   計測: ボタンに data-pulse を付けてあり pulse.js が押下を数える。リンクには ?from=k1|k2|k3|k4 を付ける（誰が誰に送ったかは記録しない）。
    文面は window.KAIRAN_TEXT で上書きできる。ここにある文面はすべて案（松村さんの了承前）。 */
 (function(){
   if(window.__kairanLoaded)return;window.__kairanLoaded=true;
@@ -14,13 +14,14 @@
     head:'この問いを、誰かと。',
     permit:'公開ページは、自由にご紹介いただけます。',
     modes:[
-      {id:'one',k:'k1',label:'読んでほしい人に送る',link:'c',v:[
+      {id:'one',k:'k1',label:'一人に送る',hint:'読んでほしい人へ。LINEやメールに貼れる一言とリンク',link:'c',v:[
         {n:'ひとこと添えて',t:'日本の成長と幸福について、興味深いデータがまとまっています。3分で読めるので、ぜひ見てみてください。\n{c}'},
         {n:'問題意識を添えて',t:'日本はなぜ、成長でも幸福でも伸び悩んでいるのか。世界のデータから考えた面白い資料です。特に2枚目のチャートが印象的でした。\n{c}'}]},
-      {id:'group',k:'k2',label:'皆で考える',link:'c',v:[
-        {n:'回覧する',t:'日本の成長と幸福を両立させる条件を、国際比較データで考察した資料です。私たちの仕事や社会のあり方を考える材料として、共有させてください。まず3分の概要から。\n{c}'},
-        {n:'議題にする',t:'次回の勉強会で、この3枚のチャートについて意見交換してみませんか。成長と幸福の両立に向けて、私たちには何ができるでしょうか。\n{c}'}]},
-      {id:'intro',k:'k3',label:'レポート・著者を紹介する',link:'r',v:[
+      {id:'group',k:'k2',label:'回覧する',hint:'社内やグループに流す案内文とリンク',link:'c',v:[
+        {n:'回覧',t:'日本の成長と幸福を両立させる条件を、国際比較データで考察した資料です。私たちの仕事や社会のあり方を考える材料として、共有させてください。まず3分の概要から。\n{c}'}]},
+      {id:'agenda',k:'k4',label:'議題にする',hint:'勉強会や会合に出す誘い文と、話し合う三つの問い',link:'c',v:[
+        {n:'議題',t:'次の集まりで、この3枚のチャートについて話してみませんか。約3分で読めます。\n{c}\n\n話し合う問い\n・成長と幸福は、両立できるのか\n・日本の熱意はなぜ下がり続けたのか\n・仕事観は、どうすれば変えられるのか'}]},
+      {id:'intro',k:'k3',label:'レポート・著者を紹介',hint:'深く読みたい人へ。レポートやプロフィールの案内文',link:'r',v:[
         {n:'レポート',link:'r',t:'日本の成長と幸福の現状から、再興に向けた道筋を考察した社会戦略レポートです。国際比較データで多角的に分析されています。\nレポート（160頁）：{r}\n3分の概要：{c}'},
         {n:'著者',link:'p',t:'社会戦略フォーラム発起人の松村有晃氏は、民間で培ったデータ分析を社会課題に適用し、日本の成長と幸福の道筋を考察しています。プロフィールと資料・動画はこちらです。\n{p}'}]}
     ]};
@@ -35,9 +36,11 @@
   +'.kr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}'
   +'.kr-h{margin:0;font:800 21px/1.5 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}'
   +'.kr-x{flex:none;width:40px;height:40px;margin:-8px -8px 0 0;border:0;background:none;color:var(--ks);font-size:24px;line-height:1;cursor:pointer;border-radius:10px}'
-  +'.kr-modes{display:grid;gap:8px;margin:14px 0 0}'
-  +'.kr-modes button{font:inherit;font-weight:700;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--kl);background:var(--kb);color:var(--ki);cursor:pointer}'
-  +'.kr-modes button[aria-pressed=true]{border-color:var(--ka);background:var(--kp);color:var(--ka)}'
+  +'.kr-modes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}'
+  +'.kr-modes button{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:99px;border:1.5px solid var(--kl);background:var(--kb);color:var(--ki);cursor:pointer}'
+  +'.kr-modes button[aria-pressed=true]{border-color:var(--ka);background:var(--ka);color:var(--ko)}'
+  +'.kr-hint{margin:10px 0 0;font-size:13.5px;color:var(--ks)}'
+  +'.kr-vs:empty{margin:6px 0 0}'
   +'.kr-vs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}'
   +'.kr-vs button{font:inherit;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--kl);background:var(--kb);color:var(--ks);cursor:pointer}'
   +'.kr-vs button[aria-pressed=true]{background:var(--ka);border-color:var(--ka);color:var(--ko);font-weight:700}'
@@ -57,7 +60,8 @@
   +'.kr-inline:focus-visible{outline:3px solid var(--accent,#134e3a);outline-offset:3px}'
   +'.kr-fig{margin:12px 0 0!important;text-align:right}'
   +'.kr-block{margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line,#d2d6d9)}.kr-block h2{margin:0 0 14px;padding:0;border:0;font:800 22px/1.5 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}'
-  +'.kr-acts{display:flex;flex-wrap:wrap;gap:10px}'
+  +'.kr-acts{display:grid;gap:10px}.kr-act{display:block;width:100%;text-align:left;font:inherit;line-height:1.5;padding:12px 16px;border-radius:12px;border:1.5px solid var(--accent,#134e3a);background:transparent;color:var(--accent,#134e3a);cursor:pointer}.kr-act b{display:block;font-size:15.5px}.kr-act span{display:block;font-size:13px;color:var(--sub,#3d454a)}.kr-act:focus-visible{outline:3px solid var(--accent,#134e3a);outline-offset:3px}'
+  +'@media (min-width:640px){.kr-acts{grid-template-columns:1fr 1fr}}'
   +'.kr-pdf{margin:12px 0 0!important;font-size:13.5px;line-height:1.8;color:var(--sub,#3d454a)}'
   +'@media print{.kr-inline,.kr-fig,.kr-block{display:none!important}}'
   +'@media print{.kr-ov{display:none!important}}';
@@ -66,7 +70,7 @@
   var ov=document.createElement('div');ov.className='kr-ov'+(forceLight?' kr-light':'');
   ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','kr-h');
   ov.innerHTML='<div class="kr-card"><div class="kr-top"><h2 class="kr-h" id="kr-h"></h2><button type="button" class="kr-x" aria-label="閉じる">×</button></div>'
-    +'<div class="kr-modes" role="group" aria-label="紹介のしかた"></div><div class="kr-vs" role="group" aria-label="文面の種類"></div>'
+    +'<div class="kr-modes" role="group" aria-label="紹介のしかた"></div><p class="kr-hint"></p><div class="kr-vs" role="group" aria-label="文面の種類"></div>'
     +'<label class="kr-lab" for="kr-ta">紹介文（自由に書き換えられます）</label><textarea class="kr-ta" id="kr-ta"></textarea>'
     +'<button type="button" class="kr-main" data-pulse="kairan-copy">紹介文とリンクをコピー</button>'
     +'<div class="kr-sub"><button type="button" class="kr-share" data-pulse="kairan-share">共有する</button><button type="button" class="kr-link" data-pulse="kairan-link">リンクだけコピー</button><button type="button" class="kr-qrb" data-pulse="kairan-qr" aria-expanded="false">QRコード</button></div>'
@@ -83,7 +87,8 @@
     var ms=$('.kr-modes'),vs=$('.kr-vs');ms.innerHTML='';vs.innerHTML='';
     T.modes.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m.label;b.setAttribute('aria-pressed',i===cur.m);b.setAttribute('data-pulse','kairan-mode-'+m.id);
       b.onclick=function(){cur.m=i;cur.v=0;cur.a='';touched=false;paint()};ms.appendChild(b)});
-    mode().v.forEach(function(v,i){var b=document.createElement('button');b.type='button';b.textContent=v.n;b.setAttribute('aria-pressed',i===cur.v);
+    $('.kr-hint').textContent=mode().hint||'';
+    if(mode().v.length>1)mode().v.forEach(function(v,i){var b=document.createElement('button');b.type='button';b.textContent=v.n;b.setAttribute('aria-pressed',i===cur.v);
       b.onclick=function(){cur.v=i;cur.a='';touched=false;paint()};vs.appendChild(b)});
     if(!keep||!touched)ta.value=text();
     if(qr.classList.contains('on'))drawQr();
