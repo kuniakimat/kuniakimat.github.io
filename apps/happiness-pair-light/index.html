@@ -660,7 +660,7 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 .pr-sum{margin:40px 0 0;padding:18px 18px 6px;border:1px solid #2c2c31;border-radius:14px;background:#141416}#pg-pair .pr-sum h2{margin:0 0 10px;font-size:1.02rem;border:0;padding:0}#pg-pair .pr-sum h2::before,#pg-pair .pr-sum h2::after{content:none}.pr-sum p{margin:0 0 10px;line-height:1.85}.pr-sum b{font-weight:700;color:#fff}
 .pr-sum .pr-sk{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.32rem;line-height:1.5;color:#f3f0e6;margin:0 0 8px}.pr-sum .pr-ct{margin-top:14px;letter-spacing:.02em}
 .pr-proto{display:inline-block;font:500 11px/1.6 'Zen Kaku Gothic New','Hiragino Sans',sans-serif;letter-spacing:.08em;padding:1px 9px;border:1px solid #7a7a82;border-radius:999px;color:#d2d2d8;vertical-align:middle;white-space:nowrap}.pr-proto-w{margin:0 0 8px}#pr-jump .pr-proto{margin-right:10px}
-.pr-lt{display:block;width:100%;height:auto;margin:18px 0 6px;cursor:pointer}.pr-ltn{text-align:center;margin:6px 0}.pr-ltn a{margin-left:.8em}
+.pr-lt{display:block;width:100%;height:auto;margin:6px 0 6px;cursor:pointer}.pr-ltn{text-align:center;margin:6px 0}.pr-ltn a{margin-left:.8em}
 /*END-PAIR-CSS*/</style>
 <style id="share-css">
 .shb{border:1px solid #222;border-top:2px solid #666;background:#141414;padding:18px 18px 16px;margin-bottom:14px}
@@ -2251,7 +2251,7 @@ var HFPair=(function(){
         d[p]=r;d[p+1]=g;d[p+2]=bl;d[p+3]=al*255}
       q.putImageData(im,0,0);return o}
     function glyphCv(src,P){var c=document.createElement('canvas');c.width=c.height=P;var g=c.getContext('2d'),w=P*.56;g.drawImage(src,(P-w)/2,(P-w)/2,w,w);return c}
-    function light(c,A,B,na,nb){whenReady(function(){var id=++cur,W=c.clientWidth||340,R=Math.min(2,window.devicePixelRatio||1),lw=W*.06,pad=W*.03,G=W-pad*2-lw,s=G/5,x0=pad+lw,TH=W*.58,y0=TH,H=TH+G+W*.1;
+    function light(c,A,B,na,nb){whenReady(function(){var id=++cur,W=c.clientWidth||340,R=Math.min(2,window.devicePixelRatio||1),lw=W*.06,pad=W*.03,G=W-pad*2-lw,s=G/5,x0=pad+lw,TH=W*.02,y0=TH,H=TH+G+W*.52;
       c.width=Math.round(W*R);c.height=Math.round(H*R);c.style.aspectRatio=W+'/'+H;var q=c.getContext('2d'),P=Math.min(124,Math.round(s*R)),CELL=[],BODY=[],GLI=[],GLL=[],n,mp=Math.round(W*.4*R),MA=mapCv(A,mp),MB=mapCv(B,mp),t0=0,on=false;
       for(n=0;n<25;n++){CELL[n]=ball(n,A[n],B[n],P,true);BODY[n]=ball(n,A[n],B[n],P,false);GLI[n]=glyphCv(ink(n),P);GLL[n]=glyphCv(SP[n],P)}
       var T1=3.4,RD=3.6,Tc=T1+RD,AD=6.4,LN=Math.log(.028),ms=W*.4,ty=W*.03,ax=W*.07+ms/2,bx=W-W*.07-ms/2,my=ty+ms/2+W*.03,gcx=x0+G/2,cy=y0+G/2,END=Tc+AD+3;
@@ -2275,8 +2275,8 @@ var HFPair=(function(){
         if(u>-.7){var v=Math.max(0,u);if(u>=0){cells(sm(v/1.8),Math.exp(LN*(1-sm(v/AD))),v-.4);var fog=1-sm(v/5);if(fog>0)glow(gcx,cy,G*lerp(.16,.8,sm(v/5)),.46*fog,'236,234,226')}
           q.globalCompositeOperation='screen';var F=u<0?sm(1+u/.7):Math.exp(-u/1.1);glow(gcx,cy,G*lerp(.08,.5,sm((u+.7)/2.2)),.72*F,'255,250,236');glow(gcx,cy,G*.07,.95*(u<0?sm(1+u/.7):Math.exp(-u/.45)),'255,255,255');q.globalCompositeOperation='source-over';
           var la=sm((u-AD+.6)/1.2);if(la>0){q.globalAlpha=la;q.fillStyle='#d6d3c9';q.textAlign='center';q.textBaseline='middle';q.font=Math.max(12,W*.038)+"px 'Shippori Mincho','Hiragino Mincho ProN',serif";for(var i=0;i<5;i++){q.fillText('理共他合自'[i],x0-W*.032,y0+(i+.5)*s);q.fillText('瞬進頂回久'[i],x0+(i+.5)*s,y0+G+W*.05)}q.globalAlpha=1}
-          /* 重なったあと、一人ずつの平面の地図を上に小さく戻す */
-          var bk=sm((u-AD-.2)/1.4);if(bk>0){var mm=W*.27,y2=W*.1;q.globalAlpha=bk*.96;q.drawImage(MA,W*.25-mm/2,y2,mm,mm);q.drawImage(MB,W*.75-mm/2,y2,mm,mm);q.globalAlpha=1;name(na,W*.25,y2-W*.022,bk,Math.max(11,W*.03));name(nb,W*.75,y2-W*.022,bk,Math.max(11,W*.03))}}}
+          /* 重なったあと、一人ずつの平面の地図を、球の下に小さく戻す */
+          var bk=sm((u-AD-.2)/1.4);if(bk>0){var mm=W*.27,y2=y0+G+W*.21;q.globalAlpha=bk*.96;q.drawImage(MA,W*.25-mm/2,y2,mm,mm);q.drawImage(MB,W*.75-mm/2,y2,mm,mm);q.globalAlpha=1;name(na,W*.25,y2-W*.022,bk,Math.max(11,W*.03));name(nb,W*.75,y2-W*.022,bk,Math.max(11,W*.03))}}}
       function frame(now){if(id!==cur||!c.isConnected)return;if(!t0)t0=now;var t=(now-t0)/1000+.8;if(c.offsetParent!==null)draw(t);if(t<END)requestAnimationFrame(frame);else on=false}
       function go(){if(on)return;on=true;t0=0;requestAnimationFrame(frame)}
       c.onclick=function(){go()};var re=document.getElementById('pr-re');if(re)re.onclick=function(){go();return false};
