@@ -2254,7 +2254,7 @@ var HFPair=(function(){
     function light(c,A,B,na,nb){whenReady(function(){var id=++cur,W=c.clientWidth||340,R=Math.min(2,window.devicePixelRatio||1),lw=W*.06,pad=W*.03,G=W-pad*2-lw,s=G/5,x0=pad+lw,TH=W*.02,y0=TH,H=TH+G+W*.52;
       c.width=Math.round(W*R);c.height=Math.round(H*R);c.style.aspectRatio=W+'/'+H;var q=c.getContext('2d'),P=Math.min(124,Math.round(s*R)),CELL=[],BODY=[],GLI=[],GLL=[],n,mp=Math.round(W*.4*R),MA=mapCv(A,mp),MB=mapCv(B,mp),t0=0,on=false;
       for(n=0;n<25;n++){CELL[n]=ball(n,A[n],B[n],P,true);BODY[n]=ball(n,A[n],B[n],P,false);GLI[n]=glyphCv(ink(n),P);GLL[n]=glyphCv(SP[n],P)}
-      var T1=3.4,RD=3.6,Tc=T1+RD,AD=6.4,LN=Math.log(.028),ms=W*.4,ty=W*.03,ax=W*.07+ms/2,bx=W-W*.07-ms/2,my=ty+ms/2+W*.03,gcx=x0+G/2,cy=y0+G/2,END=Tc+AD+3;
+      var T1=2.4,RD=2.4,Tc=T1+RD,AD=3.6,LN=Math.log(.028),ms=W*.4,ty=W*.03,ax=W*.07+ms/2,bx=W-W*.07-ms/2,my=ty+ms/2+W*.03,gcx=x0+G/2,cy=y0+G/2,END=Tc+AD+3;
       function glow(x,y,r,a,col){if(a<=0||r<=0)return;var g=q.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+col+','+a+')');g.addColorStop(.4,'rgba('+col+','+(a*.55)+')');g.addColorStop(1,'rgba('+col+',0)');q.fillStyle=g;q.fillRect(x-r,y-r,r*2,r*2)}
       function name(tx,x,y,al,px){if(al<=0)return;q.globalAlpha=al;q.fillStyle='#efeff1';q.textAlign='center';q.textBaseline='alphabetic';q.font='500 '+px+"px 'Zen Kaku Gothic New','Hiragino Sans',sans-serif";q.fillText(tx,x,y,W*.44);q.globalAlpha=1}
       /* 球の25字。回るときは縦の軸で回り、だんだんゆっくりになって正面で止まる。光は動かさず、字だけが面の上を回る */
@@ -2272,15 +2272,16 @@ var HFPair=(function(){
           if(al>0){q.globalAlpha=al;q.drawImage(MA,xa-m/2,yy-m/2,m,m);q.drawImage(MB,xb-m/2,yy-m/2,m,m);q.globalAlpha=1}
           var na2=cl(a0*(1-rc*5));name(na,ax,ty+W*.012,na2,Math.max(12,W*.036));name(nb,bx,ty+W*.012,na2,Math.max(12,W*.036));
           var pa=sm((rc-.5)/.4)*(1-sm((t-Tc)/.3));if(pa>0){var r=W*.02;q.globalCompositeOperation='screen';glow(xa,yy,r*2.8,.42*pa,'255,246,226');glow(xb,yy,r*2.8,.42*pa,'255,246,226');glow(xa,yy,r,.85*pa,'255,252,244');glow(xb,yy,r,.85*pa,'255,252,244');q.globalCompositeOperation='source-over'}}
-        if(u>-.7){var v=Math.max(0,u);if(u>=0){cells(sm(v/1.8),Math.exp(LN*(1-sm(v/AD))),v-.4);var fog=1-sm(v/5);if(fog>0)glow(gcx,cy,G*lerp(.16,.8,sm(v/5)),.46*fog,'236,234,226')}
-          q.globalCompositeOperation='screen';var F=u<0?sm(1+u/.7):Math.exp(-u/1.1);glow(gcx,cy,G*lerp(.08,.5,sm((u+.7)/2.2)),.72*F,'255,250,236');glow(gcx,cy,G*.07,.95*(u<0?sm(1+u/.7):Math.exp(-u/.45)),'255,255,255');q.globalCompositeOperation='source-over';
+        if(u>-.7){var v=Math.max(0,u);if(u>=0){cells(sm(v/1.3),Math.exp(LN*(1-sm(v/AD))),99);var fog=1-sm(v/3.2);if(fog>0)glow(gcx,cy,G*lerp(.16,.8,sm(v/3.2)),.46*fog,'236,234,226')}
+          q.globalCompositeOperation='screen';var F=u<0?sm(1+u/.7):Math.exp(-u/.9);glow(gcx,cy,G*lerp(.08,.5,sm((u+.7)/2.2)),.72*F,'255,250,236');glow(gcx,cy,G*.07,.95*(u<0?sm(1+u/.7):Math.exp(-u/.45)),'255,255,255');q.globalCompositeOperation='source-over';
           var la=sm((u-AD+.6)/1.2);if(la>0){q.globalAlpha=la;q.fillStyle='#d6d3c9';q.textAlign='center';q.textBaseline='middle';q.font=Math.max(12,W*.038)+"px 'Shippori Mincho','Hiragino Mincho ProN',serif";for(var i=0;i<5;i++){q.fillText('理共他合自'[i],x0-W*.032,y0+(i+.5)*s);q.fillText('瞬進頂回久'[i],x0+(i+.5)*s,y0+G+W*.05)}q.globalAlpha=1}
           /* 重なったあと、一人ずつの平面の地図を、球の下に小さく戻す */
-          var bk=sm((u-AD-.2)/1.4);if(bk>0){var mm=W*.27,y2=y0+G+W*.21;q.globalAlpha=bk*.96;q.drawImage(MA,W*.25-mm/2,y2,mm,mm);q.drawImage(MB,W*.75-mm/2,y2,mm,mm);q.globalAlpha=1;name(na,W*.25,y2-W*.022,bk,Math.max(11,W*.03));name(nb,W*.75,y2-W*.022,bk,Math.max(11,W*.03))}}}
+          var bk=sm((u-AD+.1)/1.1);if(bk>0){var mm=W*.27,y2=y0+G+W*.21;q.globalAlpha=bk*.96;q.drawImage(MA,W*.25-mm/2,y2,mm,mm);q.drawImage(MB,W*.75-mm/2,y2,mm,mm);q.globalAlpha=1;name(na,W*.25,y2-W*.022,bk,Math.max(11,W*.03));name(nb,W*.75,y2-W*.022,bk,Math.max(11,W*.03))}}}
       function frame(now){if(id!==cur||!c.isConnected)return;if(!t0)t0=now;var t=(now-t0)/1000+.8;if(c.offsetParent!==null)draw(t);if(t<END)requestAnimationFrame(frame);else on=false}
-      function go(){if(on)return;on=true;t0=0;requestAnimationFrame(frame)}
+      var sk='hf-pr-lt:'+(function(x){for(var h=5381,i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)})(A.join('')+'_'+B.join('')),seen=false;try{seen=!!localStorage.getItem(sk)}catch(e){}
+      function go(){if(on)return;on=true;t0=0;try{localStorage.setItem(sk,'1')}catch(e){}requestAnimationFrame(frame)}
       c.onclick=function(){go()};var re=document.getElementById('pr-re');if(re)re.onclick=function(){go();return false};
-      if(RM){draw(END+1);return}
+      if(RM||seen){draw(END+1);return}
       draw(.8);if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();go()}},{threshold:.5});io.observe(c)}else go()})}
     /* 一字ずつの札の絵も、同じ球 */
     function balls(root){var cs=root.querySelectorAll('canvas.pr-gi');whenReady(function(){[].forEach.call(cs,function(c){var S=144;c.width=c.height=S;c.getContext('2d').drawImage(ball(+c.dataset.n,+c.dataset.a,+c.dataset.b,S,true),0,0)})})}
