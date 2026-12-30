@@ -84,7 +84,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <button type="button" id="sh" hidden data-pulse="シェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg>シェア</button>
 <h1 id="ttl"></h1>
 <main id="main" hidden>
-<div class="tt" id="tt" role="tablist" aria-label="見せ方"><button type="button" role="tab" id="t-map" aria-controls="p-map">みんなの地図</button><button type="button" role="tab" id="t-art" aria-controls="p-art">チームウォール</button><button type="button" role="tab" id="t-tee" aria-controls="p-tee">Tシャツ<small>試作版</small></button></div>
+<div class="tt" id="tt" role="tablist" aria-label="見せ方"><button type="button" role="tab" id="t-map" aria-controls="p-map">みんなの地図</button><button type="button" role="tab" id="t-art" aria-controls="p-art">チームアート</button><button type="button" role="tab" id="t-tee" aria-controls="p-tee">Tシャツ<small>試作版</small></button></div>
 <div id="p-map" role="tabpanel" aria-labelledby="t-map">
 <div id="wall"></div>
 <figure id="avg"><figcaption>みんなの平均</figcaption><div class="vg"><div class="ay" aria-hidden="true"><i>▲</i>関係相</div><div class="vy" id="avg-y" aria-hidden="true"></div><button type="button" data-pulse="平均の一枚"><canvas></canvas></button><div class="vx" id="avg-x" aria-hidden="true"></div><div class="ax" aria-hidden="true">時間相<i>▶</i></div></div><p class="lg">パネルが明るいほど、強く感じています</p></figure>
@@ -100,7 +100,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <p class="go"><a href="/happiness/" id="go-h">自分の幸福の地図をつくる</a></p>
 </div>
 <dialog id="shd" aria-labelledby="sht"><h2 id="sht"></h2><div id="shq"></div><p id="shn"></p><p id="shu" hidden></p><div class="shb"><button type="button" class="m" id="shs">送る</button><button type="button" id="shc">リンクをコピー</button><button type="button" id="shx">とじる</button></div></dialog>
-<dialog id="full" aria-label="チームウォール"><canvas></canvas><button type="button" aria-label="とじる">×</button></dialog>
+<dialog id="full" aria-label="チームアート"><canvas></canvas><button type="button" aria-label="とじる">×</button></dialog>
 <dialog id="big" aria-labelledby="big-n"><div class="bb"><div class="bh"><p id="big-n"></p><button type="button" id="big-x">とじる</button></div><div class="vg"><div class="ay"><i aria-hidden="true">▲</i>関係相</div><div class="vy" id="big-y" aria-hidden="true"></div><div class="vc"><canvas id="big-c" aria-hidden="true"></canvas><div class="vh" id="big-h"></div></div><div class="vx" id="big-xl" aria-hidden="true"></div><div class="ax">時間相<i aria-hidden="true">▶</i></div></div></div></dialog>
 <script>
 /* ハッピーウォール（2026-12-23）。
@@ -290,7 +290,7 @@ function open(s,n,y){$('big-n').textContent='';const q=document.createElement('s
 big.addEventListener('close',()=>{document.documentElement.style.overflow='';const i=els.indexOf(bv);if(i>=0)els.splice(i,1);bv=null});
 big.addEventListener('click',e=>{if(e.target===big)big.close()});$('big-x').onclick=()=>big.close();
 {const lab=(p,a,b,c)=>{const s=document.createElement('span'),m=document.createElement('small');s.textContent=a;m.textContent=b;if(c)s.style.color=m.style.color='rgb('+c+')';s.append(m);p.append(s)};[3,2,1,4,0].forEach(k=>lab($('big-y'),KN[k],KW[k],COL[k]));JN.forEach((j,i)=>lab($('big-xl'),j,JW[i]));$('avg-y').innerHTML=$('big-y').innerHTML;$('avg-x').innerHTML=$('big-xl').innerHTML}
-/* チームウォール（2026-12-24、旧チームアート）：作品「The Plurality of Happiness」の冒頭と同じく、触らなくても寄り引きを繰り返す。
+/* チームアート（2026-12-24 にチームウォールへ、2026-12-31 にチームアートへ戻した）：作品「The Plurality of Happiness」の冒頭と同じく、触らなくても寄り引きを繰り返す。
    まんなかの明るい範囲が、のせた人の地図（一人一枚ずつ）。範囲は明暗だけで示す（FR を corner か line にすると線で括る）。まわりは合成データの地図で、大きな壁の一部として見せる。
    進行：チーム → 一人 → 別の一人 → その人の強い一文字 → 一人 → チーム → 大きな壁 → …。全員に順に寄る */
 const ART=(function(){let g=null;const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},frac=x=>((x%1)+1)%1,fr=x=>{const v=Math.sin(x)*43758.5453;return v-Math.floor(v)},TR0=.08,TR1=.6,FD=.2,SPR={};
