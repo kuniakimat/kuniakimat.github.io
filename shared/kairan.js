@@ -146,7 +146,7 @@
   /* 最下部の共有ボタン: 一言を添え、名前を「紹介する」に。data-foot="plain" のページは一言を足さない（同じ文を本文の終わりに置いてあるため） */
   var FOOT=(sc&&sc.getAttribute('data-foot'))||'ask';
   function foot(){var f=document.querySelector('.qrs-foot');if(!f||f.classList.contains('kr-foot'))return;var b=f.querySelector('button');if(!b)return;
-    f.classList.add('kr-foot');var svg=b.querySelector('svg');b.textContent='紹介する';if(svg)b.insertBefore(svg,b.firstChild);b.setAttribute('data-pulse','kairan-open-foot');
+    f.classList.add('kr-foot');var svg=b.querySelector('svg');b.textContent='ページを紹介する';if(svg)b.insertBefore(svg,b.firstChild);b.setAttribute('data-pulse','kairan-open-foot');
     if(FOOT!=='plain'&&T.ask){var q=document.createElement('p');q.className='kr-fask';q.textContent=T.ask;f.insertBefore(q,b)}}
   window.addEventListener('load',function(){foot();setTimeout(foot,400)});
   function mount(){document.body.appendChild(ov)}
