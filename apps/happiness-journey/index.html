@@ -733,6 +733,9 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 .jr-k .btn-s{width:100%}
 .jr-five{margin:10px 0 4px;font-size:1rem;line-height:1.6}
 .jr-five .jr-lab{margin-right:8px}
+
+.jr-calbox .btn-s{width:100%;margin-top:8px}
+#ch-trip{padding-top:6px}
 </style>
 </head>
 <body>
@@ -788,7 +791,7 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
     <div class="kp" id="kp"><button type="button" onclick="keepMap(this)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>この地図を画像で残す</button><p>次に受けたとき、二枚を並べて変化を見られます。</p></div>
     <div id="pair-top" hidden></div>
     <button type="button" class="pr-go" id="pr-jump" hidden><span class="pr-proto">新作プロトタイプ</span>あの人の地図と、くらべる</button>
-    <div class="tabs" id="tabs" role="tablist" aria-label="結果の内容"><button type="button" role="tab" id="tab-read" aria-controls="ch-read">読み解く</button><button type="button" role="tab" id="tab-next" aria-controls="ch-next">地図とヒント</button><button type="button" role="tab" id="tab-share" aria-controls="ch-share">保存・共有</button><button type="button" role="tab" id="tab-more" aria-controls="ch-more">もっと知る</button></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="結果の内容"><button type="button" role="tab" id="tab-read" aria-controls="ch-read">読み解く</button><button type="button" role="tab" id="tab-next" aria-controls="ch-next">地図とヒント</button><button type="button" role="tab" id="tab-trip" aria-controls="ch-trip">幸福の旅</button><button type="button" role="tab" id="tab-share" aria-controls="ch-share">保存・共有</button><button type="button" role="tab" id="tab-more" aria-controls="ch-more">もっと知る</button></div>
     <section class="ch" id="ch-read" role="tabpanel" aria-labelledby="tab-read">
       <h2>あなたの幸福を読み解く</h2>
     <div id="profile-block"></div>
@@ -804,6 +807,7 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
       <p style="font-size:13px;color:#bbb;margin-bottom:14px;line-height:1.8;font-weight:400">あなた自身の幸福地図を描いてみませんか？</p>
       <button onclick="startOwnQuiz()" style="background:#111;color:#fff;border:none;padding:12px 28px;font-size:13px;letter-spacing:.1em;cursor:pointer;font-family:'Noto Sans JP',sans-serif">自分の地図を作る →</button>
     </div>
+    <section class="ch" id="ch-trip" role="tabpanel" aria-labelledby="tab-trip"></section>
     <section class="ch" id="ch-share" role="tabpanel" aria-labelledby="tab-share">
       <div class="snd"><span class="snd-to">自分に</span><h2>あとで、もう一度見る</h2><p class="snd-w">届くもの：いまの結果がそのまま開く、自分用のリンク</p><button type="button" class="snd-main" onclick="sendSelf()">自分に送る<small id="self-note">LINEやメールを選ぶ</small></button><div class="snd-sub"><button type="button" id="own-copy" onclick="_copy(buildOwnURL(),'own-copy')">コピーする</button><button type="button" onclick="readyBookmark()">ブックマークする</button><button type="button" onclick="keepMap(this)">地図を画像で保存</button></div><p id="bm-note" role="status"></p><p class="pr-s" style="margin-top:8px">LINEなら、送り先で「Keepメモ」を選ぶと自分に届きます。</p></div>
       <div class="snd"><span class="snd-to">あの人に</span><h2 id="pr-h">あの人の地図と、くらべる</h2><p class="pr-who">同僚、家族、友達、パートナーと。</p><p class="snd-w">相手に届けるもの：あなたの地図と名前。あの人が診断に答えると、二人の「幸福相性レポート」ができます</p><div id="pr-inv"></div></div>
@@ -2556,16 +2560,16 @@ function pickBox(box){var old=document.getElementById('jr-pick');if(old)old.remo
   d.innerHTML=h;box.appendChild(d);
   [].forEach.call(d.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){var c=cs[+b.dataset.i],o=get('hf-trip');
     put('hf-trip',{m:month(),ki:c.ki,ji:c.ji,kind:c.kind,at:Date.now(),notes:(o&&o.ki===c.ki&&o.ji===c.ji)?(o.notes||[]):[]});draw();
-    var top=document.getElementById('jr-top');if(top)top.scrollIntoView({block:'start',behavior:'smooth'});};});}
+    var tabs=document.getElementById('tabs');if(tabs)tabs.scrollIntoView({block:'start',behavior:'smooth'});};});}
 
 /* ── 5) 来月の予定に入れる ─────────────────────── */
 function ics(){var d=new Date();d.setMonth(d.getMonth()+1);var p=function(n){return ('0'+n).slice(-2);},s=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),n=new Date(d.getTime()+864e5),e=n.getFullYear()+p(n.getMonth()+1)+p(n.getDate());
   var url=location.origin+location.pathname;
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//kuniakimat//happiness//JA','BEGIN:VEVENT','UID:hf-'+Date.now()+'@kuniakimat.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),
     'DTSTART;VALUE=DATE:'+s,'DTEND;VALUE=DATE:'+e,'RRULE:FREQ=MONTHLY','SUMMARY:幸福の地図　今月の一枚','DESCRIPTION:月に一度、地図を描き直す日です。\\n'+url,'URL:'+url,'END:VEVENT','END:VCALENDAR'].join('\r\n');}
-function calButton(){var sub=document.querySelector('#ch-share .snd .snd-sub');if(!sub||document.getElementById('jr-cal'))return;
-  var b=el('button',{type:'button',id:'jr-cal'},'来月の予定に入れる');b.onclick=function(){try{var a=el('a',{href:URL.createObjectURL(new Blob([ics()],{type:'text/calendar'})),download:'happiness-map.ics'});document.body.appendChild(a);a.click();a.remove();b.textContent='予定のファイルを作りました';}catch(e){b.textContent='作れませんでした';}};
-  sub.appendChild(b);}
+function calButton(box){var d=el('div',{className:'jr-card jr-calbox'});d.innerHTML='<p class="jr-note">月に一度、地図を描き直す日を決めておく。</p>';
+  var b=el('button',{type:'button',id:'jr-cal',className:'btn-s'},'来月の予定に入れる');b.onclick=function(){try{var a=el('a',{href:URL.createObjectURL(new Blob([ics()],{type:'text/calendar'})),download:'happiness-map.ics'});document.body.appendChild(a);a.click();a.remove();b.textContent='予定のファイルを作りました';}catch(e){b.textContent='作れませんでした';}};
+  d.appendChild(b);box.appendChild(d);}
 
 /* ── 後の一問（B：結果を読んだ後）と、確認欄 ─────── */
 function postB(){var old=document.getElementById('jr-post');if(old)old.remove();
@@ -2581,11 +2585,11 @@ function preview(){var old=document.getElementById('jr-dbg');if(old)old.remove()
   d.querySelector('pre').textContent=[i>=0?payload(l[i]):'（この結果は履歴にありません）',t&&t.ki!==undefined?'［旅先1］cell='+ch(t.ki,t.ji)+' kind='+t.kind+' notes='+((t.notes||[]).length):'［旅先1］なし','端末の履歴 '+l.length+'件：'+l.map(function(h){return h.d;}).join('、')].join('\n');
   wrap.appendChild(d);}
 
-function draw(){var kp=document.getElementById('kp');if(!kp)return;var top=document.getElementById('jr-top');if(top)top.remove();
-  ['jr-pick','jr-post','jr-dbg'].forEach(function(id){var o=document.getElementById(id);if(o)o.remove();});
-  if(isViewingOther||_demo)return;
-  top=el('div',{id:'jr-top'});kp.parentNode.insertBefore(top,kp.nextSibling);
-  tripCard(top);pickBox(top);compareBox(top);calButton();postB();preview();}
+function draw(){var host=document.getElementById('ch-trip');if(!host)return;host.textContent='';
+  ['jr-post','jr-dbg'].forEach(function(id){var o=document.getElementById(id);if(o)o.remove();});
+  var tb=document.getElementById('tab-trip');if(isViewingOther||_demo){if(tb)tb.hidden=true;return;}if(tb)tb.hidden=false;
+  var top=el('div',{id:'jr-top'});host.appendChild(top);
+  tripCard(top);pickBox(top);compareBox(top);calButton(top);postB();preview();}
 
 var sr0=showResults;
 showResults=function(){var isFresh=!_demo&&!isViewingOther&&!_restored&&!fromLink()&&pages.length>0;
@@ -2599,7 +2603,7 @@ window.JR={hist:hist,draw:draw,payload:payload,candidates:candidates};
 /* 次版の試し置き（/happiness-journey/）：回答シートと壁への送信を止めてある。端末の設定（pulse_me など）には触れない */
 window.JR_HOLD=true;
 sendResults=function(){};if(typeof joinWall==='function')joinWall=function(){};
-window.addEventListener('DOMContentLoaded',function(){var n=document.createElement('div');n.textContent='次版の試し置きです。ここでの回答は、回答の記録に送られません。';n.style.cssText='position:sticky;top:0;z-index:99;background:#2a2412;color:#f1e3a8;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:.04em';document.body.insertBefore(n,document.body.firstChild);});
+window.addEventListener('DOMContentLoaded',function(){var n=document.createElement('div');n.textContent='次版の試し置きです。ここでの回答は、回答の記録に送られません。';n.style.cssText='background:#2a2412;color:#f1e3a8;font-size:12px;text-align:center;padding:6px 10px;letter-spacing:.04em';document.body.insertBefore(n,document.body.firstChild);});
 </script>
 </body>
 </html>
