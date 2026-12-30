@@ -1181,7 +1181,7 @@ var HFRoom=(function(){
   function setMine(v){var j=get('hf-joined')||{};if(v)j[room]=v;else delete j[room];put('hf-joined',j);}
   function sig(){var s='';for(var k=0;k<5;k++)for(var i=0;i<5;i++)s+=scores[k][i];return s;}
   function el(t,a,x){var e=document.createElement(t);for(var k in a||{})e[k]=a[k];if(x!=null)e.textContent=x;return e;}
-  function banner(){var f=document.getElementById('hf-from');if(!f)return;f.hidden=!title||isViewingOther;f.textContent='「'+title+'」のハッピーウォールに参加します。5分ほどの診断に答えると、結果をのせられます。';}
+  function banner(){var f=document.getElementById('hf-from');if(!f)return;f.hidden=!title||isViewingOther;f.textContent='「'+title+'」のチームアートに参加します。5分ほどの診断に答えると、結果をのせられます。';}
   function use(r,t,x){room=r;title=t;closed=!!x;put('hf-next-room',{r:r,t:t,at:Date.now()});banner();}
   function draw(){
     var a=document.getElementById('room-top');if(!a)return;a.hidden=true;a.textContent='';
@@ -1191,7 +1191,7 @@ var HFRoom=(function(){
   function msg(p,x){p.textContent=x;}
   function joinBox(box){
     box.hidden=false;var m=mine();
-    box.appendChild(el('h3',{},'「'+title+'」のハッピーウォール'));
+    box.appendChild(el('h3',{},'「'+title+'」のチームアート'));
     if(m){
       box.appendChild(el('div',{},m.s===sig()?'✓ 結果をのせました':'前の結果がのっています'));
       box.appendChild(el('a',{className:'btn',href:wall()},'みんなの結果を見る →'));
@@ -1210,7 +1210,7 @@ var HFRoom=(function(){
     post({a:'join',r:room,s:s,n:name,w:m?m.w:''}).then(function(r){busy=false;btn.disabled=false;
       if(r.ok){setMine({w:r.w,i:r.i,s:s,n:name});draw();return;}
       if(r.e==='closed'){closed=true;draw();return;}
-      msg(st,r.e==='none'?'このハッピーウォールは見つかりませんでした。':r.e==='many'?'参加できる人数（60人）に達しています。':'混み合っています。もう一度押してください。');
+      msg(st,r.e==='none'?'このチームアートは見つかりませんでした。':r.e==='many'?'参加できる人数（60人）に達しています。':'混み合っています。もう一度押してください。');
     }).catch(function(){busy=false;btn.disabled=false;msg(st,'つながりませんでした。もう一度押してください。');});
   }
   function boot(){
