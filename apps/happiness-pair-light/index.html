@@ -2240,15 +2240,29 @@ var HFPair=(function(){
     /* 二人の光（12/30）：平面の二枚が奥へ遠ざかって一点で出会い、光る。光の名残の霧が晴れながら、球になった25字が手前へ近づく。
        球の左側は一人めの光、右側は二人めの光。二人とも強い字は、満月のように正面まで明るい */
     var PL=[.06,.14,.3,.6,1],FS={};
-    function fieldS(P){if(FS[P])return FS[P];var N=P*P,A=new Float32Array(N),D1=new Float32Array(N),D2=new Float32Array(N),AM=new Float32Array(N),FL=new Float32Array(N),LM=new Float32Array(N),S1=new Float32Array(N),S2=new Float32Array(N),SH=new Float32Array(N),NZ=new Float32Array(N);
+    function fieldS(P){if(FS[P])return FS[P];var N=P*P,A=new Float32Array(N),D1=new Float32Array(N),D2=new Float32Array(N),AM=new Float32Array(N),FL=new Float32Array(N),LM=new Float32Array(N),S1=new Float32Array(N),S2=new Float32Array(N),SH=new Float32Array(N),NZ=new Float32Array(N),NX=new Float32Array(N),NY=new Float32Array(N);
       for(var y=0;y<P;y++)for(var x=0;x<P;x++){var i=y*P+x,u=(x+.5)/P*2-1,v=(y+.5)/P*2-1,r=Math.sqrt(u*u+v*v)/.9,a=cl((1-r)*P*.45);if(a<=0)continue;var k=r>.999?.999/r:1,nx=u/.9*k,ny=v/.9*k,nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny)),rim=.8+.2*nz;
-        A[i]=a;D1[i]=rim*Math.max(0,(-nx*.95-ny*.1+nz*.3+.1)/1.1);D2[i]=rim*Math.max(0,(nx*.95-ny*.1+nz*.3+.1)/1.1);AM[i]=.03+.03*nz;FL[i]=.7*Math.pow(nz,.8);LM[i]=.4+.6*Math.pow(nz,.62);var h1=Math.max(0,-nx*.4-ny*.25+nz*.88),h2=Math.max(0,nx*.4-ny*.25+nz*.88);S1[i]=Math.pow(h1,46);S2[i]=Math.pow(h2,46);SH[i]=Math.pow(nz,1.6)*(.6-ny*.4);NZ[i]=nz}
-      return FS[P]={A:A,D1:D1,D2:D2,AM:AM,FL:FL,LM:LM,S1:S1,S2:S2,SH:SH,NZ:NZ,P:P}}
+        A[i]=a;D1[i]=rim*Math.max(0,(-nx*.95-ny*.1+nz*.3+.1)/1.1);D2[i]=rim*Math.max(0,(nx*.95-ny*.1+nz*.3+.1)/1.1);AM[i]=.03+.03*nz;FL[i]=.7*Math.pow(nz,.8);LM[i]=.4+.6*Math.pow(nz,.62);var h1=Math.max(0,-nx*.4-ny*.25+nz*.88),h2=Math.max(0,nx*.4-ny*.25+nz*.88);S1[i]=Math.pow(h1,46);S2[i]=Math.pow(h2,46);SH[i]=Math.pow(nz,1.6)*(.6-ny*.4);NZ[i]=nz;NX[i]=nx;NY[i]=ny}
+      return FS[P]={A:A,D1:D1,D2:D2,AM:AM,FL:FL,LM:LM,S1:S1,S2:S2,SH:SH,NZ:NZ,NX:NX,NY:NY,P:P}}
     function gmaskS(n,P){var o=document.createElement('canvas');o.width=o.height=P;var q=o.getContext('2d'),g=P*.56;q.drawImage(ink(n),(P-g)/2,(P-g)/2,g,g);var d=q.getImageData(0,0,P,P).data,m=new Uint8Array(P*P);for(var i=0;i<P*P;i++)m[i]=d[i*4+3];return m}
     function sst(a,b,x){return sm((x-a)/(b-a))}
     function ia0(v){return PL[v-1]}
+    var GLASS=false;try{GLASS=localStorage.getItem('hf-pr-glass')==='1'}catch(e){}
+    /* ガラスの珠（試し中）。光は入った側のふちに弧をつくり、内側をその相の色で満たす。二人とも強いと芯まで灯る。灯っていない珠は、ふちの細い反射だけが残る */
+    function gball(n,a,b,P,glyph,CV){var F=fieldS(P),M=glyph?gmaskS(n,P):null,C=CV||COL[n/5|0],ia=PL[a-1],ib=PL[b-1],mn=Math.min(ia,ib),mx=Math.max(ia,ib),sy=Math.pow(mn,1.3),o=document.createElement('canvas');o.width=o.height=P;var q=o.getContext('2d'),im=q.createImageData(P,P),d=im.data,N=P*P;
+      for(var i=0;i<N;i++){var al=F.A[i],p=i*4;if(!al)continue;var nx=F.NX[i],ny=F.NY[i],nz=F.NZ[i],rr=Math.sqrt(nx*nx+ny*ny),fr=Math.pow(1-nz,2.2),
+          wl=Math.pow((1-nx)/2,1.7),wr=Math.pow((1+nx)/2,1.7),vol=.25+.75*Math.pow(nz,.7),
+          body=(ia*wl+ib*wr)*vol*.95+sy*.5*nz*nz+.035,
+          arcL=fr*Math.pow(Math.max(0,-nx),.7)*ia*1.1,arcR=fr*Math.pow(Math.max(0,nx),.7)*ib*1.1,
+          top=Math.exp(-Math.pow((rr-.8)/.07,2))*Math.pow(Math.max(0,-ny),2.2),bot=Math.exp(-Math.pow((rr-.8)/.085,2))*Math.pow(Math.max(0,ny),2.6),
+          rim=fr*.16+top*.3,cau=bot*(.1+.75*mx),sp=Math.min(1,F.S1[i]*(.3+.7*ia)+F.S2[i]*(.3+.7*ib)),
+          cb=Math.min(1,body+arcL+arcR+cau),wh=Math.min(1,rim+sp*.9+sy*.22*nz*nz*nz+(arcL+arcR)*.35+cau*.3),
+          r=9+(C[0]-9)*cb,g=9+(C[1]-9)*cb,bl=10+(C[2]-10)*cb;r+=(255-r)*wh;g+=(253-g)*wh;bl+=(248-bl)*wh;var m=M?M[i]:0;
+        if(m){var bb=cb+wh*.5,t=sst(.36,.6,bb),gb=Math.min(1,bb+.4),w=m/255*.92;r+=((11+(C[0]-11)*gb)*(1-t)+12*t-r)*w;g+=((11+(C[1]-11)*gb)*(1-t)+12*t-g)*w;bl+=((11+(C[2]-11)*gb)*(1-t)+12*t-bl)*w}
+        d[p]=r;d[p+1]=g;d[p+2]=bl;d[p+3]=al*255}
+      q.putImageData(im,0,0);return o}
     /* 球を一つ描く。字は、明るい側では墨、暗い側では淡い色 */
-    function ball(n,a,b,P,glyph,CV){var F=fieldS(P),M=glyph?gmaskS(n,P):null,C=CV||COL[n/5|0],sl=1-Math.max(ia0(a),ia0(b)),ia=PL[a-1],ib=PL[b-1],mn=Math.min(ia,ib),sy=Math.pow(mn,1.3),o=document.createElement('canvas');o.width=o.height=P;var q=o.getContext('2d'),im=q.createImageData(P,P),d=im.data,N=P*P;
+    function ball(n,a,b,P,glyph,CV){if(GLASS)return gball(n,a,b,P,glyph,CV);var F=fieldS(P),M=glyph?gmaskS(n,P):null,C=CV||COL[n/5|0],sl=1-Math.max(ia0(a),ia0(b)),ia=PL[a-1],ib=PL[b-1],mn=Math.min(ia,ib),sy=Math.pow(mn,1.3),o=document.createElement('canvas');o.width=o.height=P;var q=o.getContext('2d'),im=q.createImageData(P,P),d=im.data,N=P*P;
       for(var i=0;i<N;i++){var al=F.A[i],p=i*4;if(!al)continue;var nz=F.NZ[i],fr=Math.pow(1-nz,2.4),b0=F.AM[i]+ia*F.D1[i]+ib*F.D2[i]+mn*F.FL[i]+sl*(.26*fr+.05*F.SH[i]),lm=F.LM[i]+(1-F.LM[i])*.6*sy,bb=(b0>1?1:b0)*lm,r=11+(C[0]-11)*bb,g=11+(C[1]-11)*bb,bl=11+(C[2]-11)*bb,m=M?M[i]:0;
         if(sy>.02){var ov=sy*(.22*F.SH[i]+.2*nz*nz*nz+.12*Math.max(0,Math.min(1,b0-1))),sp=sy*.8*Math.min(1,F.S1[i]+F.S2[i]),hl=ov+sp-ov*sp;r+=(255-r)*hl;g+=(252-g)*hl;bl+=(244-bl)*hl}
         if(m){var t=sst(.34,.56,bb),gb=Math.min(1,bb+.36),w=m/255*.92;r+=((11+(C[0]-11)*gb)*(1-t)+14*t-r)*w;g+=((11+(C[1]-11)*gb)*(1-t)+14*t-g)*w;bl+=((11+(C[2]-11)*gb)*(1-t)+14*t-bl)*w}
@@ -2326,7 +2340,7 @@ var HFPair=(function(){
     var skn=sk[0].replace(/。$/,'');
     h+='<p class="pr-proto-w"><span class="pr-proto">新作プロトタイプ</span></p><p class="pr-s">'+A+'と'+B+'の、幸福相性レポート</p><h1>「'+skn+'」</h1><p>'+sk[1]+'</p>';
 
-    h+='<canvas class="pr-ov pr-lt" id="pr-ov" role="img" aria-label="二人の地図が奥で出会い、球になって戻ってくる絵"></canvas><div class="pr-lg" id="pr-lg">'+[['二人とも',nb],[A,na],[B,ng],['これから',nl]].map(function(x,k){return '<button type="button" class="pr-lgb" id="pr-lg'+k+'" aria-pressed="false"><canvas class="pr-li" data-k="'+k+'" aria-hidden="true"></canvas><b>'+x[1]+'</b><span>'+x[0]+'</span></button>'}).join('')+'</div><p class="pr-s pr-ltn">左からの光が'+A+'、右からの光が'+B+'です。<a href="#" id="pr-re">もう一度</a></p><div class="pr-two2" id="pr-two2"><figure><figcaption>'+A+'</figcaption><canvas id="pr-ma"></canvas></figure><figure><figcaption>'+B+'</figcaption><canvas id="pr-mb"></canvas></figure></div><p class="pr-s pr-ltn">'+A+'「'+a.S+'」　'+B+'「'+b.S+'」</p>';
+    h+='<canvas class="pr-ov pr-lt" id="pr-ov" role="img" aria-label="二人の地図が奥で出会い、球になって戻ってくる絵"></canvas><div class="pr-lg" id="pr-lg">'+[['二人とも',nb],[A,na],[B,ng],['これから',nl]].map(function(x,k){return '<button type="button" class="pr-lgb" id="pr-lg'+k+'" aria-pressed="false"><canvas class="pr-li" data-k="'+k+'" aria-hidden="true"></canvas><b>'+x[1]+'</b><span>'+x[0]+'</span></button>'}).join('')+'</div><p class="pr-s pr-ltn">左からの光が'+A+'、右からの光が'+B+'です。<a href="#" id="pr-re">もう一度</a></p><p class="pr-s pr-ltn" style="opacity:.75">試し中の質感：<a href="#" id="pr-gl" style="margin-left:0">ガラスの珠と切りかえる</a></p><div class="pr-two2" id="pr-two2"><figure><figcaption>'+A+'</figcaption><canvas id="pr-ma"></canvas></figure><figure><figcaption>'+B+'</figcaption><canvas id="pr-mb"></canvas></figure></div><p class="pr-s pr-ltn">'+A+'「'+a.S+'」　'+B+'「'+b.S+'」</p>';
     last={A:A.replace(/&amp;/g,'&'),B:B.replace(/&amp;/g,'&'),n:skn.replace(/&amp;/g,'&')};h+='<div class="kp pr-kp"><button type="button" id="pr-shot"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>重ねた地図を画像で残す</button></div>';
     if(fromRes)h+='<button type="button" class="pr-main pr-back2" id="pr-back2">'+san(same(r.b,me())?r.a:r.b,'相手')+'に、このレポートを送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';else h+='<button type="button" class="pr-main pr-back2" id="pr-back2">このレポートを、相手に送る</button><p class="pr-s" id="pr-st2" role="status" style="text-align:center"></p>';
     if(top.length)h+='<h2>一緒に味わえる幸福</h2><p class="pr-s">二人とも、よく知っている喜びです。</p>'+top.map(function(i,n){return card(i,['いちばん重なる','二つめ','三つめ'][n],a,b)}).join('');
@@ -2342,7 +2356,7 @@ var HFPair=(function(){
     h+='</div>';
     return h}
   function open(r,res){cur=r;fromRes=!!res;if(res&&reps().some(function(q){return same(q.a,r.a)&&same(q.b,r.b)}))keep(r,true);var w=$('pair-body');w.innerHTML=report(r);showScreen('pg-pair');paint(w);
-    DUO.icons(w);var ov=$('pr-ov');if(ov){var cc=calc(full(r.a),full(r.b),'','');DUO.light(ov,r.a.s,r.b.s,cc.A,cc.B);DUO.legend(w);var lgs=w.querySelectorAll('.pr-lgb');[].forEach.call(lgs,function(bn,k){bn.onclick=function(){var onb=bn.getAttribute('aria-pressed')==='true';[].forEach.call(lgs,function(x){x.setAttribute('aria-pressed','false')});if(!onb)bn.setAttribute('aria-pressed','true');if(ov._sel)ov._sel(onb?-1:k)}})}
+    DUO.icons(w);var ov=$('pr-ov');if(ov){var cc=calc(full(r.a),full(r.b),'','');DUO.light(ov,r.a.s,r.b.s,cc.A,cc.B);DUO.legend(w);var gl=$('pr-gl');if(gl)gl.onclick=function(){try{var k='hf-pr-glass';localStorage.setItem(k,localStorage.getItem(k)==='1'?'0':'1')}catch(e){}location.reload();return false};var lgs=w.querySelectorAll('.pr-lgb');[].forEach.call(lgs,function(bn,k){bn.onclick=function(){var onb=bn.getAttribute('aria-pressed')==='true';[].forEach.call(lgs,function(x){x.setAttribute('aria-pressed','false')});if(!onb)bn.setAttribute('aria-pressed','true');if(ov._sel)ov._sel(onb?-1:k)}})}
     var q=function(i,f){var e=$(i);if(e)e.onclick=f};
     q('pr-shot',function(){if(shotBusy||!last)return;shotBusy=1;var bt=this.lastChild,bl=bt.nodeValue;bt.nodeValue='画像をつくっています…';var fin=function(){shotBusy=0;bt.nodeValue=bl};setTimeout(function(){try{DUO.shot(r.a.s,r.b.s,last.A,last.B,last.n,fin)}catch(e){fin()}},30)});
     q('pr-back',function(){send(repURL(r),'幸福相性レポート','pr-st')});
