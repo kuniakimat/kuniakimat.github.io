@@ -11,8 +11,9 @@
   var U={c:'https://kuniakimat.com/3charts/',r:'https://kuniakimat.com/report/',l:'https://kuniakimat.com/societalstrategy/',p:'https://kuniakimat.com/'};
   function tag(u,k,a){return u.indexOf('https://kuniakimat.com/')===0?u+'?from='+k+(a?'#'+a:''):u}
   var T=window.KAIRAN_TEXT||{
-    head:'この問いを、誰かと。',
-    permit:'公開ページは、自由にご紹介いただけます。',
+    head:'紹介する',
+    ask:'ご関心を持たれそうな方へ紹介頂ければ幸いです。',
+    permit:'',
     modes:[
       {id:'one',k:'k1',label:'一人に送る',hint:'読んでほしい人へ。LINEやメールに貼れる一言とリンク',link:'c',v:[
         {n:'ひとこと添えて',t:'日本の成長と幸福について、興味深いデータがまとまっています。3分で読めるので、ぜひ見てみてください。\n{c}'},
@@ -63,6 +64,8 @@
   +'.kr-acts{display:grid;gap:10px}.kr-act{display:block;width:100%;text-align:left;font:inherit;line-height:1.5;padding:12px 16px;border-radius:12px;border:1.5px solid var(--accent,#134e3a);background:transparent;color:var(--accent,#134e3a);cursor:pointer}.kr-act b{display:block;font-size:15.5px}.kr-act span{display:block;font-size:13px;color:var(--sub,#3d454a)}.kr-act:focus-visible{outline:3px solid var(--accent,#134e3a);outline-offset:3px}'
   +'@media (min-width:640px){.kr-acts{grid-template-columns:1fr 1fr}}'
   +'.kr-pdf{margin:12px 0 0!important;font-size:13.5px;line-height:1.8;color:var(--sub,#3d454a)}'
+  +'.kr-ask{margin:0 0 14px;font-size:15px;line-height:1.8;color:var(--sub,#3d454a)}'
+  +'.qrs-foot.kr-foot{flex-direction:column;align-items:center;gap:12px}.qrs-foot .kr-fask{margin:0;font:400 13px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--qrs-fg);text-align:center}'
   +'@media print{.kr-inline,.kr-fig,.kr-block{display:none!important}}'
   +'@media print{.kr-ov{display:none!important}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -140,6 +143,12 @@
     var q=e.target&&e.target.closest&&e.target.closest('.qrs-btn,.qrs-foot button,.qrs-book');
     if(q){e.preventDefault();e.stopImmediatePropagation();open(START[0],START[1],'');if(window.__qrsLib){qr.classList.add('on');qb.setAttribute('aria-expanded','true');drawQr();setTimeout(function(){qr.scrollIntoView({block:'nearest'})},60)}}
   },true);
+  /* 最下部の共有ボタン: 一言を添え、名前を「紹介する」に。data-foot="plain" のページは一言を足さない（同じ文を本文の終わりに置いてあるため） */
+  var FOOT=(sc&&sc.getAttribute('data-foot'))||'ask';
+  function foot(){var f=document.querySelector('.qrs-foot');if(!f||f.classList.contains('kr-foot'))return;var b=f.querySelector('button');if(!b)return;
+    f.classList.add('kr-foot');var svg=b.querySelector('svg');b.textContent='紹介する';if(svg)b.insertBefore(svg,b.firstChild);b.setAttribute('data-pulse','kairan-open-foot');
+    if(FOOT!=='plain'&&T.ask){var q=document.createElement('p');q.className='kr-fask';q.textContent=T.ask;f.insertBefore(q,b)}}
+  window.addEventListener('load',function(){foot();setTimeout(foot,400)});
   function mount(){document.body.appendChild(ov)}
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
   window.kairanOpen=open;
