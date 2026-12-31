@@ -209,6 +209,16 @@ rep-happiness-2026:
   status: public
   note: 2026-12-25公開。日本4,000人調査と三カ国調査（日本・米国・インドネシア各1,000人）。前のレポートは元の住所に残す
 
+rep-kofukukan-history:
+  title: 高さより広さ　広福観の発展をたどる
+  kind: report
+  genre: 考察
+  url: /kofukukan-history/
+  concepts: [広福観, 幸福25相]
+  related: [app-kofukukan, rep-happiness-2026, app-happiness]
+  status: public
+  note: 2026-12-31 アトリエに追加。2000年の掲示板から2026年12月のメモまでの原文で広福観の発展をたどる。地の文はClaudeの整理
+
 rep-happiness-4000:
   title: 広福観レポート（N=4,000）
   kind: report

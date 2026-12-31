@@ -267,7 +267,7 @@ for (const a of APP_NAMES) qrInjected += injectQr(p('site/' + a), a);
 // 感想欄を出すページ（読者向けのコンテンツは基本すべて）。出さないもの: 入口・一覧（index, societalstrategy, socialstrategy）、
 // 管理・作業用（admin, workshop, group）、旧版の複製（happiness-map の index/index_fix/日付つき版、chugo の複製）
 // アトリエ（/lab/）に並べている制作中のページ。感想に加えて不具合の報告も受け付ける文面にする。アトリエに足したら、ここにも足す
-const PULSE_FB_LAB = ['lab/index.html', 'lab/2027/index.html', 'happiness/index.html', 'happiness-pair/index.html', 'happiness-report/index.html', 'plurality/index.html', 'plurality/jewels.html'];
+const PULSE_FB_LAB = ['lab/index.html', 'lab/2027/index.html', 'happiness/index.html', 'happiness-pair/index.html', 'happiness-report/index.html', 'plurality/index.html', 'plurality/jewels.html', 'kofukukan-history/index.html'];
 const PULSE_FB = ['kinomi/index.html', 'onehour/index.html', 'country/index.html', 'sons/index.html', 'sons_story/index.html', 'sons_fable/index.html',
   'character/index.html', 'chugo/index.html', 'happiness-map/happiness-story.html', 'happiness-map/happiness-report.html'];
 // 画面が切り替わる診断は、最終画面にだけ出す（sel: は要素が現れたら、text: は文言が現れたら）
