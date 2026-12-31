@@ -100,7 +100,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <div id="p-nen" role="tabpanel" aria-labelledby="t-nen" hidden><p class="nx v"><span><b>粘性が高い</b>他・共に寄る</span></p><div id="nen"></div><p class="nx v"><span><b>粘性が低い</b>自・理に寄る</span></p><p class="nx" id="nen-x"><span><b>← 進性が低い</b>久に寄る</span><span><b>進性が高い →</b>進に寄る</span></p><p id="nen-n">十字の線は、このチームの平均です。点の色は、その人がいちばん強く感じている関係相です。近くに並ぶ人どうしの細かな差は、答えるたびに入れかわる程度のものです。</p></div>
 </main>
 <section id="enter" hidden><h1>ハッピーウォール</h1><p>友だちや仲間の幸福の地図を、一枚に並べて見られます。</p><label for="en-c">コード（6文字）</label><input type="text" id="en-c" maxlength="12" autocapitalize="none" autocomplete="off" spellcheck="false"><p id="en-m" role="status">主催者から届いたコードを入れてください。</p><button type="button" class="m" id="en-d">診断して参加する</button><button type="button" id="en-w">みんなの結果を見る</button></section>
-<form id="lock" hidden><h1>ハッピーウォール</h1><p>パスワードを入れると、のせた人の名前と結果を見られます。</p><label for="lk-p">パスワード</label><input type="password" id="lk-p" autocapitalize="none" autocomplete="off" spellcheck="false"><p id="lk-m" role="status"></p><button type="submit" id="lk-b">ひらく</button></form>
+<form id="lock" hidden><h1>ハッピーウォール</h1><p>パスワードを入れると、のせた人の名前と結果を見られます。</p><label for="lk-p">パスワード</label><input type="text" id="lk-p" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"><p id="lk-m" role="status"></p><button type="submit" id="lk-b">ひらく</button></form>
 <p id="none" hidden>このハッピーウォールを開けませんでした。リンクをもう一度確かめてください。</p>
 <p id="wait" hidden>まだ誰ものせていません</p>
 <section id="in" hidden><div id="in-q"></div><div class="it"><p>スマホで読んで5分ほどの診断に答えると、<br>自分の結果をのせられます。</p><p>コード <b id="in-c"></b></p><a id="in-a">この端末で診断する</a></div></section>
@@ -127,14 +127,18 @@ const LK=(/[#&]e=1\.([A-Za-z0-9_-]{60,})/.exec(location.hash)||[])[1]||'',LKK='h
 const lkRead=x=>{const d=JSON.parse(x),p=d.p.slice(0,60).map(q=>({s:unScore(q[0]),n:String(q[1]).slice(0,20)})).filter(q=>q.s);return p.length?{t:String(d.t).slice(0,40),p:p,lock:true}:null};
 async function lkOpen(w){const b=Uint8Array.from(atob(LK.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),pw=new TextEncoder().encode(w.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'')),k0=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveKey']),
   k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k0,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)))}
-function parse(){if(LK){try{const x=sessionStorage.getItem(LKK);return x?lkRead(x):null}catch(e){return null}}const m=/[#&]g=1\.([A-Za-z0-9_-]*)((?:\.[A-Za-z0-9_-]+)+)/.exec(location.hash);if(!m)return null;
+function parse(){if(LK){let x='';try{x=sessionStorage.getItem(LKK)||''}catch(e){}/* 端末の保存が使えないときは、このタブの履歴の中に置く */if(!x)x=history.state&&history.state.lk||'';try{return x?lkRead(x):null}catch(e){return null}}const m=/[#&]g=1\.([A-Za-z0-9_-]*)((?:\.[A-Za-z0-9_-]+)+)/.exec(location.hash);if(!m)return null;
   const p=m[2].slice(1).split('.').slice(0,60).map(x=>({s:unScore(x.slice(0,12)),n:un(x.slice(12)).slice(0,20)})).filter(x=>x.s);return p.length?{t:un(m[1]).slice(0,40),p:p}:null}
 /* 主催者の鍵：管理画面の「名前つきでひらく」から開いたときだけ #…&k= で届く。すぐURLから消し、このタブの中だけに置く（シェアするリンクには入らない） */
 function hostKey(){let k='';const m=/&k=([a-z2-9]{24})(?![a-z0-9])/.exec(location.hash);if(/&k=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&k=[^&]*/g,''))}catch(e){}
   if(!ROOM)return '';try{if(m)sessionStorage.setItem('hf-host-'+ROOM,m[1]);k=sessionStorage.getItem('hf-host-'+ROOM)||''}catch(e){k=m?m[1]:''}return k}
 const NX=!/[#&]n=0(?![0-9])/.test(location.hash),HP='/happiness/',$=id=>document.getElementById(id),EP='https://script.google.com/macros/s/AKfycbwTM1VhCrarem24tT2ertwo4ViNMbhhlPqiuo6CQv0D-3RGaFLG3xApMaoYn5OJu8-cMg/exec',RM_=/[#&]r=([a-z2-9]{6})(?![a-z0-9])/.exec(location.hash),ROOM=RM_?RM_[1]:'',HK=hostKey(),D=ROOM?{t:'',p:[]}:parse();
 if(!D&&LK){document.querySelector('.go').hidden=true;$('lock').hidden=false;$('lk-p').focus();$('lock').onsubmit=async e=>{e.preventDefault();const b=$('lk-b'),m=$('lk-m'),w=$('lk-p').value;if(!w.trim()){m.textContent='パスワードを入れてください。';return}b.disabled=true;m.textContent='確かめています…';
-    try{const x=await lkOpen(w);if(!lkRead(x))throw 0;sessionStorage.setItem(LKK,x);location.reload()}catch(q){b.disabled=false;m.textContent='パスワードが違います。もう一度入れてください。'}};return}
+    const no=t=>{b.disabled=false;m.textContent=t};if(!(window.crypto&&crypto.subtle)){no('このブラウザでは開けません。SafariかChromeで開いてください。');return}
+    if(LK.length%4===1){no('リンクが途中で切れています。リンク全体をコピーして、開き直してください。');return}
+    let x;try{x=await lkOpen(w)}catch(q){no('開けませんでした。このリンクと組になっているパスワードか、リンクが途中で切れていないかを確かめてください。');return}
+    if(!lkRead(x)){no('開けませんでした。リンクをもう一度送ってもらってください。');return}
+    let kept=false;try{sessionStorage.setItem(LKK,x);kept=true}catch(q){}if(!kept)try{history.replaceState({lk:x},'')}catch(q){no('このブラウザでは開けません。SafariかChromeで開いてください。');return}location.reload()};return}
 if(!D){if(location.hash.length>2){$('none').hidden=false;return}
   $('enter').hidden=false;document.querySelector('.go').hidden=true;const go=f=>{const c=$('en-c').value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,''),m=$('en-m');if(!/^[a-z2-9]{6}$/.test(c)){m.textContent='コードは英数字6文字です。';$('en-c').focus();return}m.textContent='確かめています…';
     fetch(EP+'?r='+c).then(x=>x.json()).then(d=>{if(!d.ok){m.textContent='このコードのハッピーウォールは見つかりませんでした。';return}f(c)}).catch(()=>{m.textContent='つながりませんでした。もう一度押してください。'})};
