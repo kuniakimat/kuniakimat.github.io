@@ -260,11 +260,13 @@ function ready(){els.forEach(v=>v.done=false);kick()}
 const T0=0,io='IntersectionObserver'in window?new IntersectionObserver(es=>{es.forEach(e=>{const v=els.find(x=>x.cv===e.target);if(!v)return;v.vis=e.isIntersecting;if(v.vis){v.seen=true;kick()}})},{threshold:.15}):null;
 /* 名前は当面、aさん・bさん…で出す（2026-12-24）。のせた順に付ける。本名に戻すときは ANON を false に。
    本人が入れた名前は、公開スクリプトが返さず、管理画面だけが鍵つきで読む。o は #g= の古いリンクに入っている名前（画面には出さない） */
+/* 一人の診断結果まで開くのは、鍵つき、#g= のリンク（サンプルなど）、主催者の画面。コードだけで開くウォール（#r=）は、リンクが広がると誰でも読めるので、大きな地図まで（2026-12-31、松村さんの了承） */
+const DT=!ROOM||!!HK,SEE=DT?'の診断結果を見る':'の地図を大きく見る';
 const ANON=!D.lock;let nth=0;
 function alias(p){p.o=p.n||'';if(ANON){let k=nth++,t='';do{t=String.fromCharCode(97+k%26)+t;k=Math.floor(k/26)-1}while(k>=0);p.n=t+'さん'}p.al=p.n;return p}
 /* 主催者の画面だけ：本名を出す（管理画面の「名前つきでひらく」）。名前は鍵つきで読み、読めるまでは記号のまま */
 let real=false,asked='';const RN=new Map();
-function label(p){const n=real&&RN.get(p.i)||p.al;if(p.n===n)return false;p.n=n;const c=p.f&&p.f.querySelector('.nm');if(c)c.textContent=n;if(p.f)p.f.querySelector('button').setAttribute('aria-label',n+'の診断結果を見る');return true}
+function label(p){const n=real&&RN.get(p.i)||p.al;if(p.n===n)return false;p.n=n;const c=p.f&&p.f.querySelector('.nm');if(c)c.textContent=n;if(p.f)p.f.querySelector('button').setAttribute('aria-label',n+SEE);return true}
 function relabel(){let ch=false;D.p.forEach(p=>{if(label(p))ch=true});if(ch){refresh(false);TEE.run();NEN.run()}}
 async function readNames(){if(!HK||!real)return;const ids=D.p.map(p=>p.i+p.s.join('')).join();if(ids===asked)return;asked=ids;try{const d=await(await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({a:'names',r:ROOM,k:HK})})).json();
   if(!d.ok){if(d.e==='busy')asked='';else{real=false}relabel();return}RN.clear();d.m.forEach(m=>{if(m.n)RN.set(m.i,m.n)});relabel()}catch(e){asked=''}}
@@ -283,7 +285,7 @@ const TYPES=['','自己没入型','関係安定型','深淵探求型','自己拡
 function typeOf(s){const R=[0,1,2,3,4],ka=R.map(k=>R.reduce((a,j)=>a+s[k*5+j],0)/5),ja=R.map(j=>R.reduce((a,k)=>a+s[k*5+j],0)/5),lit=s.filter(v=>v>=4).length,K=ka.filter(v=>v>=3.8).length,J=ja.filter(v=>v>=3.8).length,d=ka.indexOf(Math.max(...ka)),w=K+J;
   if(lit>=16||(lit>=12&&K>=4&&J>=4))return 7;if((K>=3&&J>=3)||(lit>=10&&w>=5))return 6;if((d===1||d===2)&&lit>=5&&w>=3)return 5;if((d===0||d===4)&&lit>=4&&w>=3)return 4;if(d===3)return 3;return d===1||d===2?2:1}
 function add(p,delay){const f=document.createElement('figure'),b=document.createElement('button'),c=document.createElement('canvas'),t=document.createElement('figcaption');
-  b.type='button';b.dataset.pulse='一人の診断結果';b.setAttribute('aria-label',(p.n||'この人')+'の診断結果を見る');b.append(c);if(p.n){const n=document.createElement('span');n.className='nm';n.textContent=p.n;t.append(n)}const ty=document.createElement('small');ty.textContent=tyName(p.s);t.append(ty);f.append(b,t);wall.append(f);p.f=f;p.v=view1(c,p.s,wall.children.length*7,delay);b.onclick=()=>openRes(p);watch(p.v)}
+  b.type='button';b.dataset.pulse=DT?'一人の診断結果':'一枚を大きく';b.setAttribute('aria-label',(p.n||'この人')+SEE);b.append(c);if(p.n){const n=document.createElement('span');n.className='nm';n.textContent=p.n;t.append(n)}const ty=document.createElement('small');ty.textContent=tyName(p.s);t.append(ty);f.append(b,t);wall.append(f);p.f=f;p.v=view1(c,p.s,wall.children.length*7,delay);b.onclick=()=>DT?openRes(p):open(p.s,p.n,tyName(p.s));watch(p.v)}
 function drop(p){p.f.remove();const i=els.indexOf(p.v);if(i>=0)els.splice(i,1);if(io)io.unobserve(p.v.cv)}
 function watch(v){if(io)io.observe(v.cv);else v.seen=true}
 {const b=$('avg').querySelector('button');b.setAttribute('aria-label','みんなの平均を大きく見る');avgV=view1(b.firstChild,Array(25).fill(1),3,0);watch(avgV);b.onclick=()=>open(avg,'みんなの平均')}
