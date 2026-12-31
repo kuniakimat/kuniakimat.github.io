@@ -5,11 +5,12 @@
    経路（ref 列）: ?from= / ?src= / ?utm_source=（+ utm_campaign）があればその値、なければ参照元ホスト、サイト内の移動は internal:<直前のページ>、参照元が無くアプリ内ブラウザ（LINE / Facebook / Instagram / X など）と判る場合は app:<名前>、どれも無ければ direct。
    追加項目: vid（端末ID）/ ss（訪問ID）/ vs（new=初来訪, ret=再訪）/ z（タイムゾーン）/ w（画面幅）/ x（pv=アプリ名, click=押した先, sc=スクロール到達 25・50・75・100）。
    data-lib="1" で最終画面の下部にライブラリへのリンクを出す（表示の条件は感想欄と同じ。絵本は #ending の中）。
+   data-like="1" でページ末尾にいいねボタンを出す（data-fb のページも、絵本をのぞき同じ形）。押した人にだけ、ひとこと欄が開く。いいねは click の x=like で届く。
    click は <a> と <button> の押下。data-pulse="名前" を付けると、その名前で記録する。 */
 !function(){
   if(window.__pulseLoaded)return;window.__pulseLoaded=!0;
   var EP='https://script.google.com/macros/s/AKfycbwHLV-JUWhJBRUuOBBFRwWafRCzEpHFSLCZGSaJVKbDdpmOG6cVsIotH1AMWc3AzDc1/exec';
-  var sc=document.currentScript,FB=!!(sc&&sc.getAttribute('data-fb')),LAB=!!(sc&&sc.getAttribute('data-fb')==='lab'),BOOK=sc&&sc.getAttribute('data-book')==='1',END=(sc&&sc.getAttribute('data-end'))||'',LIB=sc&&sc.getAttribute('data-lib')==='1';
+  var sc=document.currentScript,FB=!!(sc&&sc.getAttribute('data-fb')),LAB=!!(sc&&sc.getAttribute('data-fb')==='lab'),BOOK=sc&&sc.getAttribute('data-book')==='1',END=(sc&&sc.getAttribute('data-end'))||'',LIKE=!!(sc&&sc.getAttribute('data-like')),LIB=sc&&sc.getAttribute('data-lib')==='1';
   var off=!1,me=!1,q=new URLSearchParams(location.search);
   try{
     if(q.get('me')==='1'||q.get('nopulse')==='1'){localStorage.setItem('pulse_me','1');localStorage.removeItem('pulse_off')}
@@ -90,11 +91,11 @@
     }catch(err){}
   },!0);
 
-  if(!FB&&!LIB)return;
+  if(!FB&&!LIB&&!LIKE)return;
   /* 感想欄（FB）とライブラリへのリンク（LIB） */
   var css=document.createElement('style');
-  css.textContent=':root{--pl-bg:rgba(255,255,255,.96);--pl-fg:#1a1a1a;--pl-sub:#5b5b5b;--pl-bd:rgba(0,0,0,.16);--pl-in:#fff;--pl-ac:#1a1a1a;--pl-acfg:#fff;--pl-star:#c9c9c9;--pl-on:#d99a1c}'+
-  '@media (prefers-color-scheme:dark){:root{--pl-bg:rgba(34,34,38,.96);--pl-fg:#f2f2f2;--pl-sub:#b5b5b5;--pl-bd:rgba(255,255,255,.24);--pl-in:#1c1c1f;--pl-ac:#f2f2f2;--pl-acfg:#111;--pl-star:#5a5a5a;--pl-on:#f0b53c}}'+
+  css.textContent=':root{--pl-bg:rgba(255,255,255,.96);--pl-fg:#1a1a1a;--pl-sub:#5b5b5b;--pl-bd:rgba(0,0,0,.16);--pl-in:#fff;--pl-ac:#1a1a1a;--pl-acfg:#fff;--pl-star:#c9c9c9;--pl-on:#d99a1c;--pl-hot:#d6336c}'+
+  '@media (prefers-color-scheme:dark){:root{--pl-bg:rgba(34,34,38,.96);--pl-fg:#f2f2f2;--pl-sub:#b5b5b5;--pl-bd:rgba(255,255,255,.24);--pl-in:#1c1c1f;--pl-ac:#f2f2f2;--pl-acfg:#111;--pl-star:#5a5a5a;--pl-on:#f0b53c;--pl-hot:#ff7aa5}}'+
   '.pl-wrap{position:relative;z-index:2147482500;display:flex;justify-content:center;padding:36px 16px 4px}'+
   '.pl-card{box-sizing:border-box;width:min(100%,460px);background:var(--pl-bg);color:var(--pl-fg);border:1px solid var(--pl-bd);border-radius:14px;padding:18px 18px 16px;text-align:left;font:400 13.5px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}'+
   '.pl-card p{margin:0 0 10px;color:var(--pl-fg)}'+
@@ -114,6 +115,15 @@
   '.pl-lib{position:relative;z-index:2147482500;text-align:center;padding:26px 16px 0;font:400 12px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}'+
   '.pl-lib a{color:inherit;opacity:.78;text-decoration:underline;text-underline-offset:3px;padding:8px 6px}'+
   '#ending .pl-lib{padding:0}'+
+  '.pl-like{padding:14px 16px}'+
+  '.pl-lrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}'+
+  '.pl-heart{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--pl-bd);border-radius:999px;font-weight:600;font-size:14px;line-height:1;color:var(--pl-fg);-webkit-tap-highlight-color:transparent}'+
+  '.pl-heart span{font-size:19px;line-height:1;color:var(--pl-sub)}'+
+  '.pl-heart[aria-pressed="true"]{border-color:var(--pl-hot)}.pl-heart[aria-pressed="true"] span{color:var(--pl-hot)}'+
+  '.pl-more{all:unset;cursor:pointer;font-size:12px;color:var(--pl-sub);text-decoration:underline;text-underline-offset:3px;padding:14px 2px}'+
+  '.pl-heart:focus-visible,.pl-more:focus-visible{outline:2px solid var(--pl-on);outline-offset:2px}'+
+  '.pl-form{margin-top:12px}.pl-form[hidden]{display:none}.pl-like .pl-form textarea{min-height:60px}'+
+  '@media (prefers-reduced-motion:no-preference){.pl-heart[aria-pressed="true"] span{animation:pl-pop .32s ease-out}}@keyframes pl-pop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}'+
   '@media print{.pl-wrap,.pl-open,.pl-ov,.pl-lib{display:none!important}}';
   document.head.appendChild(css);
 
@@ -138,6 +148,40 @@
     });
     paint();return c;
   }
+  /* いいねボタン。押した人にだけ、ひとこと欄が開く。「気になる点を知らせる」からも同じ欄が開く。
+     いいねは t:'click' x:'like'（一つのページにつき端末ごとに一回）、ひとことは t:'fb'（いいねの後は本文の頭に ［いいね］）で届く */
+  function likeUnit(){
+    var c=document.createElement('div');c.className='pl-card pl-like';if(LAB)c.id='fb';
+    var key='pulse_like:'+page,liked=!1;try{liked=localStorage.getItem(key)==='1'}catch(e){}
+    var items=LAB?[].map.call(document.querySelectorAll('[data-fb-item]'),function(x){return x.getAttribute('data-fb-item')}):[];
+    c.innerHTML='<div class="pl-lrow"><button type="button" class="pl-heart" aria-pressed="false"><span aria-hidden="true">♡</span><b>いいね</b></button>'+
+      '<button type="button" class="pl-more">'+(LAB?'不具合や気になる点を知らせる':'気になる点を知らせる')+'</button></div>'+
+      '<div class="pl-form" hidden><p class="pl-ask"></p>'+
+      (items.length?'<select class="pl-sel" aria-label="どれについてか"><option value="">どれについてですか（任意）</option>'+items.map(function(n){return '<option>'+n+'</option>'}).join('')+'</select>':'')+
+      '<textarea aria-label="ひとこと" maxlength="2000"></textarea>'+
+      '<div class="pl-row"><span class="pl-note">匿名で届きます。</span><button type="button" class="pl-send" disabled>送る</button></div></div>';
+    var heart=c.querySelector('.pl-heart'),ico=heart.querySelector('span'),more=c.querySelector('.pl-more'),form=c.querySelector('.pl-form'),ask=c.querySelector('.pl-ask'),ta=c.querySelector('textarea'),btn=c.querySelector('.pl-send'),sel=c.querySelector('.pl-sel');
+    function paint(){heart.setAttribute('aria-pressed',liked?'true':'false');ico.textContent=liked?'♥':'♡';btn.disabled=!ta.value.trim()}
+    function open(byLike){
+      ask.textContent=byLike?'ありがとうございます。よければ、ひとこと。':'どんなことでも、お知らせください。';
+      ta.placeholder=byLike?'よかった点、心に残ったことなど':(LAB?'動かないところ、表示のおかしなところ、わかりにくかった点など':'わかりにくかった点など');
+      form.hidden=!1;more.style.display='none';
+    }
+    heart.addEventListener('click',function(){
+      if(!liked){liked=!0;try{localStorage.setItem(key,'1')}catch(e){}send({t:'click',x:'like'},!0)}
+      paint();if(form.hidden)open(!0);
+    });
+    more.addEventListener('click',function(){open(liked);try{ta.focus()}catch(e){}});
+    ta.addEventListener('input',paint);
+    ['click','keydown','keyup','touchstart','touchend','pointerdown','pointerup','mousedown','mouseup'].forEach(function(ev){c.addEventListener(ev,function(e){e.stopPropagation()})});
+    btn.addEventListener('click',function(){
+      if(btn.disabled)return;
+      var was=off;off=!1;send({t:'fb',r:0,c:(liked?'［いいね］':'')+(sel&&sel.value?'['+sel.value+'] ':'')+ta.value.trim()});off=was;
+      form.innerHTML='<p style="margin:0">ありがとうございます。受け取りました。</p>';
+    });
+    c.openForm=function(){open(liked)};
+    paint();return c;
+  }
   function libLink(){
     var d=document.createElement('div');d.className='pl-lib';
     d.innerHTML='<a href="/societalstrategy/" data-pulse="library">社会戦略コンテンツのライブラリ →</a>';
@@ -158,7 +202,7 @@
       sync();
     }else{
       var els=[];
-      if(FB){var w=document.createElement('div');w.className='pl-wrap';w.appendChild(card());els.push(w)}
+      var lk=null;if(FB||LIKE){var w=document.createElement('div');w.className='pl-wrap';lk=likeUnit();w.appendChild(lk);els.push(w)}
       if(LIB)els.push(libLink());
       /* data-end="sel:CSS" または "text:文言" があれば、最終画面になるまで隠す（画面が切り替わる診断用） */
       if(END){
@@ -174,7 +218,7 @@
           if(foot&&foot.parentNode){foot.style.paddingBottom='10px';foot.parentNode.insertBefore(x,foot.nextSibling)}else document.body.appendChild(x);
         }else if(foot&&foot.parentNode)foot.parentNode.insertBefore(x,foot);else document.body.appendChild(x);
       });
-      if(LAB&&location.hash==='#fb'){var t=document.getElementById('fb');if(t)t.scrollIntoView({block:'center'})}
+      if(LAB&&location.hash==='#fb'){var t=document.getElementById('fb');if(t){if(lk)lk.openForm();t.scrollIntoView({block:'center'})}}
     }
   }
   if(document.readyState==='complete')setTimeout(mount,0);else addEventListener('load',function(){setTimeout(mount,0)});
