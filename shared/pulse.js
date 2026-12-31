@@ -115,10 +115,10 @@
   '.pl-lib{position:relative;z-index:2147482500;text-align:center;padding:26px 16px 0;font:400 12px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}'+
   '.pl-lib a{color:inherit;opacity:.78;text-decoration:underline;text-underline-offset:3px;padding:8px 6px}'+
   '#ending .pl-lib{padding:0}'+
-  '.pl-like{padding:14px 16px}'+
-  '.pl-lrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}'+
-  '.pl-heart{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--pl-bd);border-radius:999px;font-weight:600;font-size:14px;line-height:1;color:var(--pl-fg);-webkit-tap-highlight-color:transparent}'+
-  '.pl-heart span{font-size:19px;line-height:1;color:var(--pl-sub)}'+
+  '.pl-card.pl-like{padding:4px 0;background:transparent;border:0;box-shadow:none}'+
+  '.pl-lrow{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}'+
+  '.pl-heart{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--pl-bd);border-radius:999px;font-weight:400;font-size:12.5px;line-height:1;color:var(--pl-sub);-webkit-tap-highlight-color:transparent}'+
+  '.pl-heart span{font-size:15px;line-height:1;color:var(--pl-sub)}.pl-heart b{font-weight:400}'+
   '.pl-heart[aria-pressed="true"]{border-color:var(--pl-hot)}.pl-heart[aria-pressed="true"] span{color:var(--pl-hot)}'+
   '.pl-more{all:unset;cursor:pointer;font-size:12px;color:var(--pl-sub);text-decoration:underline;text-underline-offset:3px;padding:14px 2px}'+
   '.pl-heart:focus-visible,.pl-more:focus-visible{outline:2px solid var(--pl-on);outline-offset:2px}'+
@@ -134,7 +134,7 @@
     c.innerHTML='<p>'+(LAB?'制作中のものです。感想や、動かないところ、表示のおかしなところをお知らせください。':'試作版をご覧いただき、ありがとうございます。感想をひとこといただけると、改善の助けになります。')+'</p>'+
       (items.length?'<select class="pl-sel" aria-label="どれについてか"><option value="">どれについてですか（任意）</option>'+items.map(function(n){return '<option>'+n+'</option>'}).join('')+'</select>':'')+
       '<div class="pl-stars" role="radiogroup" aria-label="評価（5段階）"></div>'+
-      '<textarea aria-label="感想" maxlength="2000" placeholder="'+(LAB?'感想、不具合、わかりにくかった点など':'よかった点、わかりにくかった点など')+'"></textarea>'+
+      '<textarea aria-label="感想" maxlength="2000" placeholder="'+'感じたこと、気づいた点など'+'"></textarea>'+
       '<div class="pl-row"><span class="pl-note">匿名で届きます。</span><button type="button" class="pl-send" disabled>送る</button></div>';
     var stars=c.querySelector('.pl-stars'),ta=c.querySelector('textarea'),btn=c.querySelector('.pl-send'),sel=c.querySelector('.pl-sel'),r=0;
     function paint(){[].forEach.call(stars.children,function(b,i){b.className=i<r?'on':'';b.setAttribute('aria-checked',i+1===r?'true':'false')});btn.disabled=!(r||ta.value.trim())}
@@ -148,15 +148,15 @@
     });
     paint();return c;
   }
-  /* いいねボタン。押した人にだけ、ひとこと欄が開く。「気になる点を知らせる」からも同じ欄が開く。
+  /* いいねボタン。押した人にだけ、ひとこと欄が開く。「感想を送る」からも同じ欄が開く。見た目は控えめに（枠なし・小さめ）、否定の語は画面に出さない（2027-01-01 本人指示）。
      いいねは t:'click' x:'like'（一つのページにつき端末ごとに一回。集計はこちらで数える）と、t:'fb' r=5 c='［いいね］'（受け口がすぐメールで知らせる）の二つで届く。
-     ひとことは t:'fb'（いいねの後は r=5 で本文の頭に ［いいね］、「気になる点」からは r=0）で届く */
+     ひとことは t:'fb'（いいねの後は r=5 で本文の頭に ［いいね］、「感想を送る」からは r=0）で届く */
   function likeUnit(){
     var c=document.createElement('div');c.className='pl-card pl-like';if(LAB)c.id='fb';
     var key='pulse_like:'+page,liked=!1;try{liked=localStorage.getItem(key)==='1'}catch(e){}
     var items=LAB?[].map.call(document.querySelectorAll('[data-fb-item]'),function(x){return x.getAttribute('data-fb-item')}):[];
     c.innerHTML='<div class="pl-lrow"><button type="button" class="pl-heart" aria-pressed="false"><span aria-hidden="true">♡</span><b>いいね</b></button>'+
-      '<button type="button" class="pl-more">'+(LAB?'不具合や気になる点を知らせる':'気になる点を知らせる')+'</button></div>'+
+      '<button type="button" class="pl-more">'+'感想を送る'+'</button></div>'+
       '<div class="pl-form" hidden><p class="pl-ask"></p>'+
       (items.length?'<select class="pl-sel" aria-label="どれについてか"><option value="">どれについてですか（任意）</option>'+items.map(function(n){return '<option>'+n+'</option>'}).join('')+'</select>':'')+
       '<textarea aria-label="ひとこと" maxlength="2000"></textarea>'+
@@ -164,8 +164,8 @@
     var heart=c.querySelector('.pl-heart'),ico=heart.querySelector('span'),more=c.querySelector('.pl-more'),form=c.querySelector('.pl-form'),ask=c.querySelector('.pl-ask'),ta=c.querySelector('textarea'),btn=c.querySelector('.pl-send'),sel=c.querySelector('.pl-sel');
     function paint(){heart.setAttribute('aria-pressed',liked?'true':'false');ico.textContent=liked?'♥':'♡';btn.disabled=!ta.value.trim()}
     function open(byLike){
-      ask.textContent=byLike?'ありがとうございます。よければ、ひとこと。':'どんなことでも、お知らせください。';
-      ta.placeholder=byLike?'よかった点、心に残ったことなど':(LAB?'動かないところ、表示のおかしなところ、わかりにくかった点など':'わかりにくかった点など');
+      ask.textContent=byLike?'ありがとうございます。よければ、ひとこと。':'感想をお聞かせください。';
+      ta.placeholder=byLike?'よかった点、心に残ったことなど':'感じたこと、気づいた点など';
       form.hidden=!1;more.style.display='none';
     }
     heart.addEventListener('click',function(){
