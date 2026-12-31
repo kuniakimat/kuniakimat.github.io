@@ -420,7 +420,9 @@ function paint(a,dt){const P=D.p,n=P.length;if(!a.W||!ok)return;g=a.g;g.setTrans
     if(FR==='line'){Q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()}
     else Q.forEach((p,i)=>{const o=Q[(i+Q.length-1)%Q.length],u=Q[(i+1)%Q.length],t=(b)=>{const d=Math.hypot(b[0]-p[0],b[1]-p[1])||1,m=Math.min(z*.26,d/2);return[p[0]+(b[0]-p[0])/d*m,p[1]+(b[1]-p[1])/d*m]},A1=t(o),B1=t(u);g.moveTo(A1[0],A1[1]);g.lineTo(p[0],p[1]);g.lineTo(B1[0],B1[1])});
     g.stroke();g.globalAlpha=1}}
-function loop(now){raf=0;const dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;T+=dt*.62;let on=false;A.forEach(a=>{if(a.on){paint(a,dt);on=true}});if(on&&(!RM||!ok))raf=requestAnimationFrame(loop)}
+/* 全体の遅さ（2026-12-31、松村さん「1.5倍から2倍くらい遅いほうがいい」）。字の動きも寄り引きも同じ割合で遅くする。URLに ?slow=1.5 のように付けると見比べられる */
+const SLOW=Math.max(1,Math.min(3,+new URLSearchParams(location.search).get('slow')||1.75));
+function loop(now){raf=0;const dt=Math.min(.1,(now-last)/1000)/SLOW;last=now;if(document.hidden)return;T+=dt*.62;let on=false;A.forEach(a=>{if(a.on){paint(a,dt);on=true}});if(on&&(!RM||!ok))raf=requestAnimationFrame(loop)}
 function run(){if(!raf&&A.some(a=>a.on)){last=performance.now();raf=requestAnimationFrame(loop)}}
 addEventListener('resize',()=>{A.forEach(a=>{if(a.on)fit(a)});run()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)run()});
 return {make,frame(x){if(x){FR=x;run()}return FR},see(k){lv=LVS[as=k];ap=0},show(a,f){a.on=f;if(f){fit(a);run()}},run}})();
