@@ -729,7 +729,7 @@ a.pr-a{display:flex;align-items:center;justify-content:center;text-decoration:no
 <div id="pg-res" class="scr">
   <div class="wrap">
     <div class="pr-new" id="pair-new" hidden></div>
-    <div class="mx"><p>縦軸は、何との関わりに幸福を感じるか。<br>横軸は、どのような時間のあり方に幸福を感じるか。</p><p>左下には自分自身の今この瞬間の幸福があり、右上には時を超えて変わらない原理に触れる幸福があります。</p><p>明るいマスほど、<span id="mx-w">あなた</span>が強く幸福を感じる領域です。</p></div>
+    <div class="mx"><p>縦軸は、何との関わりに幸福を感じるか。<br>横軸は、どのような時間のあり方に幸福を感じるか。</p><p>左下には自分自身の今この瞬間の幸福があり、右上には時を超えて変わらない原理に触れる幸福があります。</p><p>明るいマスほど、<span id="mx-w">あなた</span>が強く幸福を感じる領域です。右下の光の線も、強いほど増えます。</p></div>
     <h2 class="res-h res-s" id="res-h" style="margin-bottom:0">あなたの幸福地図</h2>
         <div class="vg"><div class="ay"><b>世界の原理</b>関係相<b>自分自身</b></div><div class="vy" id="vw-y" aria-hidden="true"></div><div class="vc"><canvas id="vw-c" aria-hidden="true"></canvas><div class="vh" id="vw-h"></div></div><div class="vx" id="vw-x" aria-hidden="true"></div><div class="ax"><b>今この瞬間</b>時間相<b>時を超えて</b></div></div>
     <div class="hf-room" id="room-top" hidden></div>
@@ -1343,6 +1343,7 @@ function buildMatrix(){
 
 /* ── 25マスの見え方（白黒・カラー・文字・動く文字）────────────
    並びは地図「幸福を旅する」どおり：縦は下から 自・合・他・共・理、横は左から 瞬・進・頂・回・久。明るさが点数 */
+var HFM={lev:1,mark:true};
 var HFDyn=(function(){
 const BG='#0d0d0d',T0=0,KANJI='快得誇保足触与結恩慈祭開栄役和戯学顕整悟溶創恍巡愛',KN=['自','他','共','理','合'],JN=['瞬','進','頂','回','久'];
   const COL=[[255,246,120],[255,138,138],[120,245,195],[30,170,240],[255,188,128]],POS=[0,2,3,4,1],ROWS='理共他合自',COLS='瞬進頂回久';
@@ -1368,12 +1369,18 @@ function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r)
   const LAG=.5,STEP=.36,RISE=1.3,END=LAG+8*STEP+RISE,PC=[.05,.13,.28,.58,1],PM=[.04,.12,.26,.56,1],LT=[.17,.26,.4,.62,1],TN={};
   const ip=(A,v)=>{const f=Math.max(1,Math.min(5,v)),k=Math.min(4,Math.floor(f));return A[k-1]+(A[k]-A[k-1])*(f-k)};
   function ink(n,css){const id=n+css;if(TN[id])return TN[id];const o=document.createElement('canvas');o.width=o.height=240;const q=o.getContext('2d');q.drawImage(SP[n],0,0);q.globalCompositeOperation='source-in';q.fillStyle=css;q.fillRect(0,0,240,240);return TN[id]=o}
-  function panels(v,x0,y0,s,q,el,mono){
-    for(let k=0;k<5;k++)for(let j=0;j<5;j++){const n=k*5+j,sc=+v[n],cx=x0+(j+.5)*s,cy=y0+(4-POS[k]+.5)*s,w=s*.92,r=s*.085,C=mono?[244,242,236]:COL[k],
-      f=sm((el-LAG-(POS[k]+j)*STEP)/RISE),L=.035+(ip(mono?PM:PC,sc)-.035)*f,mix=x=>Math.round(11+(x-11)*L),dg=s*.76,on=sc>=3.5,a=on?.13*(1-f):.13+(ip([.28,.3,.34,.34,.34],sc)-.13)*f,b=on?sm((f-.3)/.5):0;
+  /* 色の明るさ：もとの色は黄が明るく青が暗い。同じ点なら五色が同じ明るさ（L*）に見える濃さを使う。HFM.lev 2＝すべての点でそろえる、1＝4点以下をそろえ5点はもとの色、0＝そろえない */
+  const LST=[6,14,27,50,80],lin=c=>(c/=255)<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4),Ls=m=>{const y=.2126*lin(m[0])+.7152*lin(m[1])+.0722*lin(m[2]);return y>.008856?116*Math.cbrt(y)-16:903.3*y},EV={};
+  function tone(k,sc){const lv=HFM.lev;if(!lv||lv===1&&sc===5)return COL[k].map(x=>Math.round(11+(x-11)*PC[sc-1]));const id=k*10+sc;if(EV[id])return EV[id];const at=x=>COL[k].map(c=>x<=1?11+(c-11)*x:c+(255-c)*(x-1));let a=0,b=2;for(let i=0;i<20;i++){const m=(a+b)/2;if(Ls(at(m))<LST[sc-1])a=m;else b=m}return EV[id]=at(a)}
+  /* 右下の角の、斜めの光の線：3点1本・4点2本・5点3本。下の点ほど淡くして、線だけが目立たないようにする */
+  function slash(sc,c,cx,cy,w,s,f){const N=sc-2,X=cx+w/2,Y=cy+w/2;if(N<1||f<.01)return;const al=[.16,.34,1][N-1]*f,dk='rgb('+c.map(q=>Math.round(q*.55))+')',st=(a,b,css,o)=>{g.globalAlpha=o;g.fillStyle=css;g.beginPath();g.moveTo(X-a,Y);g.lineTo(X-b,Y);g.lineTo(X,Y-b);g.lineTo(X,Y-a);g.fill()};
+    g.save();rrect(cx-w/2,cy-w/2,w,w,s*.085);g.clip();for(let i=0;i<N;i++){const t=s*(.1+i*.085),h=Math.max(1.2,s*.036);if(N===3)st(t+h,t+h*1.5,dk,.5*f);st(t,t+h,'#fff',al)}g.restore()}
+  function panels(v,x0,y0,s,q,el,mono,plain){const mk=HFM.mark&&!mono&&!plain&&s>=32;
+    for(let k=0;k<5;k++)for(let j=0;j<5;j++){const n=k*5+j,sc=+v[n],cx=x0+(j+.5)*s,cy=y0+(4-POS[k]+.5)*s,w=s*.92,r=s*.085,C=mono?[244,242,236]:tone(k,sc),
+      f=sm((el-LAG-(POS[k]+j)*STEP)/RISE),L=.035+(ip(PM,sc)-.035)*f,mix=mono?x=>Math.round(11+(x-11)*L):(x,i)=>{const z=11+(COL[k][i]-11)*.035;return Math.round(z+(x-z)*f)},dg=s*(mk?.68:.76),gx=cx-(mk?s*.032:0),gy=cy-(mk?s*.04:0),on=sc>=3.5,a=on?.13*(1-f):.13+(ip([.28,.3,.34,.34,.34],sc)-.13)*f,b=on?sm((f-.3)/.5):0;
       g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='rgb('+C.map(mix)+')';rrect(cx-w/2,cy-w/2,w,w,r);g.fill();
-      if(a>.004){g.globalAlpha=a;g.drawImage(mono?ink(n,'#fff'):SP[n],cx-dg/2,cy-dg/2,dg,dg)}
-      if(b>.004){g.globalAlpha=b;g.drawImage(ink(n,'#07080c'),cx-dg/2,cy-dg/2,dg,dg)}}
+      if(a>.004){g.globalAlpha=a;g.drawImage(mono?ink(n,'#fff'):SP[n],gx-dg/2,gy-dg/2,dg,dg)}
+      if(b>.004){g.globalAlpha=b;g.drawImage(ink(n,'#07080c'),gx-dg/2,gy-dg/2,dg,dg)}if(mk)slash(sc,C,cx,cy,w,s,sm((f-.6)/.4))}
     g.globalAlpha=1}
   function words(v,x0,y0,s){CUR=SP;g.globalCompositeOperation='lighter';for(let k=0;k<5;k++)for(let j=0;j<5;j++){const n=k*5+j,sc=+v[n];LITF=sc>=4.5;glyph(n,x0+(j+.5)*s,y0+(4-POS[k]+.5)*s,s*.84,ip(LT,sc))}g.globalAlpha=1;g.globalCompositeOperation='source-over'}
   function scene(v,d,x0,y0,s,el){panels(v,x0,y0,s,1,el,false)}
@@ -1475,8 +1482,8 @@ const SRC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAPoCAQAAADnqhxvAAE
       hits(document.getElementById('vw-h'),()=>o.s);size()},
     show:function(){},
     still:function(c,sc,w){const v=sc.flat().map(x=>Math.max(1,Math.min(5,x|0)));if(!o)init();put(c,w,()=>panels(v,0,0,w/5,1,99,false))},
-    chip:function(c,k,j,w){const z=w/.92;if(!o)init();put(c,w,()=>panels(Array(25).fill(5),-j*z-z*.04,-(4-POS[k])*z-z*.04,z,1,99,false))},
-    shot:function(){o.t=END;drawOne(o,'c');return o.c},cols:function(){return COL},
+    chip:function(c,k,j,w){const z=w/.92;if(!o)init();put(c,w,()=>panels(Array(25).fill(5),-j*z-z*.04,-(4-POS[k])*z-z*.04,z,1,99,false,true))},
+    shot:function(){o.t=END;drawOne(o,'c');return o.c},cols:function(){return COL},tone:function(k,sc){return tone(k,sc).map(Math.round)},
     /* 「たくさんの地図」のページへ、自分の25マスをこの端末の中だけで渡す */
     carry:function(){try{localStorage.setItem('hf-my-map',o.d)}catch(e){}}
   };
@@ -2163,7 +2170,7 @@ var HFPair=(function(){
     function ink(n){if(INK[n])return INK[n];var o=document.createElement('canvas');o.width=o.height=240;var q=o.getContext('2d');q.drawImage(SP[n],0,0);q.globalCompositeOperation='source-in';q.fillStyle='#07080c';q.fillRect(0,0,240,240);return INK[n]=o}
     function rr(q,x,y,w,h,rad){q.beginPath();q.moveTo(x+rad,y);q.arcTo(x+w,y,x+w,y+h,rad);q.arcTo(x+w,y+h,x,y+h,rad);q.arcTo(x,y+h,x,y,rad);q.arcTo(x,y,x+rad,y,rad);q.closePath()}
     function tileAt(q,n,x,y,w,a,b,ring){var k=n/5|0,C=COL[k],dg=w*.84;q.save();rr(q,x,y,w,w,w*.09);q.clip();
-      [a,b].forEach(function(sc,side){var L=PC[sc-1],hx=x+(side?w/2:0);q.save();q.beginPath();q.rect(hx,y,w/2,w);q.clip();q.globalAlpha=1;q.fillStyle='rgb('+C.map(function(v){return Math.round(11+(v-11)*L)})+')';q.fillRect(x,y,w,w);
+      [a,b].forEach(function(sc,side){var L=PC[sc-1],hx=x+(side?w/2:0);q.save();q.beginPath();q.rect(hx,y,w/2,w);q.clip();q.globalAlpha=1;q.fillStyle='rgb('+HFDyn.tone(n/5|0,sc)+')';q.fillRect(x,y,w,w);
         if(sc>=4){q.globalAlpha=1;q.drawImage(ink(n),x+(w-dg)/2,y+(w-dg)/2,dg,dg)}else{q.globalAlpha=GA[sc-1];q.drawImage(SP[n],x+(w-dg)/2,y+(w-dg)/2,dg,dg)}q.restore()});
       q.restore();if(ring){q.globalAlpha=1;q.strokeStyle='#fff';q.lineWidth=Math.max(1.5,w*.035);rr(q,x-w*.03,y-w*.03,w*1.06,w*1.06,w*.11);q.stroke()}}
     function whenReady(f){load();var tries=0;(function go(){if(!ok){if(tries++<200)setTimeout(go,50);return}f()})()}
@@ -2182,7 +2189,7 @@ var HFPair=(function(){
 
     /* 表現トライ：二枚が重なり、白い霧に包まれ、霧が晴れて一枚が見えてくる。そのあと境目が、波打ち際のように寄せて返す */
     function mapCv(S,px){var o=document.createElement('canvas');o.width=o.height=px;var q=o.getContext('2d'),s=px/5,w=s*.9;for(var n=0;n<25;n++)whole(q,n,(n%5)*s+(s-w)/2,(4-POS[n/5|0])*s+(s-w)/2,w,S[n]);return o}
-    function whole(q,n,x,y,w,sc){var C=COL[n/5|0],L=PC[sc-1],dg=w*.84;q.save();rr(q,x,y,w,w,w*.09);q.clip();q.fillStyle='rgb('+C.map(function(v){return Math.round(11+(v-11)*L)})+')';q.fillRect(x,y,w,w);if(sc>=4)q.drawImage(ink(n),x+(w-dg)/2,y+(w-dg)/2,dg,dg);else{q.globalAlpha=GA[sc-1];q.drawImage(SP[n],x+(w-dg)/2,y+(w-dg)/2,dg,dg)}q.restore()}
+    function whole(q,n,x,y,w,sc){var C=COL[n/5|0],L=PC[sc-1],dg=w*.84;q.save();rr(q,x,y,w,w,w*.09);q.clip();q.fillStyle='rgb('+HFDyn.tone(n/5|0,sc)+')';q.fillRect(x,y,w,w);if(sc>=4)q.drawImage(ink(n),x+(w-dg)/2,y+(w-dg)/2,dg,dg);else{q.globalAlpha=GA[sc-1];q.drawImage(SP[n],x+(w-dg)/2,y+(w-dg)/2,dg,dg)}q.restore()}
     function one(n,sc,px){var o=document.createElement('canvas');o.width=o.height=px;whole(o.getContext('2d'),n,0,0,px,sc);return o}
     function swell(p){p=p-Math.floor(p);return p<.42?sm(p/.42):1-sm((p-.42)/.58)}
     var icur=0,M_HOLD=1.4,M_MOVE=3,M_ZW=.5,M_ZOOM=3,M_FOG=.7,M_STAY=.1,M_CLEAR=1.5;

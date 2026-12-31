@@ -32,6 +32,8 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 const COL=[[255,246,120],[255,138,138],[120,245,195],[30,170,240],[255,188,128]],POS=[0,2,3,4,1];
 /* 灯った字（4点以上）：輪郭はくっきり保つ。光は線のすぐ外側の細い縁だけにし、字を上に重ね、線の中心だけをほんのり白へ寄せる（色は字の色を保つ）。明るさの段は 1〜5点で 5・10・24・67・100% */
 const LVC=[.05,.1,.24,.67,1],LITC=.75;
+/* 4点以下は、同じ点なら五色が同じ明るさ（L*）に見える濃さにする。目標は五色の平均なので、全体の明るさは変わらない。5点はもとの色 */
+const LVK=(()=>{const f=c=>(c/=255)<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4),Ls=(C,a)=>{const m=C.map(v=>13+(v-13)*a),y=.2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2]);return y>.008856?116*Math.cbrt(y)-16:903.3*y};return COL.map(C=>LVC.map((a,i)=>{if(i>3)return a;const T=COL.reduce((s,c)=>s+Ls(c,a),0)/5;let p=0,q=1;for(let z=0;z<18;z++){const m=(p+q)/2;if(Ls(C,m)<T)p=m;else q=m}return p}))})();
 function litOfC(srcC,k,size){const m=Math.max(2,Math.round(size*.12)),S=size+2*m,o=document.createElement('canvas');o.width=o.height=S;o.f=S/size;const q=o.getContext('2d');
   q.save();q.shadowColor='rgba('+COL[k]+',.55)';q.shadowBlur=size*.05;q.shadowOffsetX=S*2;q.drawImage(srcC,m-S*2,m);q.restore();
   q.drawImage(srcC,m,m);q.globalCompositeOperation='lighter';
@@ -73,7 +75,7 @@ function cellDraw(k,j,cx,cy,s,t,bb,set,st,lit){const n=k*5+j,d0=s*.96,{u,q,ph,hk
   else if(j==3){const an=t*Math.PI*2/7.5+h*6.28;put(cx+Math.cos(an)*s*.16,cy+Math.sin(an)*s*.16,d0*.86,bb)}
   else put(cx,cy,d0,bb);g.globalAlpha=1}
 function portrait(p,x0,y0,size,t,base,set,w){if(base<.004)return;const s=size/5;
-  for(let k=0;k<5;k++){const st=rowState(p,k,t,w);for(let j=0;j<5;j++)cellDraw(k,j,x0+(j+.5)*s,y0+(4-POS[k]+.5)*s,s,t,base*LVC[Math.round(p.ba[k*5+j]*4)],set,st,p.ba[k*5+j]>=LITC)}
+  for(let k=0;k<5;k++){const st=rowState(p,k,t,w);for(let j=0;j<5;j++)cellDraw(k,j,x0+(j+.5)*s,y0+(4-POS[k]+.5)*s,s,t,base*LVK[k][Math.round(p.ba[k*5+j]*4)],set,st,p.ba[k*5+j]>=LITC)}
   g.globalAlpha=1}
 /* 飾りのある一枚（広福診断の色字版と同じ描き方）：灯ったマスに相の色の薄い地、行ごとに一つの光が 瞬→進→頂→回→久 と左から右へ流れ、進は残像つきで右上へ、頂は段で上がり、回は軌道の補助線つき、字の大きさは点数の5段階。
    壁のうねりは、明るさを触らずに動く時刻だけで作る（左下の隅から輪が広がる） */
@@ -82,7 +84,7 @@ function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r)
 function deco(p,x0,y0,size,t0,B,set,w){if(B<.004)return;const s=size/5,pid=w?w[2]:p.i,dl=w?Math.hypot(w[0],w[1])/5.2+(fr(pid*12.9898+7.1)-.5)*.2:0,t=t0/SPEED-dl*7.5+300,cyc=7.5,ux=s*.5,home=-.26,RR=s*.16*1.9,X=j=>x0+(j+.5)*s;
   let LITF=false;const glyph=(n,x,y,d,a)=>{a*=B;if(a<.004)return;g.globalAlpha=Math.min(1,a);const L=LITF&&set.lit?set.lit[n]:null;if(L){const e=d*L.f;g.drawImage(L,x-e/2,y-e/2,e,e)}else g.drawImage(set[n],x-d/2,y-d/2,d,d)},spark=(x,y,r,a,k)=>{if(s>7)flash(x,y,r,a*B,k)};
   for(let k=0;k<5;k++){const row=4-POS[k],cy=y0+(row+.5)*s,hk=((-POS[k]*.07+(fr(pid*78.233+k*37.7)-.5)*.06)%1+1)%1,u=(t/cyc+hk)%1,tr0=.10,tr1=.44,fd=.08,ts=.51,ph=t/cyc+hk,ph0=300/cyc-dl+hk;let bm=0;
-    for(let j=0;j<5;j++){const n=k*5+j,sc0=Math.round(p.ba[n]*4)+1,base=LVC[sc0-1],lit=sc0>=4,cx=X(j),h=((k*13+j*29+5+pid*11)*.6180339)%1;bm+=base/5;LITF=lit;
+    for(let j=0;j<5;j++){const n=k*5+j,sc0=Math.round(p.ba[n]*4)+1,base=LVK[k][sc0-1],lit=sc0>=4,cx=X(j),h=((k*13+j*29+5+pid*11)*.6180339)%1;bm+=base/5;LITF=lit;
       g.globalCompositeOperation='source-over';
       if(lit){g.globalAlpha=.13*B;g.fillStyle='rgb('+COL[k]+')';rrect(cx-s*.46,cy-s*.46,s*.92,s*.92,s*.1);g.fill()}
       g.globalCompositeOperation='lighter';const dd=s*.8*[.6,.7,.8,.92,1.04][sc0-1];
@@ -142,7 +144,7 @@ function draw(t,dt){if(!sheetOK||!cam)return;const tg=target(),r=Math.min(1,dt*(
   info.style.opacity=ec*ec;
   /* 一文字へ：選んだマスが、その場所から大きくなる。動きはそのまま続く */
   if(cz>0&&chrShow>=0&&selR){fill(chrShow);const k=chrShow/5|0,j=chrShow%5,c0=selR.s/5,x0=selR.x+(j+.5)*c0,y0=selR.y+(4-POS[k]+.5)*c0,p=P[slots[sy*N+sx]],b=p.ba[chrShow];
-    cellDraw(k,j,x0+(gx-x0)*ec,y0+(gy-y0)*ec,c0+(cL-c0)*ec,t,Math.max(LVC[Math.round(b*4)],.24*ec)*ec,spr(240),rowState(p,k,t,[sx,N-1-sy,sy*N+sx]),b>=LITC)}
+    cellDraw(k,j,x0+(gx-x0)*ec,y0+(gy-y0)*ec,c0+(cL-c0)*ec,t,Math.max(LVK[k][Math.round(b*4)],.24*ec)*ec,spr(240),rowState(p,k,t,[sx,N-1-sy,sy*N+sx]),b>=LITC)}
   g.globalCompositeOperation='source-over';
   /* 戻る印：引ける段があるあいだ、左上に薄く出る */
   const ba=lv>0?.5:0;backA+=(ba-backA)*Math.min(1,dt*6);if(backA>.01){const q=11;g.globalAlpha=backA;g.strokeStyle='#d8d4c8';g.lineWidth=1.6;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(BX+q*.45,BY-q);g.lineTo(BX-q*.55,BY);g.lineTo(BX+q*.45,BY+q);g.stroke();g.globalAlpha=1}}

@@ -32,6 +32,8 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:blo
 const COL=[[255,246,120],[255,138,138],[120,245,195],[30,170,240],[255,188,128]],POS=[0,2,3,4,1];
 /* 灯った字（4点以上）：輪郭はくっきり保つ。光は線のすぐ外側の細い縁だけにし、字を上に重ね、線の中心だけをほんのり白へ寄せる（色は字の色を保つ）。明るさの段は 1〜5点で 5・10・24・67・100% */
 const LVC=[.05,.1,.24,.67,1],LITC=.75;
+/* 4点以下は、同じ点なら五色が同じ明るさ（L*）に見える濃さにする。目標は五色の平均なので、全体の明るさは変わらない。5点はもとの色 */
+const LVK=(()=>{const f=c=>(c/=255)<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4),Ls=(C,a)=>{const m=C.map(v=>13+(v-13)*a),y=.2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2]);return y>.008856?116*Math.cbrt(y)-16:903.3*y};return COL.map(C=>LVC.map((a,i)=>{if(i>3)return a;const T=COL.reduce((s,c)=>s+Ls(c,a),0)/5;let p=0,q=1;for(let z=0;z<18;z++){const m=(p+q)/2;if(Ls(C,m)<T)p=m;else q=m}return p}))})();
 function litOfC(srcC,k,size){const m=Math.max(2,Math.round(size*.12)),S=size+2*m,o=document.createElement('canvas');o.width=o.height=S;o.f=S/size;const q=o.getContext('2d');
   q.save();q.shadowColor='rgba('+COL[k]+',.55)';q.shadowBlur=size*.05;q.shadowOffsetX=S*2;q.drawImage(srcC,m-S*2,m);q.restore();
   q.drawImage(srcC,m,m);q.globalCompositeOperation='lighter';
@@ -73,7 +75,7 @@ function cellDraw(k,j,cx,cy,s,t,bb,set,st,lit){const n=k*5+j,d0=s*.96,{u,q,ph,hk
   else if(j==3){const an=t*Math.PI*2/7.5+h*6.28;put(cx+Math.cos(an)*s*.16,cy+Math.sin(an)*s*.16,d0*.86,bb)}
   else put(cx,cy,d0,bb);g.globalAlpha=1}
 function portrait(p,x0,y0,size,t,base,set,w){if(base<.004)return;const s=size/5;
-  for(let k=0;k<5;k++){const st=rowState(p,k,t,w);for(let j=0;j<5;j++)cellDraw(k,j,x0+(j+.5)*s,y0+(4-POS[k]+.5)*s,s,t,base*LVC[Math.round(p.ba[k*5+j]*4)],set,st,p.ba[k*5+j]>=LITC)}
+  for(let k=0;k<5;k++){const st=rowState(p,k,t,w);for(let j=0;j<5;j++)cellDraw(k,j,x0+(j+.5)*s,y0+(4-POS[k]+.5)*s,s,t,base*LVK[k][Math.round(p.ba[k*5+j]*4)],set,st,p.ba[k*5+j]>=LITC)}
   g.globalAlpha=1}
 /* 一文字の説明。英語は地図「幸福を旅する」に併記の語、記述は広福診断の設問の文 */
 const KN=['自','他','共','理','合'],KE=['self','relation','society','principle','flow'],JN=['瞬','進','頂','回','久'],JE=['passing','progress','peak','perpetual','permanent'];
@@ -107,7 +109,7 @@ function draw(t,dt){if(!sheetOK||!cam)return;const tg=target(),r=Math.min(1,dt*(
   info.style.opacity=ec*ec;
   /* 一文字へ：選んだマスが、その場所から大きくなる。動きはそのまま続く */
   if(cz>0&&chrShow>=0&&selR){fill(chrShow);const k=chrShow/5|0,j=chrShow%5,c0=selR.s/5,x0=selR.x+(j+.5)*c0,y0=selR.y+(4-POS[k]+.5)*c0,p=P[slots[sy*N+sx]],b=p.ba[chrShow];
-    cellDraw(k,j,x0+(gx-x0)*ec,y0+(gy-y0)*ec,c0+(cL-c0)*ec,t,Math.max(LVC[Math.round(b*4)],.24*ec)*ec,spr(240),rowState(p,k,t,[sx,N-1-sy,sy*N+sx]),b>=LITC)}
+    cellDraw(k,j,x0+(gx-x0)*ec,y0+(gy-y0)*ec,c0+(cL-c0)*ec,t,Math.max(LVK[k][Math.round(b*4)],.24*ec)*ec,spr(240),rowState(p,k,t,[sx,N-1-sy,sy*N+sx]),b>=LITC)}
   g.globalCompositeOperation='source-over';
   /* 戻る印：引ける段があるあいだ、左上に薄く出る */
   const ba=lv>0?.5:0;backA+=(ba-backA)*Math.min(1,dt*6);if(backA>.01){const q=11;g.globalAlpha=backA;g.strokeStyle='#d8d4c8';g.lineWidth=1.6;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(BX+q*.45,BY-q);g.lineTo(BX-q*.55,BY);g.lineTo(BX+q*.45,BY+q);g.stroke();g.globalAlpha=1}}
