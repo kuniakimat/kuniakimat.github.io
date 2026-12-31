@@ -149,7 +149,8 @@
     paint();return c;
   }
   /* いいねボタン。押した人にだけ、ひとこと欄が開く。「気になる点を知らせる」からも同じ欄が開く。
-     いいねは t:'click' x:'like'（一つのページにつき端末ごとに一回）、ひとことは t:'fb'（いいねの後は本文の頭に ［いいね］）で届く */
+     いいねは t:'click' x:'like'（一つのページにつき端末ごとに一回。集計はこちらで数える）と、t:'fb' r=5 c='［いいね］'（受け口がすぐメールで知らせる）の二つで届く。
+     ひとことは t:'fb'（いいねの後は r=5 で本文の頭に ［いいね］、「気になる点」からは r=0）で届く */
   function likeUnit(){
     var c=document.createElement('div');c.className='pl-card pl-like';if(LAB)c.id='fb';
     var key='pulse_like:'+page,liked=!1;try{liked=localStorage.getItem(key)==='1'}catch(e){}
@@ -168,7 +169,7 @@
       form.hidden=!1;more.style.display='none';
     }
     heart.addEventListener('click',function(){
-      if(!liked){liked=!0;try{localStorage.setItem(key,'1')}catch(e){}send({t:'click',x:'like'},!0)}
+      if(!liked){liked=!0;try{localStorage.setItem(key,'1')}catch(e){}send({t:'click',x:'like'},!0);send({t:'fb',r:5,c:'［いいね］'})}
       paint();if(form.hidden)open(!0);
     });
     more.addEventListener('click',function(){open(liked);try{ta.focus()}catch(e){}});
@@ -176,7 +177,7 @@
     ['click','keydown','keyup','touchstart','touchend','pointerdown','pointerup','mousedown','mouseup'].forEach(function(ev){c.addEventListener(ev,function(e){e.stopPropagation()})});
     btn.addEventListener('click',function(){
       if(btn.disabled)return;
-      var was=off;off=!1;send({t:'fb',r:0,c:(liked?'［いいね］':'')+(sel&&sel.value?'['+sel.value+'] ':'')+ta.value.trim()});off=was;
+      var was=off;off=!1;send({t:'fb',r:liked?5:0,c:(liked?'［いいね］':'')+(sel&&sel.value?'['+sel.value+'] ':'')+ta.value.trim()});off=was;
       form.innerHTML='<p style="margin:0">ありがとうございます。受け取りました。</p>';
     });
     c.openForm=function(){open(liked)};
