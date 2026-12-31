@@ -131,7 +131,7 @@
     var c=document.createElement('div');c.className='pl-card';
     var items=LAB?[].map.call(document.querySelectorAll('[data-fb-item]'),function(x){return x.getAttribute('data-fb-item')}):[];
     if(LAB)c.id='fb';
-    c.innerHTML='<p>'+(LAB?'制作中のものです。感想や、動かないところ、表示のおかしなところをお知らせください。':'試作版をご覧いただき、ありがとうございます。感想をひとこといただけると、改善の助けになります。')+'</p>'+
+    c.innerHTML='<p>'+(LAB?'制作中のものです。感想や気づいた点をお聞かせください。':'試作版をご覧いただき、ありがとうございます。感想をひとこといただけると、改善の助けになります。')+'</p>'+
       (items.length?'<select class="pl-sel" aria-label="どれについてか"><option value="">どれについてですか（任意）</option>'+items.map(function(n){return '<option>'+n+'</option>'}).join('')+'</select>':'')+
       '<div class="pl-stars" role="radiogroup" aria-label="評価（5段階）"></div>'+
       '<textarea aria-label="感想" maxlength="2000" placeholder="'+'感じたこと、気づいた点など'+'"></textarea>'+
