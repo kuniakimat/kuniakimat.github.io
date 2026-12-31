@@ -61,6 +61,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 @media(min-width:1280px){.page{position:relative}#in{position:absolute;top:26px;right:28px;margin:0;font-size:13px;gap:14px;flex-direction:row-reverse;flex-wrap:nowrap;text-align:right}#in-q{width:134px;padding:9px;flex:none}#in b{font-size:17px}#in a{padding:4px 0}#main{padding-top:20px}}
 [hidden]{display:none!important}
 #enter{max-width:420px;margin:40px auto 0;font-size:15px;line-height:1.8}#enter h1{font-size:26px;font-weight:600;margin:0 0 10px}#enter p{color:#cfcbbf;margin:0 0 22px}#enter label{display:block;font-size:14px}#enter input{width:100%;box-sizing:border-box;min-height:52px;margin:4px 0 8px;padding:0 14px;background:#15171f;border:1px solid #6a6a6a;border-radius:6px;color:#fff;font:20px ui-monospace,Menlo,monospace;letter-spacing:.16em}#enter #en-m{font-size:13px;margin:0 0 18px}#enter button{display:block;width:100%;min-height:52px;margin:0 0 10px;background:none;border:1px solid #6a6a6a;border-radius:6px;color:#e9e6dc;font:inherit;cursor:pointer}#enter button.m{background:#e9e6dc;color:#111;font-weight:500}
+#lock{max-width:420px;margin:40px auto 0;font-size:15px;line-height:1.8}#lock h1{font-size:26px;font-weight:600;margin:0 0 10px}#lock p{color:#cfcbbf;margin:0 0 22px}#lock label{display:block;font-size:14px}#lock input{width:100%;box-sizing:border-box;min-height:52px;margin:4px 0 8px;padding:0 14px;background:#15171f;border:1px solid #6a6a6a;border-radius:6px;color:#fff;font:20px ui-monospace,Menlo,monospace;letter-spacing:.08em}#lock #lk-m{font-size:13px;margin:0 0 18px}#lock button{display:block;width:100%;min-height:52px;margin:0 0 10px;background:none;border:1px solid #6a6a6a;border-radius:6px;color:#e9e6dc;font:inherit;cursor:pointer}#lock button{background:#e9e6dc;color:#111;font-weight:500}#lock[hidden]{display:none}
 .tt{display:flex;gap:4px;max-width:460px;margin:0 auto 22px;border-bottom:1px solid #4a4c55}.tt button{flex:1;min-height:48px;border:1px solid #34363f;border-bottom:0;border-radius:10px 10px 0 0;background:#0e1017;color:#bdb9ae;font:inherit;font-size:14px;line-height:1.35;padding:4px 2px;cursor:pointer}.tt small{display:block;font-size:11px}.tt button[aria-selected=true]{background:#e9e6dc;color:#111;border-color:#e9e6dc;font-weight:500}
 #p-art{text-align:center}#art{display:block;width:100vw;height:min(100vw,78vh);height:min(100vw,78dvh);margin:44px calc(50% - 50vw) 44px}#art-f{min-height:48px;padding:0 24px;background:none;border:1px solid #6a6a6a;border-radius:6px;color:#e9e6dc;font:inherit;font-size:14px;cursor:pointer}
 #full{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#07080d}#full canvas{display:block;width:100%;height:100%}#full button{position:absolute;top:env(safe-area-inset-top);right:env(safe-area-inset-right);width:44px;height:44px;border:0;background:none;color:#d8d4c8;opacity:.5;font:300 15px/1 sans-serif;cursor:pointer;transition:opacity .6s}#full.idle{cursor:none}#full.idle button:not(:focus-visible){opacity:0}
@@ -94,6 +95,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #9cf;outline-offset:3px}
 <div id="p-tee" role="tabpanel" aria-labelledby="t-tee" hidden><div id="tee-k" role="group" aria-label="Tシャツの柄"><button type="button" data-k="band">五色の縞</button><button type="button" data-k="map">25マス</button></div><div class="te"><span></span><span></span></div><div id="tee"></div><div class="te"><span></span><span></span></div></div>
 </main>
 <section id="enter" hidden><h1>ハッピーウォール</h1><p>友だちや仲間の幸福の地図を、一枚に並べて見られます。</p><label for="en-c">コード（6文字）</label><input type="text" id="en-c" maxlength="12" autocapitalize="none" autocomplete="off" spellcheck="false"><p id="en-m" role="status">主催者から届いたコードを入れてください。</p><button type="button" class="m" id="en-d">診断して参加する</button><button type="button" id="en-w">みんなの結果を見る</button></section>
+<form id="lock" hidden><h1>ハッピーウォール</h1><p>パスワードを入れると、のせた人の名前と結果を見られます。</p><label for="lk-p">パスワード</label><input type="password" id="lk-p" autocapitalize="none" autocomplete="off" spellcheck="false"><p id="lk-m" role="status"></p><button type="submit" id="lk-b">ひらく</button></form>
 <p id="none" hidden>このハッピーウォールを開けませんでした。リンクをもう一度確かめてください。</p>
 <p id="wait" hidden>まだ誰ものせていません</p>
 <section id="in" hidden><div id="in-q"></div><div class="it"><p>スマホで読んで5分ほどの診断に答えると、<br>自分の結果をのせられます。</p><p>コード <b id="in-c"></b></p><a id="in-a">この端末で診断する</a></div></section>
@@ -113,12 +115,20 @@ window.__qrsUrl=function(){return location.href};
 const BG='#07080d',KAN='快得誇保足触与結恩慈祭開栄役和戯学顕整悟溶創恍巡愛',KN=['自','他','共','理','合'],JN=['瞬','進','頂','回','久'];
 const un=s=>{try{return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))}catch(e){return ''}};
 function unScore(c){if(!/^[0-9a-z]{12}$/.test(c))return null;let n=0n;for(const x of c)n=n*36n+BigInt(parseInt(x,36));const o=[];for(let i=0;i<25;i++){o.unshift(Number(n%5n)+1);n/=5n}return n===0n?o:null}
-function parse(){const m=/[#&]g=1\.([A-Za-z0-9_-]*)((?:\.[A-Za-z0-9_-]+)+)/.exec(location.hash);if(!m)return null;
+/* 鍵つきのリンク（2026-12-31）：#e=1.<塩16><初期値12><暗号文>。中身は {t:題,p:[[点36進12桁,名前]…]} を、パスワードから作った鍵（PBKDF2-SHA256 60万回）で AES-GCM したもの。
+   #から後ろはサーバーに送られず、パスワードなしでは名前も点数も読めない。開いた中身はこのタブの中だけに置き、閉じると消える */
+const LK=(/[#&]e=1\.([A-Za-z0-9_-]{60,})/.exec(location.hash)||[])[1]||'',LKK='hf-lock-'+LK.slice(0,24);
+const lkRead=x=>{const d=JSON.parse(x),p=d.p.slice(0,60).map(q=>({s:unScore(q[0]),n:String(q[1]).slice(0,20)})).filter(q=>q.s);return p.length?{t:String(d.t).slice(0,40),p:p,lock:true}:null};
+async function lkOpen(w){const b=Uint8Array.from(atob(LK.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),pw=new TextEncoder().encode(w.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'')),k0=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveKey']),
+  k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k0,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)))}
+function parse(){if(LK){try{const x=sessionStorage.getItem(LKK);return x?lkRead(x):null}catch(e){return null}}const m=/[#&]g=1\.([A-Za-z0-9_-]*)((?:\.[A-Za-z0-9_-]+)+)/.exec(location.hash);if(!m)return null;
   const p=m[2].slice(1).split('.').slice(0,60).map(x=>({s:unScore(x.slice(0,12)),n:un(x.slice(12)).slice(0,20)})).filter(x=>x.s);return p.length?{t:un(m[1]).slice(0,40),p:p}:null}
 /* 主催者の鍵：管理画面の「名前つきでひらく」から開いたときだけ #…&k= で届く。すぐURLから消し、このタブの中だけに置く（シェアするリンクには入らない） */
 function hostKey(){let k='';const m=/&k=([a-z2-9]{24})(?![a-z0-9])/.exec(location.hash);if(/&k=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&k=[^&]*/g,''))}catch(e){}
   if(!ROOM)return '';try{if(m)sessionStorage.setItem('hf-host-'+ROOM,m[1]);k=sessionStorage.getItem('hf-host-'+ROOM)||''}catch(e){k=m?m[1]:''}return k}
 const NX=!/[#&]n=0(?![0-9])/.test(location.hash),HP='/happiness/',$=id=>document.getElementById(id),EP='https://script.google.com/macros/s/AKfycbwTM1VhCrarem24tT2ertwo4ViNMbhhlPqiuo6CQv0D-3RGaFLG3xApMaoYn5OJu8-cMg/exec',RM_=/[#&]r=([a-z2-9]{6})(?![a-z0-9])/.exec(location.hash),ROOM=RM_?RM_[1]:'',HK=hostKey(),D=ROOM?{t:'',p:[]}:parse();
+if(!D&&LK){document.querySelector('.go').hidden=true;$('lock').hidden=false;$('lk-p').focus();$('lock').onsubmit=async e=>{e.preventDefault();const b=$('lk-b'),m=$('lk-m'),w=$('lk-p').value;if(!w.trim()){m.textContent='パスワードを入れてください。';return}b.disabled=true;m.textContent='確かめています…';
+    try{const x=await lkOpen(w);if(!lkRead(x))throw 0;sessionStorage.setItem(LKK,x);location.reload()}catch(q){b.disabled=false;m.textContent='パスワードが違います。もう一度入れてください。'}};return}
 if(!D){if(location.hash.length>2){$('none').hidden=false;return}
   $('enter').hidden=false;document.querySelector('.go').hidden=true;const go=f=>{const c=$('en-c').value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,''),m=$('en-m');if(!/^[a-z2-9]{6}$/.test(c)){m.textContent='コードは英数字6文字です。';$('en-c').focus();return}m.textContent='確かめています…';
     fetch(EP+'?r='+c).then(x=>x.json()).then(d=>{if(!d.ok){m.textContent='このコードのハッピーウォールは見つかりませんでした。';return}f(c)}).catch(()=>{m.textContent='つながりませんでした。もう一度押してください。'})};
@@ -244,7 +254,7 @@ function ready(){els.forEach(v=>v.done=false);kick()}
 const T0=0,io='IntersectionObserver'in window?new IntersectionObserver(es=>{es.forEach(e=>{const v=els.find(x=>x.cv===e.target);if(!v)return;v.vis=e.isIntersecting;if(v.vis){v.seen=true;kick()}})},{threshold:.15}):null;
 /* 名前は当面、aさん・bさん…で出す（2026-12-24）。のせた順に付ける。本名に戻すときは ANON を false に。
    本人が入れた名前は、公開スクリプトが返さず、管理画面だけが鍵つきで読む。o は #g= の古いリンクに入っている名前（画面には出さない） */
-const ANON=true;let nth=0;
+const ANON=!D.lock;let nth=0;
 function alias(p){p.o=p.n||'';if(ANON){let k=nth++,t='';do{t=String.fromCharCode(97+k%26)+t;k=Math.floor(k/26)-1}while(k>=0);p.n=t+'さん'}p.al=p.n;return p}
 /* 主催者の画面だけ：本名を出す（管理画面の「名前つきでひらく」）。名前は鍵つきで読み、読めるまでは記号のまま */
 let real=false,asked='';const RN=new Map();
@@ -385,7 +395,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 
 /* シェア：いま見ているタブのまま、この画面を開くQRとリンク。共通の共有ボタンは # から後ろを落とすので、このページでは自前で出す */
 const shd=$('shd'),shu=f=>location.origin+location.pathname+'?from='+f+location.hash;
-$('sh').onclick=()=>{const q=$('shq');$('sht').textContent=document.title;$('shn').textContent=!ANON&&D.p.some(p=>p.n)?'リンクを開いた人は、のせた人の名前と結果を見られます。':'リンクを開いた人は、のせた人の結果を見られます。';$('shu').hidden=true;$('shc').textContent='リンクをコピー';$('shs').hidden=!navigator.share;q.textContent='';shd.showModal();
+$('sh').onclick=()=>{const q=$('shq');$('sht').textContent=document.title;$('shn').textContent=D.lock?'開くには、パスワードが必要です。パスワードは別に伝えてください。':!ANON&&D.p.some(p=>p.n)?'リンクを開いた人は、のせた人の名前と結果を見られます。':'リンクを開いた人は、のせた人の結果を見られます。';$('shu').hidden=true;$('shc').textContent='リンクをコピー';$('shs').hidden=!navigator.share;q.textContent='';shd.showModal();
   let k=0;(function go(){if(typeof window.__qrsLib==='function'){try{const c=window.__qrsLib(0,'M');c.addData(shu('qr'));c.make();q.innerHTML=c.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){}}else if(shd.open&&k++<40)setTimeout(go,250)})()};
 $('shx').onclick=()=>shd.close();shd.addEventListener('click',e=>{if(e.target===shd)shd.close()});
 $('shs').onclick=()=>{navigator.share({title:document.title,url:shu('share')}).catch(()=>{})};
