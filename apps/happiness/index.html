@@ -1107,9 +1107,10 @@ window.addEventListener('DOMContentLoaded',function(){
   initScores();
   for(var ki=0;ki<5;ki++)for(var ji=0;ji<5;ji++)scores[ki][ji]=vals[ki*5+ji]||0;
   userName='';
-  if(!isViewingOther){ /* 本人の結果：リンクの十の相と、この端末の記録にある名前を戻す */
-    var xm=qs.match(/[?&]x=([0-5]{10})(?![0-9])/);
-    if(xm)for(var xi=0;xi<10;xi++)if(+xm[1][xi])ext[(xi<5?'k':'j')+xi%5]=+xm[1][xi];
+  /* リンクに十の相の答え（x）があれば、本人が見た結果と同じになるように戻す。ほかの人の結果を見るときも同じ */
+  var xm=qs.match(/[?&]x=([0-5]{10})(?![0-9])/);
+  if(xm)for(var xi=0;xi<10;xi++)if(+xm[1][xi])ext[(xi<5?'k':'j')+xi%5]=+xm[1][xi];
+  if(!isViewingOther){ /* 本人の結果：この端末の記録にある名前を戻す */
     try{var rec=(JSON.parse(localStorage.getItem('hf-next-results')||'[]')||[]).filter(function(q){return q&&q.s&&q.s.join()===vals.join();})[0];if(rec){userName=rec.name||'';ext=rec.x||ext;}}catch(e){}
   }
   quizPages=[ALL_CELLS.slice(0,5),ALL_CELLS.slice(5,10),ALL_CELLS.slice(10,15),ALL_CELLS.slice(15,20),ALL_CELLS.slice(20,25)];
