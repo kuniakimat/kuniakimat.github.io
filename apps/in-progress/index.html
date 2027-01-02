@@ -90,6 +90,22 @@ blockquote{font-size:1.05rem;line-height:2.2;color:var(--ink);font-weight:500;bo
 blockquote+p:not(.cite){margin-top:3.8em}
 .fable blockquote{font-size:1.05rem;border:0;padding:0}
 @media (max-width:480px){blockquote{padding-left:1.05em}}
+.col>p{margin-bottom:1.24em}
+.cover-down{position:absolute;bottom:1.1rem;left:50%;width:1px;height:26px;background:var(--acc);opacity:.75;transform-origin:50% 0;animation:down 2.8s ease-in-out 3.2s infinite both}
+@keyframes down{0%{transform:scaleY(0);opacity:0}35%{transform:scaleY(1);opacity:.75}75%{transform:scaleY(1);opacity:.75}100%{transform:scaleY(1);opacity:0}}
+.resume{position:absolute;bottom:9.3rem;left:50%;transform:translateX(-50%);white-space:nowrap;font:inherit;font-size:.78rem;letter-spacing:.12em;color:var(--acc);background:var(--paper);border:1px solid var(--acc);border-radius:99px;padding:.5em 1.3em;cursor:pointer}
+.resume[hidden]{display:none}
+.tocbtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;font:inherit;font-size:.72rem;letter-spacing:.2em;text-indent:.2em;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.55em 1.1em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.tocbtn.on{opacity:.92;pointer-events:auto}
+.tocpanel{position:fixed;inset:0;z-index:7;background:var(--paper);overflow:auto;padding:12vh 1.6rem 14vh;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.tocpanel.open{opacity:1;visibility:visible}
+.tocpanel ol{list-style:none;margin:0 auto;padding:0;max-width:22em}
+.tocpanel .x{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font:inherit;font-size:.72rem;letter-spacing:.2em;text-indent:.2em;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:.55em 1.1em;cursor:pointer}
+.tocpanel a{display:flex;gap:1.3em;align-items:baseline;text-decoration:none;padding:.5em 0;font-size:.98rem;line-height:1.7}
+.tocpanel .tn{flex:0 0 1.4em;text-align:center;color:var(--acc);font-size:.82em}
+.tocpanel .sub a{color:var(--mute);padding-left:2.7em;font-size:.86rem}.tocpanel .sub .tn{display:none}
+.tocpanel a.now .tt{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px;text-decoration-color:var(--acc)}
+@media print{.tocbtn,.tocpanel,.resume,.cover-down{display:none!important}}
 </style>
 </head>
 <body>
@@ -102,6 +118,8 @@ blockquote+p:not(.cite){margin-top:3.8em}
 </div>
 <p class="cover-sub">往って、帰る<span class="dash">――</span>半生と若い日の思索</p>
 <p class="cover-name">松村有晃</p>
+<button class="resume" id="resume" type="button" hidden></button>
+<i class="cover-down" aria-hidden="true"></i>
 </header>
 <main>
 <section class="chapter" id="c0"><header class="ch-head"><svg class="arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="14.0 100" transform="rotate(-90 50 50)"/></svg><p class="ch-num">序</p><h2>カメラ</h2></header><div class="col"><p>二十歳の頃、一度の旅に十本以上のフィルムを持っていった。</p>
@@ -377,6 +395,27 @@ blockquote+p:not(.cite){margin-top:3.8em}
 <p class="co-note">本稿は、本人へのインタビューと、若い頃の日記・ブログをもとに、AIを活用して構成・編集したものです。</p>
 </footer>
 </div>
+<button class="tocbtn" id="tocbtn" type="button" aria-expanded="false" aria-controls="tocpanel">目次</button>
+<nav class="tocpanel" id="tocpanel" aria-label="目次"><ol><li class=""><a href="#c0"><span class="tn">序</span><span class="tt">カメラ</span></a></li><li class=""><a href="#c1"><span class="tn">1</span><span class="tt">選ばれた一台</span></a></li><li class=""><a href="#c2"><span class="tn">2</span><span class="tt">公衆電話</span></a></li><li class=""><a href="#c3"><span class="tn">3</span><span class="tt">地図の外へ</span></a></li><li class=""><a href="#c4"><span class="tn">4</span><span class="tt">チーズと神様</span></a></li><li class="sub"><a href="#i5"><span class="tn">当時の記録</span><span class="tt">十年後の自分へ</span></a></li><li class=""><a href="#c5"><span class="tn">5</span><span class="tt">撮らなかった写真</span></a></li><li class="sub"><a href="#i7"><span class="tn">幕間</span><span class="tt">王様の話</span></a></li><li class=""><a href="#c6"><span class="tn">6</span><span class="tt">泉の底</span></a></li><li class=""><a href="#c7"><span class="tn">7</span><span class="tt">次の仕事</span></a></li><li class=""><a href="#c8"><span class="tn">8</span><span class="tt">三年目を越えて</span></a></li><li class=""><a href="#c9"><span class="tn">9</span><span class="tt">受け取った世界</span></a></li><li class="sub"><a href="#i12"><span class="tn"></span><span class="tt">あとがきに代えて</span></a></li></ol><button class="x" type="button">閉じる</button></nav>
+<script>(function(){
+var KEY='in-progress-pos',secs=[].slice.call(document.querySelectorAll('main section[id]'));
+var btn=document.getElementById('tocbtn'),panel=document.getElementById('tocpanel'),res=document.getElementById('resume');
+function cur(){var y=scrollY+innerHeight*0.35,c=null;secs.forEach(function(s){if(s.offsetTop<=y)c=s});return c}
+function openP(o){panel.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');
+ if(o){var c=cur();[].forEach.call(panel.querySelectorAll('a'),function(a){a.classList.toggle('now',!!c&&a.getAttribute('href')==='#'+c.id)})}}
+btn.addEventListener('click',function(){openP(true)});
+panel.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.x'))openP(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')openP(false)});
+var t;function save(){var c=cur();btn.classList.toggle('on',scrollY>innerHeight*0.6);
+ clearTimeout(t);t=setTimeout(function(){try{if(c){localStorage.setItem(KEY,JSON.stringify({id:c.id,f:Math.max(0,Math.min(1,(scrollY-c.offsetTop)/c.offsetHeight))}))}else if(scrollY<innerHeight*0.5&&!res.dataset.keep){}}catch(e){}},400)}
+var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(saved&&!location.hash){var s=document.getElementById(saved.id);
+ if(s&&!(saved.id===secs[0].id&&saved.f<0.15)){var a=panel.querySelector('a[href="#'+saved.id+'"] .tt');
+  res.textContent='続きから　'+(a?a.textContent:'');res.hidden=false;
+  res.addEventListener('click',function(){scrollTo({top:s.offsetTop+s.offsetHeight*saved.f,behavior:'auto'});res.hidden=true})}}
+addEventListener('scroll',save,{passive:true});save();
+})();
+</script>
 <script>
 (function(){var b=document.getElementById('bar');function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')'}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script>
