@@ -72,6 +72,15 @@ app-plurality:
   related: [app-happiness, app-kofukukan]
   status: public
 
+app-in-progress:
+  title: 世界は、誰かのつくりかけだった
+  kind: app
+  url: /in-progress/
+  concepts: []
+  summary: 往って、帰る――半生と若い日の思索（個人史）
+  related: [app-lab]
+  status: public
+
 app-lab:
   title: アトリエ・ギャラリー・アーカイブ
   kind: app
